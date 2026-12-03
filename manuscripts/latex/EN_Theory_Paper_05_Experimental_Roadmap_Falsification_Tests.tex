@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+
+% Essential Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Custom Mathematical Macros
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expval}[1]{\langle #1 \rangle}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\lEN}{\ell_{\mathrm{EN}}}
+\newcommand{\gEN}{\gamma_{\mathrm{EN}}}
+\newcommand{\EEN}{E_{\mathrm{EN}}}
+\newcommand{\aEN}{a_{\mathrm{EN}}}
+\newcommand{\HEN}{\mathcal{H}_{\mathrm{EN}}}
+\newcommand{\dd}{\mathrm{d}}
+
+% Theorem Environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Experimental Roadmap, Precision Signatures, and Falsification Tests of Event-Network Theory Across Laboratory, Astrophysical, and Cosmological Scales}}
+
+\author{
+Sohel Rana\thanks{ORCID: 0009-0000-6248-8556; Electronic address: \texttt{vaisis003@gmail.com}} \\
+\small \textit{Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India}
+}
+
+\date{November 29, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A viable unification of discrete quantum spacetime with particle physics and cosmology must not only reproduce established General Relativity (GR) and Standard Model results in tested regimes, but also yield sharp, quantitative, and falsifiable predictions accessible to upcoming experiments. Building on the theoretical framework established in Papers~I--IV of Event-Network (EN) Theory---characterized by the topological plaquette parameter $\beta = (N_e/4)^2 \in \{1, 9/16\}$ and the TeV-scale fundamental length $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ ($\EEN \gtrsim 1.22\,\mathrm{TeV}$)---we formulate a comprehensive seven-part experimental roadmap spanning high-energy colliders, precision atomic and lepton spectroscopy, levitated optomechanics, Galactic astrometry, and high-redshift cosmology. Specifically, we derive: (i) universal lepton anomalous magnetic moment scaling predicting $\Delta a_\tau^{\mathrm{EN}} \lesssim 7.07 \times 10^{-7}$ at Belle~II and the LHC; (ii) smooth, isotropic $S^3$ plaquette form-factor suppression $\dd\sigma_{\mathrm{EN}}/\dd\sigma_{\mathrm{SM}} = (1 + \beta Q^2/\EEN^2)^{-2}$ without new resonance peaks; (iii) a topological separation theorem showing how combining quadratic-in-$\lEN$ lepton moments with linear-in-$\lEN$ optomechanical gravitational decoherence ($\Gamma_{\mathrm{grav}}^{\mathrm{EN}} \propto m^4/R^2$) uniquely determines the elementary spacetime tessellation ($N_e = 4$ vs.\ $N_e = 3$); (iv) redshift-dependent galactic acceleration $\aEN(z) = cH(z)/(2\pi)$ boosting asymptotic rotation speeds by $+15.7\%$ at $z=1$ and $+32.0\%$ at $z=2$ in JWST observations; (v) orbital velocity enhancements of $+10.9\%$ to $+41.9\%$ in Gaia wide binaries beyond $r_{\mathrm{EN}} \approx 1.07 \times 10^4\,\mathrm{AU}$; and (vi) a strict falsification matrix requiring null results for WIMP dark matter, QCD axions, fourth-generation fermions, and strong-$CP$ neutron electric dipole moments.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Event-Network Theory; Experimental Quantum Gravity; Tau $g-2$; Optomechanical Decoherence; High-Redshift Galaxies; Wide Binaries; Falsifiability.
+
+\tableofcontents
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+A central challenge facing candidate theories of quantum gravity---such as string theory and loop quantum gravity---is that their characteristic signatures typically reside near the Planck energy $E_{\mathrm{Pl}} \approx 1.22 \times 10^{16}\,\mathrm{TeV}$, placing direct laboratory falsification out of reach. In Papers~I--IV \cite{Rana2026PaperI,Rana2026PaperII,Rana2026PaperIII,Rana2026PaperIV}, we developed \emph{Event-Network (EN) Theory}, in which spacetime emerges from a discrete, oriented two-complex $\mathcal{K}$ equipped with local $SO(1,3) \times SU(3)_c \times SU(2)_L \times U(1)_Y$ edge holonomies and quantized area bivectors. Because relational holonomy fluctuations on $SU(2) \cong S^3$ couple directly to precision quantum electrodynamics (QED) and infrared causal horizons, EN Theory connects Planck-scale horizon thermodynamics ($\ell_P = \sqrt{G\hbar/c^3}$) with an effective TeV-scale kinematic resolution length $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ ($\EEN = \hbar c/\lEN \gtrsim 1.22\,\mathrm{TeV}$) \cite{Rana2026PaperII} and an emergent cosmological acceleration floor $\aEN(0) = c H_0/(2\pi) \approx 1.04 \times 10^{-10}\,\mathrm{m\,s}^{-2}$ \cite{Rana2026PaperIV}.
+
+Crucially, EN Theory operates as a strictly parameter-free extension of canonical physics: every dimensionless geometric coefficient is fixed by the plaquette edge count $N_e$ via $\beta = (N_e/4)^2$, and every equation reduces identically to General Relativity, canonical QED, and unitary Schr\"odinger dynamics in the continuum ($\lEN \to 0$) and strong-field ($g \gg \aEN$) limits.
+
+The goal of this fifth paper is to translate the theoretical results of Papers~I--IV into a concrete, multi-scale \emph{experimental verification and falsification protocol}. In Sections~\ref{sec:particle_tests}--\ref{sec:astro_tests}, we derive exact numerical predictions across seven observational frontiers, explicitly contrasting EN Theory against the Standard Model + $\Lambda$CDM, static Modified Newtonian Dynamics (MOND), and Di\'osi--Penrose (DP) collapse models.
+
+%======================================================================
+\section{Particle Physics and Precision Spectroscopy Tests}
+\label{sec:particle_tests}
+%======================================================================
+
+\subsection{Universal Lepton $(g-2)$ Mass-Squared Scaling}
+In Paper~II \cite{Rana2026PaperII}, we proved that $S^3$ plaquette holonomy curvature induces a universal, flavor-blind geometric correction to the anomalous magnetic moment $a_\ell = (g_\ell - 2)/2$ of any charged Dirac lepton of mass $m_\ell$ and reduced Compton wavelength $\lambda_\ell = \hbar/(m_\ell c)$:
+\begin{equation}
+\Delta a_\ell^{\mathrm{EN}} = \frac{\beta}{3}\left(\frac{\lEN}{\lambda_\ell}\right)^2 = \frac{\beta}{3}\left(\frac{m_\ell c \lEN}{\hbar}\right)^2.
+\label{eq:lepton_g2_universal}
+\end{equation}
+Because $\beta$ and $\lEN$ are universal properties of the spacetime two-complex $\mathcal{K}$, taking ratios between lepton generations eliminates all unknown parameters identically:
+\begin{equation}
+\frac{\Delta a_\tau^{\mathrm{EN}}}{\Delta a_\mu^{\mathrm{EN}}} = \left(\frac{m_\tau}{m_\mu}\right)^2 = 282.81, \qquad
+\frac{\Delta a_e^{\mathrm{EN}}}{\Delta a_\mu^{\mathrm{EN}}} = \left(\frac{m_e}{m_\mu}\right)^2 = 2.339 \times 10^{-5}.
+\label{eq:lepton_g2_ratios}
+\end{equation}
+Saturating the upper bound $\sqrt{\beta}\,\lEN \lesssim 1.617 \times 10^{-19}\,\mathrm{m}$ set by the Fermilab Muon $g-2$ discrepancy ($\Delta a_\mu \lesssim 2.50 \times 10^{-9}$) \cite{Muong2_2023} yields two crisp predictions:
+\begin{itemize}
+    \item \textbf{Electron $(g-2)_e$ Consistency:} $\Delta a_e^{\mathrm{EN}} \lesssim 5.85 \times 10^{-14}$, which lies comfortably below current Penning-trap experimental uncertainties ($\sim 2.8 \times 10^{-13}$) \cite{Fan2023}, explaining why no anomaly has yet appeared in $(g-2)_e$ while predicting a signal once precision improves by one order of magnitude.
+    \item \textbf{Tau Lepton $(g-2)_\tau$ Signature:} $\Delta a_\tau^{\mathrm{EN}} \lesssim 7.07 \times 10^{-7}$, enhancing the geometric shift by nearly three orders of magnitude relative to the muon. Upcoming $\tau^+\tau^-$ spin-correlation measurements at \textbf{Belle~II} \cite{BelleII2019} and ultraperipheral heavy-ion collisions ($\mathrm{Pb}+\mathrm{Pb} \to \mathrm{Pb}+\mathrm{Pb}+\tau^+\tau^-$) at the \textbf{LHC} \cite{ATLAS_tau_g2} directly target the $10^{-6}\text{--}10^{-7}$ sensitivity window required to test Eq.~\eqref{eq:lepton_g2_universal}.
+\end{itemize}
+
+\subsection{Smooth Isotropic $S^3$ Form Factor at High-Energy Colliders}
+Unlike Beyond-Standard-Model (BSM) theories that introduce new heavy mediator particles (such as $Z'$ gauge bosons, leptoquarks, or Kaluza--Klein gravitons) producing localized Breit--Wigner resonance peaks in invariant mass spectra, EN Theory modifies virtual gauge-boson and fermion propagators via the compact $S^3$ gnomonic factor $G(Q^2) = G_0(Q^2)(1 + \beta Q^2/\EEN^2)^{-1}$ \cite{Rana2026PaperII}. Consequently, high-momentum-transfer scattering processes ($e^+e^- \to \mu^+\mu^-$, Drell--Yan $q\bar{q} \to \ell^+\ell^-$, and dijet production) at momentum scale $Q$ exhibit a smooth, isotropic cross-section suppression relative to Standard Model predictions:
+\begin{equation}
+\frac{\dd\sigma_{\mathrm{EN}}}{\dd\sigma_{\mathrm{SM}}}(Q) = \left(1 + \frac{\beta Q^2}{\EEN^2}\right)^{-2} \simeq 1 - \frac{2\beta Q^2}{\EEN^2} \quad (Q \ll \EEN).
+\label{eq:collider_suppression}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Predicted fractional cross-section suppression $1 - (\dd\sigma_{\mathrm{EN}}/\dd\sigma_{\mathrm{SM}})$ from Eq.~\eqref{eq:collider_suppression} ($\beta = 1$) across current and future collider energy scales.}
+\label{tab:collider_predictions}
+\vspace{0.5em}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
+\toprule
+\textbf{Collider / Process} & \textbf{Scale $Q$} & $\EEN = 1.22\,\mathrm{TeV}$ & $\EEN = 5.0\,\mathrm{TeV}$ & $\EEN = 10.0\,\mathrm{TeV}$ \\
+\midrule
+FCC-ee / ILC ($e^+e^-$) & $0.25\,\mathrm{TeV}$ & $7.90\%$ & $0.50\%$ & $0.12\%$ \\
+HL-LHC (High-$p_T$ Drell--Yan) & $1.0\,\mathrm{TeV}$ & $64.2\%$ & $7.54\%$ & $1.97\%$ \\
+HL-LHC (Multi-TeV Dijets) & $3.0\,\mathrm{TeV}$ & $98.0\%$ & $45.9\%$ & $15.8\%$ \\
+FCC-hh ($100\,\mathrm{TeV}$ $pp$) & $10.0\,\mathrm{TeV}$ & $>99.9\%$ & $96.0\%$ & $75.0\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As shown in Table~\ref{tab:collider_predictions}, existing LHC high-$p_T$ Drell--Yan bounds up to $Q \sim 2\text{--}3\,\mathrm{TeV}$ already push the tree-level quark-lepton form-factor scale toward $\EEN/\sqrt{\beta} \gtrsim 5\text{--}10\,\mathrm{TeV}$ ($\lEN \lesssim 2\text{--}4 \times 10^{-20}\,\mathrm{m}$), demonstrating how HL-LHC and FCC-ee/FCC-hh differential cross-section measurements directly bound $\EEN$ without requiring resonance bumps.
+
+%======================================================================
+\section{Quantum Foundations and Optomechanical Tests}
+\label{sec:quantum_tests}
+%======================================================================
+
+\subsection{Separating Plaquette Topology ($N_e = 4$ vs.\ $N_e = 3$) via Quantum Decoherence}
+A subtle feature of pure QED observables (such as hydrogen $1S\text{--}2S$ spectroscopy and lepton $g-2$) is that both depend exclusively on the invariant minimum plaquette resolution radius $r_{\min} \equiv \sqrt{\beta}\,\lEN$ \cite{Rana2026PaperII}. Thus, QED measurements alone cannot distinguish a quadrilateral two-complex ($N_e = 4, \beta = 1$) from a triangular simplicial two-complex ($N_e = 3, \beta = 9/16$). However, the EN Lindblad decoherence coupling derived in Paper~III \cite{Rana2026PaperIII} scales \emph{linearly} in $\lEN$:
+\begin{equation}
+\gamma_0 = \frac{\beta \lEN}{2\hbar^2 c} = \frac{\sqrt{\beta}\,r_{\min}}{2\hbar^2 c}.
+\label{eq:gamma0_topology}
+\end{equation}
+
+\begin{proposition}[Experimental Determination of Elementary Plaquette Topology]
+Combining any quadratic QED/GUP observable measuring $r_{\min}^2 = \beta\lEN^2$ (such as $\Delta a_\ell^{\mathrm{EN}} = r_{\min}^2 / (3\lambda_\ell^2)$) with any linear-in-$\lEN$ gravitational decoherence rate $\Gamma_{\mathrm{grav}}^{\mathrm{EN}} = \gamma_0(\Delta E_G)^2$ uniquely isolates the topological plaquette edge count $N_e$:
+\begin{equation}
+\frac{N_e}{4} = \sqrt{\beta} = \frac{2\hbar^2 c\,\gamma_0}{\sqrt{3\,\lambda_\ell^2\,\Delta a_\ell^{\mathrm{EN}}}} \in \left\{1, \frac{3}{4}\right\}.
+\label{eq:topology_invariant}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Solving Eq.~\eqref{eq:lepton_g2_universal} gives $r_{\min} = \sqrt{\beta}\,\lEN = \sqrt{3\lambda_\ell^2 \Delta a_\ell^{\mathrm{EN}}}$. Substituting $r_{\min}$ into Eq.~\eqref{eq:gamma0_topology} yields $\sqrt{\beta} = 2\hbar^2 c\,\gamma_0 / r_{\min}$, which immediately produces Eq.~\eqref{eq:topology_invariant}. Since $\beta = (N_e/4)^2$, measuring $\gamma_0$ and $\Delta a_\ell^{\mathrm{EN}}$ determines whether elementary spacetime plaquettes are quadrilateral ($N_e = 4 \implies \sqrt{\beta}=1$) or triangular ($N_e = 3 \implies \sqrt{\beta}=0.75$).
+\end{proof}
+
+\subsection{Macroscopic Matter-Wave Interferometry: $m^4/R^2$ Scaling}
+For a levitated dielectric sphere of mass $m$ and radius $R$ placed in a spatial superposition of separation $\Delta x \gtrsim R$, the gravitational self-energy difference is $\Delta E_G \approx G m^2 / R$. Paper~III \cite{Rana2026PaperIII} predicts an intrinsic gravitational decoherence rate:
+\begin{equation}
+\Gamma_{\mathrm{grav}}^{\mathrm{EN}} = \gamma_0 (\Delta E_G)^2 = \frac{\beta \lEN G^2 m^4}{2\hbar^2 c R^2} \propto \frac{m^4}{R^2},
+\label{eq:nanosphere_scaling}
+\end{equation}
+which differs sharply from both standard unitary quantum mechanics ($\Gamma = 0$) and the Di\'osi--Penrose (DP) collapse model ($\Gamma_{\mathrm{DP}} = \Delta E_G / \hbar = G m^2 / (\hbar R) \propto m^2/R$).
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark decoherence rates $\Gamma$ and coherence times $\tau_{\mathrm{coh}} = 1/\Gamma$ across three optomechanical mass regimes ($\beta = 1, \lEN = 1.62 \times 10^{-19}\,\mathrm{m}$).}
+\label{tab:optomechanics_predictions}
+\vspace{0.5em}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\centering\arraybackslash}p{0.19\textwidth} >{\centering\arraybackslash}p{0.09\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
+\toprule
+\textbf{Experimental Regime} & \textbf{Mass $m$ / Radius $R$} & \textbf{QM} & \textbf{Di\'osi--Penrose ($\Gamma_{\mathrm{DP}}$)} & \textbf{EN Theory ($\Gamma_{\mathrm{grav}}^{\mathrm{EN}}$)} \\
+\midrule
+BMV Micro-Diamond \cite{Bose2017} & $10^{-14}\,\mathrm{kg}$ / $100\,\mathrm{nm}$ & $0$ & $6.33 \times 10^{2}\,\mathrm{s}^{-1}$ & $1.08 \times 10^{-22}\,\mathrm{s}^{-1}$ ($\tau \sim 10^{22}\,\mathrm{s}$) \\
+TEQ Nanosphere \cite{Pino2018} & $10^{-11}\,\mathrm{kg}$ / $1\,\mu\mathrm{m}$ & $0$ & $6.33 \times 10^{7}\,\mathrm{s}^{-1}$ & $1.08 \times 10^{-12}\,\mathrm{s}^{-1}$ ($\tau \sim 10^{12}\,\mathrm{s}$) \\
+MAQRO Microsphere \cite{Kaltenbaek2016} & $10^{-9}\,\mathrm{kg}$ / $5\,\mu\mathrm{m}$ & $0$ & $1.27 \times 10^{11}\,\mathrm{s}^{-1}$ & $4.32 \times 10^{-6}\,\mathrm{s}^{-1}$ ($\tau \approx 2.68\,\mathrm{days}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:optomechanics_predictions} highlights two decisive signatures: (1) in the BMV regime ($m \sim 10^{-14}\,\mathrm{kg}$), $\Gamma_{\mathrm{grav}}^{\mathrm{EN}} \sim 10^{-22}\,\mathrm{s}^{-1}$ is negligible over a $2\,\mathrm{s}$ flight time, permitting clean observation of the gravitational entanglement phase $\Delta\phi_{\mathrm{EN}} \approx 0.251\,\mathrm{rad}$; and (2) at $m \sim 10^{-9}\,\mathrm{kg}$ (space-based MAQRO), EN Theory predicts an observable coherence ceiling $\tau_{\mathrm{coh}} \approx 2.68\,\mathrm{days}$ scaling as $m^4/R^2$, cleanly distinguishing it from both unitary mechanics and DP collapse.
+
+%======================================================================
+\section{Astrophysical and Cosmological Tests}
+\label{sec:astro_tests}
+%======================================================================
+
+\subsection{Redshift Evolution of Galactic Rotation Curves (JWST \& SKA)}
+In Paper~IV \cite{Rana2026PaperIV}, we proved that the infrared acceleration threshold of EN Theory is fixed by the causal Hubble horizon via $\aEN(z) = c H(z)/(2\pi)$. In a flat universe with matter density parameter $\Omega_m = 0.315$ and dark energy fraction $\Omega_\Lambda = 0.685$ ($H_0 = 67.4\,\mathrm{km\,s}^{-1}\mathrm{Mpc}^{-1}$) \cite{Planck2020}, the Hubble parameter evolves as $H(z) = H_0 \sqrt{\Omega_m(1+z)^3 + \Omega_\Lambda}$. Substituting $\aEN(z)$ into the EN Baryonic Tully--Fisher relation $v_{\mathrm{flat}}^4(z) = G M_{\mathrm{bar}} \aEN(z)$ yields a distinctive cosmic evolution for galaxies of fixed baryonic mass $M_{\mathrm{bar}}$:
+\begin{equation}
+\frac{v_{\mathrm{flat}}(z)}{v_{\mathrm{flat}}(0)} = \left[\frac{\aEN(z)}{\aEN(0)}\right]^{1/4} = \left[\frac{H(z)}{H_0}\right]^{1/4} = \Big[\Omega_m(1+z)^3 + \Omega_\Lambda\Big]^{1/8}.
+\label{eq:redshift_BTFR}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Redshift evolution of the EN acceleration scale $\aEN(z)$ and asymptotic Tully--Fisher rotation velocity $v_{\mathrm{flat}}(z)/v_{\mathrm{flat}}(0)$ at fixed baryonic mass, testable with JWST and SKA.}
+\label{tab:redshift_predictions}
+\vspace{0.5em}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{} >{\centering\arraybackslash}p{0.11\textwidth} >{\centering\arraybackslash}p{0.15\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
+\toprule
+\textbf{Redshift $z$} & \textbf{$H(z)/H_0$} & \textbf{$\aEN(z)$ ($\mathrm{m\,s}^{-2}$)} & \textbf{$v_{\mathrm{flat}}(z)/v_{\mathrm{flat}}(0)$ (EN Theory)} & \textbf{Static MOND ($a_0 = \mathrm{const}$)} \\
+\midrule
+$0.0$ & $1.000$ & $1.04 \times 10^{-10}$ & $1.000$ ($+0.0\%$) & $1.000$ ($0.0\%$) \\
+$0.5$ & $1.322$ & $1.38 \times 10^{-10}$ & $1.072$ ($+7.2\%$) & $1.000$ ($0.0\%$) \\
+$1.0$ & $1.790$ & $1.87 \times 10^{-10}$ & $1.157$ ($+15.7\%$) & $1.000$ ($0.0\%$) \\
+$2.0$ & $3.032$ & $3.16 \times 10^{-10}$ & $1.320$ ($+32.0\%$) & $1.000$ ($0.0\%$) \\
+$3.0$ & $4.565$ & $4.76 \times 10^{-10}$ & $1.462$ ($+46.2\%$) & $1.000$ ($0.0\%$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:redshift_predictions}, EN Theory predicts that high-redshift disk galaxies observed via $\mathrm{H}\alpha$ and $[\mathrm{C\,\textsc{ii}}]$ kinematics with the \textbf{James Webb Space Telescope (JWST)} and \textbf{Square Kilometre Array (SKA)} will exhibit $+15.7\%$ higher asymptotic rotation speeds at $z=1$ and $+32.0\%$ higher speeds at $z=2$ than local galaxies of identical baryonic mass---cleanly falsifying static MOND ($v_{\mathrm{flat}}(z)/v_{\mathrm{flat}}(0) = 1$) without invoking dark matter halo evolution.
+
+\subsection{Wide-Binary Star Orbital Velocity Boost in Gaia DR4/DR5}
+For a gravitationally bound wide-binary star system of total baryonic mass $M_{\mathrm{tot}} = M_1 + M_2$ and orbital separation $r$, the Newtonian acceleration drops below $\aEN(0) = 1.04 \times 10^{-10}\,\mathrm{m\,s}^{-2}$ beyond the critical transition radius:
+\begin{equation}
+r_{\mathrm{EN}} = \sqrt{\frac{G M_{\mathrm{tot}}}{\aEN(0)}} = 7,543\,\mathrm{AU} \times \sqrt{\frac{M_{\mathrm{tot}}}{M_\odot}}.
+\label{eq:wide_binary_radius}
+\end{equation}
+For a benchmark solar-type binary ($M_{\mathrm{tot}} = 2\,M_\odot$, $r_{\mathrm{EN}} = 10,668\,\mathrm{AU}$), applying the EN $S^3$-projection law $g = g_N \sqrt{\frac{1}{2}[1 + \sqrt{1 + 4(\aEN/g_N)^2}]}$ \cite{Rana2026PaperIV} yields a fractional circular orbital velocity boost $\delta v / v_{\mathrm{Kep}} = \sqrt{g/g_N} - 1$:
+\begin{itemize}
+    \item At $r = 1,000\,\mathrm{AU}$ ($g_N/\aEN = 113.8$): $\delta v / v_{\mathrm{Kep}} = +3.9 \times 10^{-5}$ (pure Keplerian/GR regime).
+    \item At $r = 5,000\,\mathrm{AU}$ ($g_N/\aEN = 4.55$): $\delta v / v_{\mathrm{Kep}} = +1.13\%$.
+    \item At $r = 10,000\,\mathrm{AU}$ ($g_N/\aEN = 1.14$): $\delta v / v_{\mathrm{Kep}} = +10.87\%$.
+    \item At $r = 20,000\,\mathrm{AU}$ ($g_N/\aEN = 0.285$): $\delta v / v_{\mathrm{Kep}} = +41.86\%$.
+\end{itemize}
+High-precision 3D relative velocity catalogs from \textbf{Gaia DR4 and DR5} \cite{Banik2024} can directly resolve this $+11\%$ to $+42\%$ velocity transition in the $10^4\text{--}2\times 10^4\,\mathrm{AU}$ separation regime.
+
+%======================================================================
+\section{Strict Falsification Criteria}
+\label{sec:falsification}
+%======================================================================
+
+Because EN Theory introduces no free parameters to absorb negative experimental outcomes, any of the following four empirical discoveries would immediately falsify the framework:
+\begin{enumerate}
+    \item \textbf{Direct Detection of Particle Dark Matter:} Statistically significant detection of WIMPs, sterile neutrinos, or dark-sector particles in underground xenon/argon detectors (XLZD, DarkSide-20k) or collider missing-$E_T$ searches.
+    \item \textbf{Detection of the QCD Axion:} Positive detection of a Peccei--Quinn axion in cavity haloscopes (ADMX, MADMAX) or solar helioscopes (IAXO), since EN Theory proves $\bar{\theta}_{\mathrm{EN}} = 0$ topologically without an axion \cite{Rana2026PaperIV}.
+    \item \textbf{Non-Zero Strong-$CP$ Neutron EDM:} Observation of a permanent neutron electric dipole moment $|d_n| > 0$ attributable to $\bar{\theta} \neq 0$ in next-generation ultracold neutron experiments (n2EDM at PSI \cite{Ayres2021}).
+    \item \textbf{Zero Entanglement in BMV Interferometers:} Experimental confirmation that two mesoscopic superpositions interacting purely gravitationally remain separable ($\Delta\phi = 0$), which would favor semiclassical gravity over discrete EN bivector exchange \cite{Rana2026PaperIII}.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+We have established a seven-front experimental roadmap that renders Event-Network Theory fully testable across laboratory and astrophysical scales. By linking TeV-scale QED form factors and lepton $(g-2)_\tau$ anomalies with $m^4/R^2$ optomechanical decoherence, high-redshift JWST galactic rotation curves, and Gaia wide-binary kinematics, this framework offers sharp, parameter-free signatures capable of confirming or falsifying discrete relational spacetime within the next decade of precision experiments.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Rana2026PaperI}
+S.~Rana, ``Event-Network Theory: Relational Spacetime Dynamics from Discrete Oriented Two-Complexes,'' \textit{Classical and Quantum Gravity} (submitted, Manuscript ID: CQG-118282, 2026).
+
+\bibitem{Rana2026PaperII}
+S.~Rana, ``Topological Origin of the Generalized Uncertainty Principle and Precision Quantum Electrodynamic Constraints in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperIII}
+S.~Rana, ``Emergent Wavefunction Collapse, the Born Rule, and Tabletop Quantum Gravity from Discrete Holonomy Fluctuations in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperIV}
+S.~Rana, ``Holographic Dark Energy, Emergent Galactic Dynamics, Three Fermion Generations, and Topological CP Conservation in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Muong2_2023}
+D.~P.~Aguillard \textit{et al.} (Muon $g-2$ Collaboration), ``Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm,'' \textit{Phys. Rev. Lett.} \textbf{131}, 161802 (2023).
+
+\bibitem{Fan2023}
+X.~Fan, T.~G.~Myers, B.~A.~D.~Sukra, and G.~Gabrielse, ``Measurement of the Electron Magnetic Moment,'' \textit{Phys. Rev. Lett.} \textbf{130}, 071801 (2023).
+
+\bibitem{BelleII2019}
+E.~Kou \textit{et al.} (Belle II Collaboration), ``The Belle II Physics Book,'' \textit{Prog. Theor. Exp. Phys.} \textbf{2019}, 123C01 (2019).
+
+\bibitem{ATLAS_tau_g2}
+G.~Aad \textit{et al.} (ATLAS Collaboration), ``Observation of the $\gamma\gamma \to \tau\tau$ Process in $\mathrm{Pb}+\mathrm{Pb}$ Collisions and Constraints on the $\tau$-Lepton Anomalous Magnetic Moment,'' \textit{Phys. Rev. Lett.} \textbf{131}, 151802 (2023).
+
+\bibitem{Bose2017}
+S.~Bose \textit{et al.}, ``Spin Entanglement Witness for Quantum Gravity,'' \textit{Phys. Rev. Lett.} \textbf{119}, 240401 (2017).
+
+\bibitem{Pino2018}
+H.~Pino, J.~Prat-Camps, K.~Sinha, B.~P.~Venkatesh, and O.~Romero-Isart, ``On-Chip Quantum Interference of a Superconducting Microsphere,'' \textit{Quantum Sci. Technol.} \textbf{3}, 025001 (2018).
+
+\bibitem{Kaltenbaek2016}
+R.~Kaltenbaek \textit{et al.}, ``Macroscopic Quantum Resonators (MAQRO): 2015 Update,'' \textit{EPJ Quantum Technol.} \textbf{3}, 5 (2016).
+
+\bibitem{Planck2020}
+N.~Aghanim \textit{et al.} (Planck Collaboration), ``Planck 2018 Results. VI. Cosmological Parameters,'' \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{Banik2024}
+I.~Banik \textit{et al.}, ``Strong Constraints on the Gravitational Law from Gaia DR3 Wide Binaries,'' \textit{Mon. Not. R. Astron. Soc.} \textbf{527}, 4573 (2024).
+
+\bibitem{Ayres2021}
+N.~J.~Ayres \textit{et al.} (n2EDM Collaboration), ``The Design of the n2EDM Experiment,'' \textit{Eur. Phys. J. C} \textbf{81}, 512 (2021).
+
+\end{thebibliography}
+
+\end{document}

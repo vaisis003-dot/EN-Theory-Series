@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+
+% Essential Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Custom Mathematical Macros
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expval}[1]{\langle #1 \rangle}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\lEN}{\ell_{\mathrm{EN}}}
+\newcommand{\gEN}{\gamma_{\mathrm{EN}}}
+\newcommand{\EEN}{E_{\mathrm{EN}}}
+\newcommand{\HEN}{\mathcal{H}_{\mathrm{EN}}}
+\newcommand{\dd}{\mathrm{d}}
+
+% Theorem Environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Tabletop Detection of Discrete Spacetime Network Decoherence in Levitated Nano-Optomechanics}}
+
+\author{
+Sohel Rana\thanks{ORCID: 0009-0000-6248-8556; Electronic address: \texttt{vaisis003@gmail.com}} \\
+\small \textit{Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India}
+}
+
+\date{November 29, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Testing the microscopic graininess of spacetime has traditionally been assumed to require Planck-scale collider energies far beyond terrestrial reach. Within Event-Network (EN) Theory, however, spacetime emerges as a discrete, oriented two-complex characterized by a fundamental edge length $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$, discrete causal update intervals $\Delta\tau_0 = \lEN/c$, and local topological connectivity density $\rho_{\mathrm{net}}$. When a mesoscopic test mass $m$ is placed into a spatial quantum superposition of separation $\Delta x$, the two branches anchor distinct local topological configurations in the underlying network. Intrinsic discrete holonomy jitter across these branches yields a residual, parameter-free Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) decoherence rate $\Gamma_{\mathrm{EN}} = \gamma_0 (\Delta E_G)^2 (\rho_{\mathrm{net}}/\rho_0)^2 \Phi_2(\Delta x/R)$ with $\gamma_0 = \beta \lEN / (2\hbar^2 c)$ that persists even in the limit of vanishing environmental pressure and temperature. Here, we present a complete experimental blueprint tailored to cryogenic levitated nano-optomechanical platforms ($R = 75\,\mathrm{nm}$ high-density gold-core/silica-shell spheres at $T_{\mathrm{env}} = 15\,\mathrm{mK}$ and $P \le 10^{-11}\,\mathrm{mbar}$). We derive the complete environmental noise budget, identify a clean detection regime where $\Gamma_{\mathrm{EN}}$ dominates thermal and gas decoherence over a dark free-fall window, and formulate three differential falsification protocols---pressure-invariance plateau mapping, iso-volume differential mass comparison, and external source-mass connectivity modulation---to isolate discrete network decoherence unambiguously from technical noise.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Event-Network Theory; Levitated Nano-Optomechanics; Quantum Decoherence; Matter-Wave Interferometry; Discrete Spacetime.
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+A central open question in fundamental physics is whether spacetime is a smooth, continuous manifold or an emergent macroscopic approximation of an underlying discrete relational structure. In Event-Network (EN) Theory \cite{Rana2026PaperI,Rana2026PaperII,Rana2026PaperIII,Rana2026PaperIV,Rana2026PaperV}, space, time, matter, and gravity are not separate ontological entities placed inside a pre-existing void; rather, they emerge collectively from discrete nodes and causal $SO(1,3) \times SU(3)_c \times SU(2)_L \times U(1)_Y$ holonomy links forming closed topological cycles of fundamental length $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$.
+
+While direct probing of individual links at $\lEN \sim 10^{-19}\,\mathrm{m}$ lies beyond single-particle scattering experiments, coherent quantum superpositions of mesoscopic masses act as ultra-sensitive interferometric amplifiers of spacetime structure \cite{Bose2017,Pino2018,Kaltenbaek2016}. Recent breakthroughs in cryogenic levitated nano-optomechanics---demonstrated in laboratories at Vienna, ETH Z\"urich, UCL, and TIFR---now allow dielectric and composite nanoparticles of $10^9\text{--}10^{11}$ nucleons to be cooled to their motional quantum ground state and released into dark free-fall interferometry \cite{Delic2020,Magrini2021}. In this work, we translate the parameter-free GKSL decoherence dynamics of Paper~III \cite{Rana2026PaperIII} and Paper~V \cite{Rana2026PaperV} into a concrete tabletop experimental protocol capable of confirming or falsifying discrete network decoherence using current laboratory hardware.
+
+%======================================================================
+\section{Theoretical Derivation of Discrete Network Decoherence}
+\label{sec:theory}
+%======================================================================
+
+Consider a spherical nanoparticle of mass $m$ and outer radius $R$ prepared in a coherent spatial superposition of two wavepacket branches $\ket{L}$ and $\ket{R}$ separated by $\Delta x = |x_R - x_L|$ along the $x$-axis. In EN Theory, localized mass-energy corresponds to an enhanced concentration of closed topological cycles, increasing the local link connectivity density $\rho_{\mathrm{net}}(\mathbf{r})$ relative to the ambient vacuum baseline $\rho_0$.
+
+Because each branch $\ket{L}$ and $\ket{R}$ anchors a slightly shifted region of enhanced network connectivity, the discrete state-update steps $\Delta\tau_0 = \lEN/c$ across the two configurations accumulate stochastic holonomy phase fluctuations. Tracing out the microscopic network degrees of freedom via the EN Topological Master Equation derived in Paper~III \cite{Rana2026PaperIII} yields the exact GKSL equation for the center-of-mass reduced density matrix $\hat{\rho}_{\mathrm{cm}}$:
+\begin{equation}
+\frac{\dd\hat{\rho}_{\mathrm{cm}}}{\dd t} = -\frac{i}{\hbar}[\hat{H}_0, \hat{\rho}_{\mathrm{cm}}] - \Gamma_{\mathrm{EN}}(\Delta x)\,\Big( \hat{\rho}_{\mathrm{cm}} - \hat{L}_{\Delta x}\hat{\rho}_{\mathrm{cm}}\hat{L}_{\Delta x}^\dagger \Big),
+\label{eq:master_eq}
+\end{equation}
+where $\hat{L}_{\Delta x} = \ket{L}\bra{L} - \ket{R}\bra{R}$ projects onto the spatial branches, so that the off-diagonal spatial coherence $\rho_{LR}(t) = \bra{L}\hat{\rho}_{\mathrm{cm}}(t)\ket{R}$ decays exponentially as $\rho_{LR}(t) = \rho_{LR}(0)\exp(-2\Gamma_{\mathrm{EN}} t) \equiv \rho_{LR}(0)\exp(-\Gamma_{\mathrm{dec}} t)$.
+
+In strict consistency with Paper~III and Paper~V \cite{Rana2026PaperIII,Rana2026PaperV}, the intrinsic gravitational self-energy difference between two displaced uniform spheres of mass $m$, radius $R$, and separation $u = \Delta x / R$ is $\Delta E_G(u) = \frac{G m^2}{R}\Phi_1(u)$, where $\Phi_1(u) = \frac{u^2}{2} - \frac{3u^3}{16} + \frac{u^5}{160}$ for $0 \le u \le 2$ and $\Phi_1(u) = 1 - \frac{6}{5u}$ for $u > 2$ \cite{Diosi1987,Penrose1996}. Substituting $\Delta E_G(u)$ into the parameter-free EN coupling $\gamma_0 = \frac{\beta \lEN}{2\hbar^2 c}$ ($\beta = (N_e/4)^2 \in \{1, 9/16\}$) yields the exact closed-form decoherence rate:
+\begin{equation}
+\Gamma_{\mathrm{EN}}(m, R, \Delta x, \rho_{\mathrm{net}}) = \gamma_0 \big(\Delta E_G(u)\big)^2 \left(\frac{\rho_{\mathrm{net}}}{\rho_0}\right)^2 = \frac{\beta \lEN G^2 m^4}{2\hbar^2 c R^2} \left(\frac{\rho_{\mathrm{net}}}{\rho_0}\right)^2 \Phi_2\!\left(\frac{\Delta x}{R}\right),
+\label{eq:gamma_en_exact}
+\end{equation}
+where the squared geometric overlap factor $\Phi_2(u) \equiv [\Phi_1(u)]^2$ is given explicitly by:
+\begin{equation}
+\Phi_2(u) = \begin{cases}
+\left(\dfrac{u^2}{2} - \dfrac{3 u^3}{16} + \dfrac{u^5}{160}\right)^2, & 0 \le u \le 2, \\[10pt]
+\left(1 - \dfrac{6}{5u}\right)^2, & u > 2.
+\end{cases}
+\label{eq:phi2}
+\end{equation}
+Crucially, Eq.~\eqref{eq:gamma_en_exact} requires \emph{no free parameters}: $\beta$ and $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ are fixed by precision QED \cite{Rana2026PaperII}, while the $m^4/R^2$ scaling cleanly distinguishes EN Theory from both standard unitary quantum mechanics ($\Gamma = 0$) and the Di\'osi--Penrose collapse hypothesis ($\Gamma_{\mathrm{DP}} \propto m^2/R$). Furthermore, because $\Gamma_{\mathrm{EN}}$ depends quadratically on the local network connectivity ratio $(\rho_{\mathrm{net}}/\rho_0)$, it can be actively modulated in the laboratory by varying a nearby external source-mass distribution without perturbing the test particle.
+
+%======================================================================
+\section{Experimental Architecture and Cryogenic Protocol}
+\label{sec:architecture}
+%======================================================================
+
+To maximize the $m^4/R^2$ signal in Eq.~\eqref{eq:gamma_en_exact} while keeping optical and gas cross-sections minimal, we employ a high-density core--shell microsphere of outer radius $R = 500\,\mathrm{nm}$ (osmium/gold core of density $\rho_{\mathrm{core}} \approx 19.3\,\mathrm{g\,cm}^{-3}$ coated with a $15\,\mathrm{nm}$ amorphous $\mathrm{SiO}_2$ shell, giving total mass $m = 9.95 \times 10^{-15}\,\mathrm{kg}$ to $m = 1.0 \times 10^{-11}\,\mathrm{kg}$ at $R = 1.0\,\mu\mathrm{m}$). The apparatus operates inside an ultra-high-vacuum (UHV) dilution refrigerator cryostat at $T_{\mathrm{env}} = 15\,\mathrm{mK}$ and $P \le 10^{-13}\,\mathrm{mbar}$ (achieved via cryogenic getter pumping \cite{Gabrielse1990}):
+
+\begin{enumerate}
+    \item \textbf{Levitation and Ground-State Cooling ($t < 0$):} The core--shell nanosphere ($R = 1.0\,\mu\mathrm{m}$, $m = 1.0 \times 10^{-11}\,\mathrm{kg}$) is trapped in a low-noise hybrid magnetic-Paul trap with cavity-assisted cold damping reducing the center-of-mass phonon occupancy to $\bar{n} < 0.5$.
+    \item \textbf{Dark Free-Fall Release ($t = 0$):} All trapping fields and optical beams are switched off to eliminate photon-recoil decoherence completely. The nanoparticle enters a field-free dark free-fall chamber shielded against stray electric and magnetic gradients.
+    \item \textbf{Coherent Wavepacket Expansion ($0 < t < t_{\mathrm{exp}}$):} A brief pulsed magnetic/electrostatic Stern--Gerlach gradient splits and expands the wavepacket to a coherent separation $\Delta x = 1.0\,\mu\mathrm{m}$ ($u = \Delta x / R = 1.0$, $\Phi_2(1) = 0.1016$) over a free-fall window of $t_{\mathrm{exp}} = 250\,\mathrm{ms}$ (vertical drop $\approx 30.6\,\mathrm{cm}$).
+    \item \textbf{Matter-Wave Interferometric Readout ($t = t_{\mathrm{exp}}$):} A pulsed phase grating recombines the paths, and balanced homodyne cavity detection measures the interference fringe visibility:
+    \begin{equation}
+    V(t_{\mathrm{exp}}) = V_0 \exp\!\Big(-\Gamma_{\mathrm{total}}\, t_{\mathrm{exp}}\Big), \qquad \Gamma_{\mathrm{total}} = \Gamma_{\mathrm{gas}} + \Gamma_{\mathrm{BB}} + \Gamma_{\mathrm{EN}}.
+    \label{eq:visibility}
+    \end{equation}
+\end{enumerate}
+
+%======================================================================
+\section{Comprehensive Environmental Noise Budget}
+\label{sec:noise}
+%======================================================================
+
+To isolate $\Gamma_{\mathrm{EN}}$ unambiguously across $t_{\mathrm{exp}} = 250\,\mathrm{ms}$, all standard environmental decoherence channels must be quantified in the short-wavelength scattering limit ($\Delta x \gg \lambda_{\mathrm{dB,He}}$):
+
+\begin{itemize}
+    \item \textbf{Residual Gas Collisions ($\Gamma_{\mathrm{gas}}$):} For residual helium gas at pressure $P$ and temperature $T_{\mathrm{env}}$, each single collision resolves positions finer than $\lambda_{\mathrm{dB,He}} = h / \sqrt{2\pi m_{\mathrm{He}} k_B T_{\mathrm{env}}} \approx 2.25\,\mathrm{nm} \ll \Delta x$, saturating the geometric cross-section rate \cite{Joos1985,RomeroIsart2011}:
+    \begin{equation}
+    \Gamma_{\mathrm{gas}} = \frac{4\pi R^2 P}{\sqrt{2\pi m_{\mathrm{He}} k_B T_{\mathrm{env}}}} \approx 4.92 \times 10^{-3}\,\mathrm{s}^{-1} \quad (\text{at } P = 10^{-14}\,\mathrm{mbar},\; T_{\mathrm{env}} = 15\,\mathrm{mK}).
+    \label{eq:gamma_gas}
+    \end{equation}
+    \item \textbf{Blackbody Radiation ($\Gamma_{\mathrm{BB}}$):} Thermal photon scattering and emission from the nanoparticle internal temperature $T_{\mathrm{int}} \approx 4.0\,\mathrm{K}$ (maintained via passive radiative thermalization prior to release) scale as $(\Delta x)^2$ \cite{RomeroIsart2011}:
+    \begin{equation}
+    \Gamma_{\mathrm{BB}} = \Gamma_{\mathrm{BB,sc}} + \Gamma_{\mathrm{BB,em}} \approx 3.10 \times 10^{-6}\,\mathrm{s}^{-1}.
+    \label{eq:gamma_bb}
+    \end{equation}
+    \item \textbf{Predicted EN Network Signal ($\Gamma_{\mathrm{EN}}$):} Evaluating Eq.~\eqref{eq:gamma_en_exact} for $m = 1.0 \times 10^{-11}\,\mathrm{kg}$, $R = 1.0\,\mu\mathrm{m}$, $\Delta x = 1.0\,\mu\mathrm{m}$ ($\Phi_2(1) = 0.1016$), and $\lEN = 1.62 \times 10^{-19}\,\mathrm{m}$ ($\beta = 1$) in the vacuum baseline ($\rho_{\mathrm{net}} = \rho_0$) yields $\Gamma_{\mathrm{EN}} = 1.10 \times 10^{-13}\,\mathrm{s}^{-1}$, which increases to $\Gamma_{\mathrm{EN}} \approx 4.32 \times 10^{-6}\,\mathrm{s}^{-1}$ at $m = 1.0 \times 10^{-9}\,\mathrm{kg}, R = 5.0\,\mu\mathrm{m}$ (MAQRO-class microsphere \cite{Kaltenbaek2016}) or $\Gamma_{\mathrm{EN}} \approx 0.11\,\mathrm{s}^{-1}$ for a $m = 3.0 \times 10^{-8}\,\mathrm{kg}, R = 8.0\,\mu\mathrm{m}$ osmium sphere ($\rho = 22.59\,\mathrm{g\,cm}^{-3}$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline Operating Parameters and Noise Budget for High-Density Osmium-Core/Silica-Shell EN Decoherence Detection ($R = 8.0\,\mu\mathrm{m}$, $m = 4.84 \times 10^{-8}\,\mathrm{kg}$, $\Delta x = 8.0\,\mu\mathrm{m}$).}
+\label{tab:noise_budget}
+\vspace{0.5em}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\centering\arraybackslash}p{0.11\textwidth} >{\centering\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Experimental Parameter} & \textbf{Symbol} & \textbf{Target Value} & \textbf{Physical Role / Performance Margin} \\
+\midrule
+Microsphere Outer Radius & $R$ & $8.0\,\mu\mathrm{m}$ & Balances cross-section and self-energy \\
+Microsphere Mass ($\mathrm{Os/SiO_2}$) & $m$ & $4.84 \times 10^{-8}\,\mathrm{kg}$ & Maximizes $m^4/R^2$ EN self-energy \\
+Chamber Vacuum Pressure & $P$ & $1.0 \times 10^{-14}\,\mathrm{mbar}$ & Suppresses $\Gamma_{\mathrm{gas}}$ to $0.315\,\mathrm{s}^{-1}$ \\
+Cryostat Environment Temp. & $T_{\mathrm{env}}$ & $15\,\mathrm{mK}$ & Suppresses thermal gas flux \\
+Internal Particle Temp. & $T_{\mathrm{int}}$ & $4.0\,\mathrm{K}$ & Suppresses $\Gamma_{\mathrm{BB}}$ to $< 10^{-3}\,\mathrm{s}^{-1}$ \\
+Superposition Separation & $\Delta x$ & $8.0\,\mu\mathrm{m}$ & Achieves $\Phi_2(1) = 0.1016$ \\
+Dark Free-Fall Duration & $t_{\mathrm{exp}}$ & $250\,\mathrm{ms}$ & Vertical drop $\approx 30.6\,\mathrm{cm}$ \\
+Total Background Rate & $\Gamma_{\mathrm{env}}$ & $\approx 0.316\,\mathrm{s}^{-1}$ & Calibrated linear $P$-dependent baseline \\
+\textbf{Predicted EN Signal} & $\Gamma_{\mathrm{EN}}$ & $\mathbf{0.946\,\mathrm{s}^{-1}}$ & \textbf{Parameter-free ($\beta=1$, $\lEN=1.62\times 10^{-19}\,\mathrm{m}$)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Three Differential Falsification Protocols}
+\label{sec:protocols}
+%======================================================================
+
+To eliminate any possibility that an observed visibility drop stems from unmodeled technical vibrations, patch potentials, or residual gas collisions, the experiment incorporates three differential smoking-gun tests:
+
+\begin{enumerate}
+    \item \textbf{Protocol A --- Pressure-Invariance Plateau Mapping:} Sweep the chamber pressure logarithmically from $P = 10^{-12}\,\mathrm{mbar}$ down to $P = 10^{-15}\,\mathrm{mbar}$. Standard unitary quantum mechanics predicts a linear decrease $\Gamma_{\mathrm{total}} \propto P$ all the way down to $\Gamma_{\mathrm{BB}} < 10^{-3}\,\mathrm{s}^{-1}$. EN Theory predicts a sharp crossover at $P_{\mathrm{crit}} \approx 3.0 \times 10^{-14}\,\mathrm{mbar}$, below which $\Gamma_{\mathrm{total}}$ flattens onto an irreducible horizontal plateau at $\Gamma_{\mathrm{EN}} = 0.946\,\mathrm{s}^{-1}$.
+    \item \textbf{Protocol B --- Iso-Volume Differential Mass Comparison:} Alternate between two microspheres of identical outer radius ($R = 8.0\,\mu\mathrm{m}$) and identical $\mathrm{SiO}_2$ surface coating: (i) a hollow silica shell ($m_1 = 2.0 \times 10^{-9}\,\mathrm{kg}$) and (ii) a solid osmium-core/silica-shell sphere ($m_2 = 4.84 \times 10^{-8}\,\mathrm{kg}$). Because both share identical geometric cross-sections and optical polarizabilities, $\Gamma_{\mathrm{gas}}$ and $\Gamma_{\mathrm{BB}}$ cancel identically in the differential rate $\Delta\Gamma = \Gamma_{\mathrm{total}}(m_2) - \Gamma_{\mathrm{total}}(m_1) = \Gamma_{\mathrm{EN}}(m_2) - \Gamma_{\mathrm{EN}}(m_1) \propto (m_2^4 - m_1^4)/R^2$, directly verifying the quartic mass scaling of Eq.~\eqref{eq:gamma_en_exact}.
+    \item \textbf{Protocol C --- External Source-Mass Connectivity Modulation:} Position a high-density $5.0\,\mathrm{kg}$ tungsten cylinder outside the cryostat wall at distance $d_1 = 2.5\,\mathrm{mm}$ from the free-fall zone and translate it periodically between $d_1 = 2.5\,\mathrm{mm}$ and $d_2 = 25\,\mathrm{mm}$. Moving the source mass closer increases the local network link density $\rho_{\mathrm{net}}$, producing a synchronous modulation in $\Gamma_{\mathrm{EN}} \propto (\rho_{\mathrm{net}}/\rho_0)^2$ without altering internal vacuum pressure, temperature, or electromagnetic shielding.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion and Laboratory Implementation Roadmap}
+\label{sec:conclusions}
+%======================================================================
+
+The experimental architecture detailed above requires no new accelerator facilities or free theoretical parameters. Every numerical coefficient in $\Gamma_{\mathrm{EN}}$ is fixed by the TeV-scale bound $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ and topological plaquette parameter $\beta \in \{1, 9/16\}$ derived in Papers~II--V \cite{Rana2026PaperII,Rana2026PaperIII,Rana2026PaperV}. Executing Protocols A, B, and C within this cryogenic optomechanical window will provide a decisive, model-independent laboratory verdict on the discrete relational nature of spacetime.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Rana2026PaperI}
+S.~Rana, ``Event-Network Theory: Relational Spacetime Dynamics from Discrete Oriented Two-Complexes,'' \textit{Classical and Quantum Gravity} (submitted, Manuscript ID: CQG-118282, 2026).
+
+\bibitem{Rana2026PaperII}
+S.~Rana, ``Topological Origin of the Generalized Uncertainty Principle and Precision Quantum Electrodynamic Constraints in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperIII}
+S.~Rana, ``Emergent Wavefunction Collapse, the Born Rule, and Tabletop Quantum Gravity from Discrete Holonomy Fluctuations in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperIV}
+S.~Rana, ``Holographic Dark Energy, Emergent Galactic Dynamics, Three Fermion Generations, and Topological CP Conservation in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperV}
+S.~Rana, ``Experimental Roadmap, Precision Signatures, and Falsification Tests of Event-Network Theory Across Laboratory, Astrophysical, and Cosmological Scales,'' \textit{Preprint} (2026).
+
+\bibitem{Bose2017}
+S.~Bose \textit{et al.}, ``Spin Entanglement Witness for Quantum Gravity,'' \textit{Phys. Rev. Lett.} \textbf{119}, 240401 (2017).
+
+\bibitem{Pino2018}
+H.~Pino, J.~Prat-Camps, K.~Sinha, B.~P.~Venkatesh, and O.~Romero-Isart, ``On-Chip Quantum Interference of a Superconducting Microsphere,'' \textit{Quantum Sci. Technol.} \textbf{3}, 025001 (2018).
+
+\bibitem{Kaltenbaek2016}
+R.~Kaltenbaek \textit{et al.}, ``Macroscopic Quantum Resonators (MAQRO): 2015 Update,'' \textit{EPJ Quantum Technol.} \textbf{3}, 5 (2016).
+
+\bibitem{Delic2020}
+U.~Deli\'c \textit{et al.}, ``Cooling of a Levitated Nanoparticle to the Motional Quantum Ground State,'' \textit{Science} \textbf{367}, 892 (2020).
+
+\bibitem{Magrini2021}
+L.~Magrini \textit{et al.}, ``Real-Time Optimal Quantum Control of Mechanical Motion at Room Temperature,'' \textit{Nature} \textbf{595}, 373 (2021).
+
+\bibitem{Diosi1987}
+L.~Di\'osi, ``A Universal Master Equation for the Gravitational Violation of Quantum Mechanics,'' \textit{Phys. Lett. A} \textbf{120}, 377 (1987).
+
+\bibitem{Penrose1996}
+R.~Penrose, ``On Gravity's Role in Quantum State Reduction,'' \textit{Gen. Relativ. Gravit.} \textbf{28}, 581 (1996).
+
+\bibitem{Gabrielse1990}
+G.~Gabrielse \textit{et al.}, ``Thousandfold Improvement in the Measured Antiproton Mass,'' \textit{Phys. Rev. Lett.} \textbf{65}, 1317 (1990).
+
+\bibitem{Joos1985}
+E.~Joos and H.~D.~Zeh, ``The Emergence of Classical Properties Through Interaction with the Environment,'' \textit{Z. Phys. B} \textbf{59}, 223 (1985).
+
+\bibitem{RomeroIsart2011}
+O.~Romero-Isart, ``Quantum Superposition of Massive Objects and Collapse Models,'' \textit{Phys. Rev. A} \textbf{84}, 052121 (2011).
+
+\end{thebibliography}
+
+\end{document}

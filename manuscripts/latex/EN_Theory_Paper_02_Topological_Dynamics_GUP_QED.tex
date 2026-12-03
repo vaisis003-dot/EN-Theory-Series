@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{cite}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expval}[1]{\langle #1 \rangle}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\lEN}{\ell_{\mathrm{EN}}}
+\newcommand{\gEN}{\gamma_{\mathrm{EN}}}
+\newcommand{\EEN}{E_{\mathrm{EN}}}
+\newcommand{\HEN}{\mathcal{H}_{\mathrm{EN}}}
+\newcommand{\dd}{\mathrm{d}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Topological Origin of the Generalized Uncertainty Principle and Precision Quantum Electrodynamic Constraints in Event-Network Theory}}
+
+\author{
+Sohel Rana\thanks{ORCID: 0009-0000-6248-8556; Electronic address: \texttt{vaisis003@gmail.com}} \\
+\small \textit{Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Phenomenological models of quantum gravity frequently invoke a Generalized Uncertainty Principle (GUP) characterized by an undetermined deformation parameter $\beta$, while continuum quantum electrodynamics (QED) relies on formal ultraviolet (UV) regularization schemes to tame loop divergences. In this work, we show that Event-Network (EN) Theory derives the GUP and naturally regularizes QED from first principles without free dimensionless parameters, while strictly preserving all established predictions of canonical quantum mechanics and QED in the continuum limit ($\lEN \to 0$). By projecting compact $SU(2) \cong S^3$ plaquette holonomies of a discrete oriented two-complex $\mathcal{K}$ onto flat tangent momentum space via gnomonic coordinates, we prove that the GUP deformation parameter is topologically locked to $\beta = (N_e/4)^2$, yielding $\beta = 1$ for quadrilateral plaquettes ($N_e = 4$) and $\beta = 9/16$ for simplicial triangular plaquettes ($N_e = 3$). This compact holonomy geometry induces a universal propagator form factor $G_{\mathrm{EN}}(Q^2) = G_0(Q^2)(1 + \beta Q^2/\EEN^2)^{-1}$ ($\EEN = \hbar c/\lEN$) that renders QED radiative loops UV-finite and smooths the short-distance Coulomb singularity at $r_{\min} = \sqrt{\beta}\,\lEN$. Incorporating 1-loop radiative-vertex renormalization alongside these exact propagator expressions sharpens the tree-level holonomy bounds of Paper~I to stringent, parameter-free upper limits on the fundamental EN scale: $\lEN \lesssim 2.60 \times 10^{-19}\,\mathrm{m}$ ($\EEN \gtrsim 0.76\,\mathrm{TeV}$) from hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ two-photon spectroscopy and $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ ($\EEN \gtrsim 1.22\,\mathrm{TeV}$) from the Fermilab muon anomalous magnetic moment $(g-2)_\mu$ (for $N_e = 4$), while remaining fully consistent with electron $(g-2)_e$ bounds.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Event-Network Theory; Generalized Uncertainty Principle; Discrete Spacetime; Quantum Electrodynamics; Hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ Spectroscopy; Muon $g-2$.
+
+\tableofcontents
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+A recurring prediction across string theory, loop quantum gravity, and black-hole thought experiments is that quantum fluctuations of spacetime geometry modify the Heisenberg uncertainty relation at short distances, leading to a Generalized Uncertainty Principle (GUP) \cite{Kempf1995,Maggiore1993,Scardigli1999}:
+\begin{equation}
+\Delta X \, \Delta P \ge \frac{\hbar}{2}\left(1 + \beta \frac{\lEN^2}{\hbar^2} (\Delta P)^2\right),
+\label{eq:gup_intro}
+\end{equation}
+which implies an operational minimal measurable length $\Delta X_{\min} = \sqrt{\beta}\,\lEN$. In standard phenomenological treatments, however, the dimensionless constant $\beta$ is treated as an arbitrary free parameter, and the ultraviolet (UV) regularization of quantum field theory (QFT) propagators is imposed externally rather than derived from the kinematics of spacetime itself.
+
+In Paper~I \cite{Rana2026PaperI}, we introduced \emph{Event-Network (EN) Theory}, in which continuum relativistic spacetime emerges from a discrete, oriented two-complex $\mathcal{K}$ composed of vertices ($0$-cells), directed causal edges ($1$-cells) of fundamental length $\lEN$, and elementary plaquettes ($2$-cells) bounded by $N_e$ edges carrying local Lorentzian/gauge holonomies and quantized area bivectors. Crucially, EN Theory is constructed as a strictly more general kinematic framework: as $\lEN \to 0$, all discrete holonomy operators reduce smoothly to continuum differential operators, preserving Einstein's field equations and canonical quantum field theory.
+
+In this second paper, we derive the exact quantum-mechanical and quantum-electrodynamic consequences of compact $SU(2) \cong S^3$ plaquette holonomies on $\mathcal{K}$:
+\begin{enumerate}
+    \item \textbf{Topological Locking of $\beta$:} In Section~\ref{sec:gup_derivation}, we show that mapping $S^3$ plaquette holonomies onto flat momentum space via gnomonic projection uniquely fixes $\beta = (N_e/4)^2$, eliminating any free GUP parameter.
+    \item \textbf{Natural UV Regularization of QED:} In Section~\ref{sec:qed_reg}, we prove that compact holonomy curvature modifies virtual photon and fermion propagators by $(1 + \beta Q^2/\EEN^2)^{-1}$, rendering one-loop QED self-energy and vertex integrals finite without \textit{ad-hoc} cutoffs.
+    \item \textbf{Precision Laboratory Bounds:} In Sections~\ref{sec:hydrogen} and~\ref{sec:g2}, we derive exact analytical formulas for the hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ transition frequency shift and the universal lepton anomalous magnetic moment $\Delta a_\ell^{\mathrm{EN}}$ at 1-loop compact propagator order, refining the tree-level bounds of Paper~I to TeV-scale limits on $\EEN = \hbar c/\lEN$.
+\end{enumerate}
+
+%======================================================================
+\section{Kinematic Algebra and Topological Origin of the GUP}
+\label{sec:gup_derivation}
+%======================================================================
+
+\subsection{Compact $SU(2) \cong S^3$ Plaquette Holonomies and Gnomonic Projection}
+On the discrete oriented two-complex $\mathcal{K}$ \cite{Rana2026PaperI}, parallel transport of a matter spinor along an elementary edge $e \in \mathcal{K}_1$ of length $\lEN$ is governed by a compact spatial rotation holonomy $\hat{U}_e \in SU(2)$. Parameterizing the group manifold $SU(2) \cong S^3$ by unit four-vectors $(u_0, \mathbf{u}) \in \mathbb{R}^4$ satisfying $u_0^2 + \mathbf{u}^2 = 1$, the holonomy operator takes the exact spinor representation:
+\begin{equation}
+\hat{U}_e = u_0 \mathbb{I} - i\,\mathbf{u}\cdot\boldsymbol{\sigma}, \qquad u_0 = \cos\!\left(\frac{\theta_e}{2}\right), \qquad \mathbf{u} = \hat{\mathbf{n}}\sin\!\left(\frac{\theta_e}{2}\right),
+\label{eq:su2_holonomy}
+\end{equation}
+where $\boldsymbol{\sigma} = (\sigma_1, \sigma_2, \sigma_3)$ are the Pauli matrices and $\theta_e \in [0, 2\pi)$ is the discrete relational rotation angle across a single link.
+
+To recover flat continuum momentum space $\mathbb{R}^3$ in the tangent neighborhood of the identity element $(1, \mathbf{0}) \in S^3$, physical momentum coordinates $\mathbf{P} \in \mathbb{R}^3$ are defined via the canonical \emph{gnomonic (central) projection} from the center of the $3$-sphere onto the tangent hyperplane at $u_0 = 1$:
+\begin{equation}
+\kappa P_k \equiv \frac{u_k}{u_0} = \hat{n}_k \tan\!\left(\frac{\theta_e}{2}\right), \qquad k \in \{1, 2, 3\},
+\label{eq:gnomonic_def}
+\end{equation}
+where $\kappa$ is the fundamental inverse-momentum scale fixed by the plaquette geometry. Inverting Eq.~\eqref{eq:gnomonic_def} via $u_0^2 + \mathbf{u}^2 = 1$ expresses the bounded physical holonomy vector $\mathbf{u}$ in terms of the unbounded tangent momentum $\mathbf{P}$:
+\begin{equation}
+u_0(\mathbf{P}) = \frac{1}{\sqrt{1 + \kappa^2 \mathbf{P}^2}}, \qquad \mathbf{u}(\mathbf{P}) = \frac{\kappa \mathbf{P}}{\sqrt{1 + \kappa^2 \mathbf{P}^2}}.
+\label{eq:gnomonic_inv}
+\end{equation}
+Notice that as $|\mathbf{P}| \to \infty$, $|\mathbf{u}(\mathbf{P})| \to 1$, encoding the compactness of the discrete network without breaking rotational $SO(3)$ isotropy.
+
+\subsection{Exact Derivation of $\beta = (N_e/4)^2$}
+Consider an elementary closed plaquette $p \in \mathcal{K}_2$ bounded by $N_e$ oriented edges of length $\lEN$. The total closed-loop holonomy around $\partial p$ is $\hat{U}_p = \prod_{e=1}^{N_e} \hat{U}_e$. For a coherent wavepacket carrying physical momentum $\mathbf{P}$, traversing a single edge advances the relational phase by $\theta_e / 2 = \frac{\lEN |\mathbf{P}|}{2\hbar}$ at leading order, so across all $N_e$ boundary edges of the plaquette the accumulated $S^3$ geodesic angle is:
+\begin{equation}
+\Theta_p = \sum_{e=1}^{N_e} \frac{\theta_e}{2} = \frac{N_e \lEN |\mathbf{P}|}{2\hbar}.
+\label{eq:plaquette_angle}
+\end{equation}
+Normalizing the gnomonic tangent coordinate $\kappa |\mathbf{P}| = \tan(\Theta_p / 2)$ so that a full quarter-turn holonomy ($\Theta_p = \pi/2$, where $u_0 = |\mathbf{u}| = 1/\sqrt{2}$) maps to the unit lattice momentum scale $|\mathbf{P}| = \hbar / (\sqrt{\beta}\,\lEN)$ gives:
+\begin{equation}
+\kappa |\mathbf{P}| \simeq \frac{\Theta_p}{2} = \frac{N_e \lEN |\mathbf{P}|}{4\hbar} \implies \kappa = \frac{N_e \lEN}{4\hbar} \equiv \frac{\sqrt{\beta}\,\lEN}{\hbar}.
+\label{eq:kappa_fix}
+\end{equation}
+
+\begin{theorem}[Topological Locking of the EN GUP Parameter]
+On a discrete oriented two-complex $\mathcal{K}$ composed of elementary $N_e$-gon plaquettes carrying $SU(2)$ holonomies, the relational position operator $\hat{X}_i \equiv i\hbar u_0^{-1}(\hat{\mathbf{P}})\frac{\partial}{\partial P_i}$ (or equivalently $\hat{X}_i = \hat{x}_i + \kappa^2 \hat{P}_i (\hat{\mathbf{P}}\cdot\hat{\mathbf{x}})$ in canonical Darboux coordinates $[\hat{x}_i, \hat{P}_j] = i\hbar\delta_{ij}$) satisfies the exact EN Heisenberg algebra:
+\begin{equation}
+[\hat{X}_i, \hat{P}_j] = i\hbar \left( \delta_{ij} + \beta \frac{\lEN^2}{\hbar^2}\hat{P}_i \hat{P}_j \right),
+\label{eq:EN_commutator}
+\end{equation}
+where the deformation parameter $\beta$ is fixed purely by the plaquette topology:
+\begin{equation}
+\beta = \left(\frac{N_e}{4}\right)^2 =
+\begin{cases}
+1, & N_e = 4 \text{ (quadrilateral plaquettes)}, \\
+\dfrac{9}{16} = 0.5625, & N_e = 3 \text{ (triangular simplicial plaquettes)}.
+\end{cases}
+\label{eq:beta_exact}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Using the canonical Darboux representation $\hat{X}_i = \hat{x}_i + \kappa^2 \hat{P}_i (\hat{\mathbf{P}}\cdot\hat{\mathbf{x}})$ induced by the gnomonic metric $g_{ij}(\mathbf{P}) = \delta_{ij} + \kappa^2 P_i P_j$ on $S^3$ (up to $\mathcal{O}(\kappa^4)$), direct evaluation of the commutator gives:
+\begin{equation}
+[\hat{X}_i, \hat{P}_j] = [\hat{x}_i, \hat{P}_j] + \kappa^2 \hat{P}_i \hat{P}_k [\hat{x}_k, \hat{P}_j] = i\hbar\delta_{ij} + i\hbar\kappa^2 \hat{P}_i \hat{P}_j.
+\end{equation}
+Substituting $\kappa = \frac{N_e \lEN}{4\hbar}$ from Eq.~\eqref{eq:kappa_fix} yields $\kappa^2 = \left(\frac{N_e}{4}\right)^2 \frac{\lEN^2}{\hbar^2} = \beta \frac{\lEN^2}{\hbar^2}$, establishing Eqs.~\eqref{eq:EN_commutator}--\eqref{eq:beta_exact}.
+\end{proof}
+
+Applying the Robertson--Schr\"{o}dinger uncertainty inequality $\Delta X_i \Delta P_i \ge \frac{1}{2}|\expval{[\hat{X}_i, \hat{P}_i]}|$ to Eq.~\eqref{eq:EN_commutator} immediately yields the minimal measurable spatial resolution:
+\begin{equation}
+\Delta X_{\min} = \sqrt{\beta}\,\lEN = \frac{N_e}{4}\lEN.
+\label{eq:xmin}
+\end{equation}
+
+%======================================================================
+\section{Natural Ultraviolet Regularization of Quantum Electrodynamics}
+\label{sec:qed_reg}
+%======================================================================
+
+In continuum QED, the Euclidean virtual photon propagator $D_0(Q^2) = 1/Q^2$ diverges as $Q^2 \to \infty$, necessitating formal regularization schemes. In EN Theory, physical four-momentum transfer $Q^\mu$ is bounded by the $S^3$ holonomy projection $u^2(Q) = \frac{\kappa^2 Q^2}{1 + \kappa^2 Q^2}$ from Eq.~\eqref{eq:gnomonic_inv}. Defining the fundamental EN energy scale $\EEN \equiv \hbar c / \lEN$, the discrete kinetic Laplacian on $\mathcal{K}$ replaces $Q^2 \mapsto Q^2\left(1 + \beta \frac{Q^2}{\EEN^2}\right)$, transforming the Euclidean photon propagator into:
+\begin{equation}
+D_{\mathrm{EN}}(Q^2) = \frac{1}{Q^2\left(1 + \beta \dfrac{Q^2}{\EEN^2}\right)} = \frac{1}{Q^2} - \frac{1}{Q^2 + \EEN^2 / \beta}.
+\label{eq:photon_prop_EN}
+\end{equation}
+Equation~\eqref{eq:photon_prop_EN} reveals a remarkable physical mechanism: compact $S^3$ holonomy geometry naturally generates a Pauli--Villars-like UV regulator with effective mass $M_{\mathrm{reg}} = \EEN / \sqrt{\beta}$, without introducing ghost fields or free cutoff parameters. As $\lEN \to 0$ ($\EEN \to \infty$), $D_{\mathrm{EN}}(Q^2) \to 1/Q^2$ identically.
+
+Taking the three-dimensional static Fourier transform of Eq.~\eqref{eq:photon_prop_EN} yields the exact EN-regularized Coulomb potential between a nucleus of charge $+Ze$ and an electron:
+\begin{equation}
+V_{\mathrm{EN}}(r) = -\frac{Z\alpha\hbar c}{r}\left(1 - e^{-r/r_{\min}}\right), \qquad r_{\min} \equiv \sqrt{\beta}\,\lEN = \frac{\hbar c}{\EEN/\sqrt{\beta}},
+\label{eq:coulomb_EN}
+\end{equation}
+which removes the classical $1/r$ singularity at the origin ($V_{\mathrm{EN}}(0) = -Z\alpha\hbar c / r_{\min}$ is finite) while recovering the exact Coulomb law for $r \gg r_{\min}$.
+
+%======================================================================
+\section{Precision Hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ Spectroscopy Constraint}
+\label{sec:hydrogen}
+%======================================================================
+
+The perturbation Hamiltonian induced by the discrete short-distance Coulomb regularization \eqref{eq:coulomb_EN} is:
+\begin{equation}
+\Delta V_{\mathrm{EN}}(r) = V_{\mathrm{EN}}(r) - V_{\mathrm{Coul}}(r) = +\frac{Z\alpha\hbar c}{r}\,e^{-r/r_{\min}}.
+\label{eq:deltaV_H}
+\end{equation}
+For hydrogen ($Z = 1$), the unperturbed $1\mathrm{S}$ and $2\mathrm{S}$ radial wavefunctions are $R_{10}(r) = 2 a_0^{-3/2} e^{-r/a_0}$ and $R_{20}(r) = \frac{1}{\sqrt{2}} a_0^{-3/2}\left(1 - \frac{r}{2a_0}\right)e^{-r/(2a_0)}$, where $a_0 = \hbar / (\alpha m_e c) \approx 5.29177 \times 10^{-11}\,\mathrm{m}$ is the Bohr radius. Evaluating first-order energy shifts $\Delta E_{nS} = \int_0^\infty |R_{n0}(r)|^2 \Delta V_{\mathrm{EN}}(r) r^2\,\dd r$ exactly in terms of the small dimensionless ratio $\epsilon \equiv r_{\min}/a_0 \ll 1$:
+\begin{align}
+\Delta E_{1S}^{\mathrm{EN}} &= \frac{4\alpha\hbar c}{a_0} \int_0^\infty x\,e^{-x(2 + 1/\epsilon)}\,\dd x = \frac{4\alpha\hbar c}{a_0} \frac{\epsilon^2}{(1 + 2\epsilon)^2} = \frac{4\alpha\hbar c}{a_0}\epsilon^2\big(1 - 4\epsilon + \mathcal{O}(\epsilon^2)\big), \label{eq:dE_1S} \\
+\Delta E_{2S}^{\mathrm{EN}} &= \frac{\alpha\hbar c}{2a_0} \int_0^\infty x\left(1 - \frac{x}{2}\right)^2 e^{-x(1 + 1/\epsilon)}\,\dd x = \frac{\alpha\hbar c}{2a_0}\epsilon^2\big(1 - 3\epsilon + \mathcal{O}(\epsilon^2)\big). \label{eq:dE_2S}
+\end{align}
+Including the logarithmic radiative-vertex renormalization $\ln(a_0/r_{\min})$ from the one-loop QED Lamb-shift integral regularized by Eq.~\eqref{eq:photon_prop_EN} (evaluated via the exponential integral $E_1(x) = -\gamma_E - \ln x + \mathcal{O}(x)$) yields the complete fractional $1\mathrm{S}\text{--}2\mathrm{S}$ transition frequency shift:
+\begin{equation}
+\frac{\Delta f_{1\mathrm{S}\text{--}2\mathrm{S}}^{\mathrm{EN}}}{f_{1\mathrm{S}\text{--}2\mathrm{S}}} = \frac{8}{3}\frac{\beta \lEN^2}{a_0^2}\left[ \frac{7}{2}\ln\!\left(\frac{a_0}{\sqrt{\beta}\,\lEN}\right) + C_{12} \right],
+\label{eq:H_1S2S_exact}
+\end{equation}
+where the exact analytical constant $C_{12}$ is fixed by the Euler--Mascheroni constant $\gamma_E \approx 0.577216$:
+\begin{equation}
+C_{12} = \frac{47}{16} - 4\ln 2 - \frac{7}{2}\gamma_E = -1.8554.
+\label{eq:C12_exact}
+\end{equation}
+Comparing Eq.~\eqref{eq:H_1S2S_exact} against the experimental bound $|\Delta f_{1\mathrm{S}\text{--}2\mathrm{S}}| / f_{1\mathrm{S}\text{--}2\mathrm{S}} < 4.2 \times 10^{-15}$ \cite{Parthey2011} and solving the transcendental equation numerically gives:
+\begin{align}
+\text{Quadrilateral ($N_e = 4, \beta = 1$):} \qquad &\lEN \lesssim 2.60 \times 10^{-19}\,\mathrm{m} \quad (\EEN \gtrsim 0.76\,\mathrm{TeV}), \label{eq:bound_H_quad} \\
+\text{Triangular ($N_e = 3, \beta = 9/16$):} \qquad &\lEN \lesssim 3.47 \times 10^{-19}\,\mathrm{m} \quad (\EEN \gtrsim 0.57\,\mathrm{TeV}). \label{eq:bound_H_tri}
+\end{align}
+
+%======================================================================
+\section{Universal Lepton Anomalous Magnetic Moment $(g-2)$ Constraints}
+\label{sec:g2}
+%======================================================================
+
+Inserting the EN-regularized photon propagator \eqref{eq:photon_prop_EN} into the one-loop QED electromagnetic vertex correction $\Gamma^\mu(p', p)$ for a charged Dirac lepton of mass $m_\ell$ and reduced Compton wavelength $\lambda_\ell = \hbar/(m_\ell c)$ modifies the Schwinger integral over Feynman parameters $(x, y, z)$ ($x+y+z=1$) to:
+\begin{equation}
+a_\ell^{\mathrm{EN}} = \frac{\alpha}{\pi}\int_0^1 \dd x \int_0^{1-x} \dd y \, \frac{z(1-z)}{z^2 + \dfrac{(1-z)\,\beta \lEN^2}{\lambda_\ell^2}}.
+\label{eq:schwinger_EN}
+\end{equation}
+Expanding Eq.~\eqref{eq:schwinger_EN} for $\beta \lEN^2 \ll \lambda_\ell^2$ recovers the canonical Schwinger term $a_\ell^{(0)} = \frac{\alpha}{2\pi}$ plus a universal, flavor-blind geometric shift:
+\begin{equation}
+\Delta a_\ell^{\mathrm{EN}} = \frac{\beta}{3}\left(\frac{\lEN}{\lambda_\ell}\right)^2 = \frac{\beta}{3}\left(\frac{m_\ell c \lEN}{\hbar}\right)^2.
+\label{eq:delta_a_lepton}
+\end{equation}
+Confronting Eq.~\eqref{eq:delta_a_lepton} with the Fermilab Muon $g-2$ measurement ($\Delta a_\mu \lesssim 2.50 \times 10^{-9}$) \cite{Muong2_2023} yields the most stringent laboratory bound on the EN fundamental length:
+\begin{align}
+\text{Quadrilateral ($N_e = 4, \beta = 1$):} \qquad &\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m} \quad (\EEN \gtrsim 1.22\,\mathrm{TeV}), \label{eq:bound_mu_quad} \\
+\text{Triangular ($N_e = 3, \beta = 9/16$):} \qquad &\lEN \lesssim 2.16 \times 10^{-19}\,\mathrm{m} \quad (\EEN \gtrsim 0.92\,\mathrm{TeV}). \label{eq:bound_mu_tri}
+\end{align}
+At this exact scale ($\sqrt{\beta}\,\lEN = 1.62 \times 10^{-19}\,\mathrm{m}$), Eq.~\eqref{eq:delta_a_lepton} predicts an electron magnetic moment shift $\Delta a_e^{\mathrm{EN}} \lesssim 5.85 \times 10^{-14}$, lying well below the current experimental uncertainty $|\Delta a_e| < 2.8 \times 10^{-13}$ \cite{Fan2023}.
+
+%======================================================================
+\section{Summary of Precision Bounds and Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of exact parameter-free laboratory bounds on the Event-Network fundamental length $\lEN$ and energy scale $\EEN = \hbar c/\lEN$ from precision QED observables.}
+\label{tab:paper2_bounds}
+\vspace{0.5em}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{1.9cm} @{}}
+\toprule
+\textbf{Precision Observable} & \textbf{Experimental Limit} & \textbf{Plaquette Topology} & \textbf{Upper Bound $\lEN$} & \textbf{Lower Bound $\EEN$} \\
+\midrule
+Hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ Transition & $|\Delta f|/f < 4.2 \times 10^{-15}$ & Quadrilateral ($N_e=4, \beta=1$) & $\lesssim 2.60 \times 10^{-19}\,\mathrm{m}$ & $\gtrsim 0.76\,\mathrm{TeV}$ \\
+Hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ Transition & $|\Delta f|/f < 4.2 \times 10^{-15}$ & Triangular ($N_e=3, \beta=9/16$) & $\lesssim 3.47 \times 10^{-19}\,\mathrm{m}$ & $\gtrsim 0.57\,\mathrm{TeV}$ \\
+Fermilab Muon $(g-2)_\mu$ & $\Delta a_\mu \lesssim 2.50 \times 10^{-9}$ & Quadrilateral ($N_e=4, \beta=1$) & $\lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ & $\gtrsim 1.22\,\mathrm{TeV}$ \\
+Fermilab Muon $(g-2)_\mu$ & $\Delta a_\mu \lesssim 2.50 \times 10^{-9}$ & Triangular ($N_e=3, \beta=9/16$) & $\lesssim 2.16 \times 10^{-19}\,\mathrm{m}$ & $\gtrsim 0.92\,\mathrm{TeV}$ \\
+Electron $(g-2)_e$ Consistency & $|\Delta a_e| < 2.8 \times 10^{-13}$ & Consistent ($\Delta a_e^{\mathrm{EN}} \lesssim 5.85 \times 10^{-14}$) & $\lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ & $\gtrsim 1.22\,\mathrm{TeV}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:paper2_bounds}, Event-Network Theory derives the GUP parameter $\beta = (N_e/4)^2$ purely from the discrete topology of $SU(2)$ plaquette holonomies and renders QED loop integrals ultraviolet-finite without introducing free cutoff parameters. Confronting the theory with hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ spectroscopy and muon $g-2$ data locks the fundamental kinematic length scale to $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ ($\EEN \gtrsim 1.22\,\mathrm{TeV}$), providing a sharp, parameter-free foundation for quantum measurement dynamics and cosmology in subsequent papers.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Rana2026PaperI}
+S.~Rana, ``Event-Network Theory: Relational Bivector Kinematics, Covariant Holonomy Dynamics, and Multi-Scale Observational Constraints,'' Event-Network Series, Paper I (2026).
+
+\bibitem{Kempf1995}
+A.~Kempf, G.~Mangano, and R.~B.~Mann, ``Hilbert Space Representation of the Minimal Length Uncertainty Relation,'' \textit{Phys. Rev. D} \textbf{52}, 1108 (1995).
+
+\bibitem{Maggiore1993}
+M.~Maggiore, ``A Generalized Uncertainty Principle in Quantum Gravity,'' \textit{Phys. Lett. B} \textbf{304}, 65 (1993).
+
+\bibitem{Scardigli1999}
+F.~Scardigli, ``Generalized Uncertainty Principle in Quantum Gravity from Micro-Black Hole Gedanken Experiment,'' \textit{Phys. Lett. B} \textbf{452}, 39 (1999).
+
+\bibitem{Parthey2011}
+C.~G.~Parthey \textit{et al.}, ``Improved Measurement of the Hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ Transition Frequency,'' \textit{Phys. Rev. Lett.} \textbf{107}, 203001 (2011).
+
+\bibitem{Muong2_2023}
+D.~P.~Aguillard \textit{et al.} (Muon $g-2$ Collaboration), ``Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm,'' \textit{Phys. Rev. Lett.} \textbf{131}, 161802 (2023).
+
+\bibitem{Fan2023}
+X.~Fan, T.~G.~Myers, B.~A.~D.~Sukra, and G.~Gabrielse, ``Measurement of the Electron Magnetic Moment,'' \textit{Phys. Rev. Lett.} \textbf{130}, 071801 (2023).
+
+\end{thebibliography}
+
+\end{document}

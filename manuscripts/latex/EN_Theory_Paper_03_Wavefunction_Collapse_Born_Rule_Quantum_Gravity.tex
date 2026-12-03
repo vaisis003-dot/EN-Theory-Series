@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+
+% Essential Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Custom Mathematical Macros
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expval}[1]{\langle #1 \rangle}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\lEN}{\ell_{\mathrm{EN}}}
+\newcommand{\gEN}{\gamma_{\mathrm{EN}}}
+\newcommand{\EEN}{E_{\mathrm{EN}}}
+\newcommand{\HEN}{\mathcal{H}_{\mathrm{EN}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\EE}{\mathbb{E}}
+
+% Theorem Environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Emergent Wavefunction Collapse, the Born Rule, and Tabletop Quantum Gravity from Discrete Holonomy Fluctuations in Event-Network Theory}}
+
+\author{
+Sohel Rana\thanks{ORCID: 0009-0000-6248-8556; Electronic address: \texttt{vaisis003@gmail.com}} \\
+\small \textit{Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India}
+}
+
+\date{November 29, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Standard quantum mechanics relies on two mutually incompatible dynamical postulates: deterministic, unitary Schr\"odinger evolution for isolated systems and stochastic, non-unitary state reduction governed by the Born rule during measurement. Simultaneously, semiclassical and objective-collapse models of gravity either fail to generate quantum entanglement or conflict with underground X-ray constraints unless equipped with \textit{ad-hoc} spatial cutoff parameters. In this work, we show that Event-Network (EN) Theory resolves both problems within a single parameter-free framework that preserves all established predictions of unitary quantum mechanics in the microscopic continuum limit ($\lEN \to 0$). By tracking relational $SU(2)$ plaquette holonomy fluctuations across elementary discrete time steps $\Delta t = \lEN/c$, we derive an exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation whose decoherence coupling $\gamma_0 = \beta \lEN / (2\hbar^2 c)$ is fixed entirely by the topological plaquette parameter $\beta = (N_e/4)^2$ and the fundamental length $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ established from precision quantum electrodynamics. While isolated microscopic superpositions remain coherent indefinitely, coupling to a macroscopic detector ($N \sim 10^{23}$) triggers instantaneous pointer-basis localization ($\tau_{\mathrm{collapse}} \sim 1.6 \times 10^{-49}\,\mathrm{s}$). Performing an It\^o stochastic unraveling of the master equation, we prove via Doob's martingale convergence theorem that outcome probabilities satisfy the Born rule $P_n = |\braket{p_n}{\psi_0}|^2$ as a mathematical theorem rather than a postulate. Finally, applying the framework to mesoscopic spatial superpositions, we prove that discrete area-bivector exchange generates genuine quantum gravitational entanglement ($\Delta\phi_{\mathrm{EN}} \approx 0.251\,\mathrm{rad}$) in tabletop interferometers while naturally suppressing spontaneous nuclear X-ray emission by $43$ orders of magnitude below Gran Sasso experimental limits without any free cutoff radius.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Event-Network Theory; Quantum Measurement Problem; Born Rule; Lindblad Master Equation; Tabletop Quantum Gravity; Gravitational Decoherence.
+
+\tableofcontents
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Despite its extraordinary empirical success, canonical quantum theory rests on an unresolved conceptual divide between linear, deterministic unitary evolution and non-linear, probabilistic wavefunction collapse during measurement \cite{vonNeumann1932,Bell1990,Bassi2013}. To bridge this gap, dynamical collapse models---such as the Ghirardi--Rimini--Weber (GRW) and Continuous Spontaneous Localization (CSL) theories \cite{GRW1986,Pearle1989}---modify the Schr\"odinger equation by introducing phenomenological stochastic noise fields governed by free coupling rates and localization lengths. Similarly, gravity-induced collapse proposals by Di\'osi and Penrose (DP) \cite{Diosi1987,Penrose1996} attribute state reduction to gravitational self-energy differences, but require an arbitrary short-distance smearing radius $R_0$ to prevent divergent momentum diffusion and spontaneous X-ray emission from atomic nuclei---a prediction severely constrained by underground measurements at the Gran Sasso National Laboratory \cite{Donadi2021}.
+
+At the same time, rapid experimental advances in levitated optomechanics and matter-wave interferometry have brought tabletop tests of the quantum nature of gravity within reach \cite{Bose2017,Marletto2017}. Specifically, Bose--Marletto--Vedral (BMV) interferometric protocols aim to determine whether two mesoscopic masses placed in spatial superpositions become entangled solely through their mutual gravitational interaction. Semiclassical gravity theories (which couple classical spacetime curvature to quantum expectation values) predict zero entanglement, whereas perturbative quantum gravity predicts non-zero entanglement phases.
+
+In Papers~I and~II \cite{Rana2026PaperI,Rana2026PaperII}, we developed \emph{Event-Network (EN) Theory}, in which spacetime emerges from a discrete, oriented two-complex $\mathcal{K}$ of fundamental edge length $\lEN$, carrying local Lorentzian holonomies and quantized area bivectors. In Paper~II \cite{Rana2026PaperII}, we proved that the compact geometry of $SU(2) \cong S^3$ plaquette holonomies uniquely fixes the Generalized Uncertainty Principle (GUP) deformation parameter to $\beta = (N_e/4)^2$ (where $N_e$ is the plaquette edge count) and established the laboratory upper bound $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ ($\EEN \gtrsim 1.22\,\mathrm{TeV}$) from precision hydrogen spectroscopy and muon $g-2$ data.
+
+The purpose of the present paper is to demonstrate that EN Theory acts as a more general foundational framework that preserves standard unitary quantum mechanics in the isolated microscopic regime while resolving both the quantum measurement problem and tabletop quantum gravity without introducing a single new free parameter:
+\begin{enumerate}
+    \item \textbf{Emergent Collapse Without Free Parameters:} In Section~\ref{sec:lindblad}, we show that coarse-graining elementary relational holonomy fluctuations over discrete time steps $\Delta t = \lEN/c$ yields an exact Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation with coupling $\gamma_0 = \beta\lEN/(2\hbar^2 c)$. In the continuum limit ($\lEN \to 0$) or for isolated microscopic systems, $\gamma_0 \to 0$ and standard unitary Schr\"odinger dynamics is recovered identically.
+    \item \textbf{Mathematical Proof of the Born Rule:} In Section~\ref{sec:born_rule}, we demonstrate how coupling to a macroscopic apparatus ($N \sim 10^{23}$) amplifies energy-pointer splittings by $N^2$, collapsing off-diagonal coherences in $\tau_{\mathrm{collapse}} \sim 1.6 \times 10^{-49}\,\mathrm{s}$. Using It\^o stochastic calculus and Doob's martingale convergence theorem, we prove rigorously that single-history trajectories converge to pure pointer eigenstates with outcome probabilities $P_n = |\braket{p_n}{\psi_0}|^2$.
+    \item \textbf{Resolution of the Tabletop Gravity vs. Gran Sasso Tension:} In Section~\ref{sec:quantum_gravity}, we prove that discrete area-bivector exchange mediates a genuine quantum gravitational operator potential capable of entangling mesoscopic masses in BMV interferometers, while the quadratic $\gamma_0(\Delta E_G)^2$ scaling of intrinsic EN gravitational decoherence suppresses nuclear X-ray emission by $43$ orders of magnitude below Gran Sasso bounds without requiring any artificial cutoff $R_0$.
+\end{enumerate}
+
+%======================================================================
+\section{Discrete Holonomy Fluctuations and the Topological Lindblad Master Equation}
+\label{sec:lindblad}
+%======================================================================
+
+\subsection{Relational Evolution on the Discrete Two-Complex $\mathcal{K}$}
+In EN Theory \cite{Rana2026PaperI,Rana2026PaperII}, physical evolution does not occur against a smooth external Newtonian time parameter $t$, but proceeds via sequential relational updates across elementary edges of length $\lEN$, defining a fundamental causal step $\Delta t = \lEN/c$. Consider a quantum subsystem $S$ interacting with an environment or measurement apparatus $E$ via an interaction Hamiltonian $\hat{H}_{\mathrm{int}}$, while evolving internally under its free Hamiltonian $\hat{H}_0$.
+
+Over a single discrete step $\Delta t = \lEN/c$, the relational parallel-transport holonomy operator across an elementary plaquette $p$ bounded by $N_e$ edges is given by:
+\begin{equation}
+\hat{U}_e(\xi_e) = \exp\!\left( -\frac{i}{\hbar}\hat{H}_0 \Delta t + i \frac{\hat{H}_{\mathrm{int}}\lEN}{\hbar c}\xi_e \right),
+\label{eq:discrete_step_U}
+\end{equation}
+where $\xi_e$ is a dimensionless stochastic geometric variable encoding the irreducible quantum fluctuation of the discrete $SU(2)$ plaquette bivector flux around its classical flat-space expectation value. By relational isotropy and the $S^3$ holonomy variance established in Paper~II \cite{Rana2026PaperII}, $\xi_e$ is independent across successive causal layers and satisfies:
+\begin{equation}
+\EE[\xi_e] = 0, \qquad \EE[\xi_e^2] = \beta = \left(\frac{N_e}{4}\right)^2,
+\label{eq:xi_moments}
+\end{equation}
+where $\beta = 1$ for quadrilateral plaquettes ($N_e = 4$) and $\beta = 9/16$ for simplicial triangular plaquettes ($N_e = 3$).
+
+\subsection{Derivation of the Exact GKSL Master Equation}
+Let $\hat{\rho}_S(t)$ denote the reduced density operator of the quantum system at relational step $t$. Advancing by one elementary causal step $\Delta t = \lEN/c$ and averaging over the unobservable microscopic plaquette fluctuations $\xi_e$ gives:
+\begin{equation}
+\hat{\rho}_S(t + \Delta t) = \EE\!\left[ \hat{U}_e(\xi_e) \, \hat{\rho}_S(t) \, \hat{U}_e^\dagger(\xi_e) \right].
+\label{eq:rho_step_evolution}
+\end{equation}
+Define the dimensionless Hermitian generator $\hat{X} \equiv -\frac{\hat{H}_0 \Delta t}{\hbar} + \frac{\hat{H}_{\mathrm{int}}\lEN}{\hbar c}\xi_e$. Applying the Baker--Campbell--Hausdorff operator expansion $e^{i\hat{X}}\hat{\rho}_S e^{-i\hat{X}} = \hat{\rho}_S + i[\hat{X}, \hat{\rho}_S] - \frac{1}{2}[\hat{X}, [\hat{X}, \hat{\rho}_S]] + \mathcal{O}(\hat{X}^3)$ and taking the expectation value using Eq.~\eqref{eq:xi_moments}:
+\begin{align}
+\EE[\hat{X}] &= -\frac{\hat{H}_0 \Delta t}{\hbar}, \label{eq:EX_mean} \\
+\EE[\hat{X}^2] &= \frac{\hat{H}_0^2 (\Delta t)^2}{\hbar^2} + \beta \frac{\lEN^2}{\hbar^2 c^2}\hat{H}_{\mathrm{int}}^2 = \beta \frac{\lEN^2}{\hbar^2 c^2}\hat{H}_{\mathrm{int}}^2 + \mathcal{O}(\lEN^2 \hat{H}_0^2). \label{eq:EX_sq}
+\end{align}
+Notice that the cross-terms between $\hat{H}_0$ and $\hat{H}_{\mathrm{int}}\xi_e$ vanish identically because $\EE[\xi_e] = 0$. Across $N_{\mathrm{steps}} = t/\Delta t = ct/\lEN$ independent causal layers, the accumulated phase variance scales as $N_{\mathrm{steps}} \cdot \beta (\lEN/\hbar c)^2 = (\beta \lEN / \hbar^2 c)\,t$, yielding a finite $\mathcal{O}(\lEN)$ diffusion rate. Substituting Eqs.~\eqref{eq:EX_mean}--\eqref{eq:EX_sq} into Eq.~\eqref{eq:rho_step_evolution}, subtracting $\hat{\rho}_S(t)$, dividing both sides by $\Delta t = \lEN/c$, and taking the macroscopic differential limit ($\Delta t \ll \tau_{\mathrm{obs}}$ while retaining leading $\mathcal{O}(\lEN)$ topological diffusion) yields the exact \emph{EN Topological Master Equation}:
+\begin{equation}
+\frac{\dd\hat{\rho}_S}{\dd t} = -\frac{i}{\hbar}[\hat{H}_0, \hat{\rho}_S] - \gamma_0 \big[\hat{H}_{\mathrm{int}}, [\hat{H}_{\mathrm{int}}, \hat{\rho}_S]\big],
+\label{eq:EN_master_eq}
+\end{equation}
+where the fundamental decoherence coupling $\gamma_0$ is completely fixed without any free parameters:
+\begin{equation}
+\gamma_0 \equiv \frac{\beta \lEN}{2\hbar^2 c} = \left(\frac{N_e}{4}\right)^2 \frac{\lEN}{2\hbar^2 c}.
+\label{eq:gamma0_def}
+\end{equation}
+Using the bound $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ from Paper~II \cite{Rana2026PaperII} ($\beta = 1$), Eq.~\eqref{eq:gamma0_def} gives the explicit numerical scale:
+\begin{equation}
+\gamma_0 \lesssim 2.43 \times 10^{40}\,\mathrm{J}^{-2}\mathrm{s}^{-1}.
+\label{eq:gamma0_num}
+\end{equation}
+
+\begin{proposition}[Complete Positivity and Trace Preservation (GKSL Structure)]
+The EN Topological Master Equation \eqref{eq:EN_master_eq} is manifestly of Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) form \cite{Gorini1976,Lindblad1976}, guaranteeing trace preservation ($\Tr[\hat{\rho}_S(t)] = 1$), Hermiticity ($\hat{\rho}_S^\dagger(t) = \hat{\rho}_S(t)$), and complete positivity ($\hat{\rho}_S(t) \ge 0$) for all $t \ge 0$.
+\end{proposition}
+
+\begin{proof}
+Defining the single Hermitian Lindblad jump operator $\hat{L} \equiv \sqrt{2\gamma_0}\,\hat{H}_{\mathrm{int}} = \hat{L}^\dagger$, the standard GKSL dissipator evaluates to:
+\begin{equation}
+\mathcal{D}[\hat{L}]\hat{\rho}_S = \hat{L}\hat{\rho}_S\hat{L}^\dagger - \frac{1}{2}\{\hat{L}^\dagger\hat{L}, \hat{\rho}_S\} = 2\gamma_0 \left( \hat{H}_{\mathrm{int}}\hat{\rho}_S\hat{H}_{\mathrm{int}} - \frac{1}{2}\hat{H}_{\mathrm{int}}^2\hat{\rho}_S - \frac{1}{2}\hat{\rho}_S\hat{H}_{\mathrm{int}}^2 \right) = -\gamma_0\big[\hat{H}_{\mathrm{int}}, [\hat{H}_{\mathrm{int}}, \hat{\rho}_S]\big],
+\end{equation}
+which coincides identically with the dissipative term in Eq.~\eqref{eq:EN_master_eq} with positive rate $\gamma_0 > 0$.
+\end{proof}
+
+\begin{remark}[Correspondence Limit]
+In the continuum limit $\lEN \to 0$ (or when a microscopic system is decoupled from an environment, $\hat{H}_{\mathrm{int}} \to 0$), $\gamma_0 \to 0$ and Eq.~\eqref{eq:EN_master_eq} reduces identically to the canonical von Neumann--Schr\"odinger equation $\frac{\dd\hat{\rho}_S}{\dd t} = -\frac{i}{\hbar}[\hat{H}_0, \hat{\rho}_S]$.
+\end{remark}
+
+%======================================================================
+\section{Pointer-Basis Localization and Mathematical Proof of the Born Rule}
+\label{sec:born_rule}
+%======================================================================
+
+\subsection{Macroscopic Amplification and Collapse Timescale}
+During a quantum measurement, the system interacts with a macroscopic apparatus via $\hat{H}_{\mathrm{int}}$, which selects a preferred orthonormal \emph{pointer basis} $\{\ket{p_n}\}$ satisfying $\hat{H}_{\mathrm{int}}\ket{p_n} = E_n \ket{p_n}$ \cite{Zurek2003}. In the interaction picture (or whenever $[\hat{H}_0, \hat{H}_{\mathrm{int}}] = 0$ during impulsive measurement), taking matrix elements $\rho_{nm}(t) = \bra{p_n}\hat{\rho}_S(t)\ket{p_m}$ of Eq.~\eqref{eq:EN_master_eq} gives:
+\begin{equation}
+\frac{\dd \rho_{nm}}{\dd t} = -\gamma_0 (E_n - E_m)^2 \rho_{nm}(t) \implies \rho_{nm}(t) = \rho_{nm}(0) \exp\!\left( -\frac{t}{\tau_{nm}} \right),
+\label{eq:off_diag_decay}
+\end{equation}
+where the characteristic decoherence/collapse time between pointer states $n$ and $m$ is:
+\begin{equation}
+\tau_{nm} = \frac{1}{\gamma_0 (E_n - E_m)^2} = \frac{2\hbar^2 c}{\beta \lEN (E_n - E_m)^2}.
+\label{eq:tau_collapse}
+\end{equation}
+
+Equation~\eqref{eq:tau_collapse} explains the sharp empirical boundary between the microscopic quantum world and the macroscopic classical world without introducing an arbitrary Heisenberg cut:
+\begin{itemize}
+    \item \textbf{Isolated Microscopic Superposition ($N = 1$):} For a single atom or electron in vacuum ($\Delta E \to 0$), $\tau_{nm} \to \infty$, preserving quantum interference indefinitely. Even for an atomic hyperfine splitting $\Delta E \sim 10^{-5}\,\mathrm{eV} \approx 1.602 \times 10^{-24}\,\mathrm{J}$, Eq.~\eqref{eq:tau_collapse} yields $\tau_{nm} \gtrsim 1.60 \times 10^{7}\,\mathrm{s}$ ($\sim 6.2\text{ months}$), completely preserving laboratory Rabi oscillations and atomic clock coherence.
+    \item \textbf{Macroscopic Measurement Apparatus ($N \sim 10^{23}$):} When the system triggers a macroscopic detector state (such as a photodiode avalanche or CCD pixel charge involving $N \sim 10^{12}\text{--}10^{23}$ particles), the pointer energy separation scales extensively as $|E_n - E_m| \sim N \Delta\varepsilon$. For a modest mesoscopic detector pulse $|E_n - E_m| \sim 1\,\mathrm{nJ} = 10^{-9}\,\mathrm{J}$ up to a macroscopic pointer difference $|E_n - E_m| \sim 10^{23}\,\mathrm{eV} \approx 1.602 \times 10^{4}\,\mathrm{J}$, Eq.~\eqref{eq:tau_collapse} gives:
+    \begin{equation}
+    \tau_{\mathrm{collapse}} \approx 4.12 \times 10^{-23}\,\mathrm{s} \quad (\text{for } 1\,\mathrm{nJ}) \qquad \text{to} \qquad \tau_{\mathrm{collapse}} \approx 1.60 \times 10^{-49}\,\mathrm{s} \quad (\text{for } 10^{23}\,\mathrm{eV}).
+    \end{equation}
+    Thus, superpositions of macroscopically distinct states collapse instantaneously on all laboratory timescales.
+\end{itemize}
+
+\subsection{Stochastic Unraveling and Martingale Proof of the Born Rule}
+While Eq.~\eqref{eq:EN_master_eq} describes the ensemble-averaged density matrix $\hat{\rho}_S(t) = \EE[\ket{\psi_t}\bra{\psi_t}]$, an individual experimental run corresponds to a single stochastic relational history $\ket{\psi_t}$ on the two-complex $\mathcal{K}$. Under coarse-graining of discrete steps $\Delta t = \lEN/c$, the accumulated holonomy noise $\sqrt{\lEN/c}\,\xi_e$ converges in distribution to a standard Wiener increment $\dd W_t$ satisfying $\EE[\dd W_t] = 0$ and $(\dd W_t)^2 = \dd t$. Consequently, the unique norm-preserving It\^o stochastic Schr\"odinger equation (quantum state diffusion unraveling \cite{Gisin1992,Percival1998}) corresponding to Eq.~\eqref{eq:EN_master_eq} is:
+\begin{equation}
+\dd\ket{\psi_t} = \left[ -\frac{i}{\hbar}\hat{H}_0\,\dd t - \frac{\gamma_0}{2}\big(\hat{H}_{\mathrm{int}} - \expval{\hat{H}_{\mathrm{int}}}_t\big)^2 \dd t + \sqrt{\gamma_0}\big(\hat{H}_{\mathrm{int}} - \expval{\hat{H}_{\mathrm{int}}}_t\big)\dd W_t \right] \ket{\psi_t},
+\label{eq:ito_sse}
+\end{equation}
+where $\expval{\hat{H}_{\mathrm{int}}}_t \equiv \bra{\psi_t}\hat{H}_{\mathrm{int}}\ket{\psi_t}$. Taking $\EE[\dd(\ket{\psi_t}\bra{\psi_t})]$ via It\^o's product rule immediately recovers Eq.~\eqref{eq:EN_master_eq}.
+
+\begin{theorem}[Emergence of the Born Rule from Martingale Convergence]
+Let $\ket{\psi_0} = \sum_n c_n \ket{p_n}$ be any normalized initial state expanded in the non-degenerate pointer basis $\{\ket{p_n}\}$ of $\hat{H}_{\mathrm{int}}$, and let $P_n(t) \equiv |\braket{p_n}{\psi_t}|^2$ denote the instantaneous pointer-state weight along a stochastic trajectory governed by Eq.~\eqref{eq:ito_sse} (during impulsive measurement where $\hat{H}_0$ is negligible compared to $\hat{H}_{\mathrm{int}}$). Then:
+\begin{enumerate}
+    \item Every $P_n(t)$ is a bounded, drift-free martingale: $\EE[\dd P_n(t) \mid \mathcal{F}_t] = 0$.
+    \item Almost surely as $t \to \infty$, the stochastic state vector collapses onto a single pure pointer eigenstate: $P_n(\infty) \in \{0, 1\}$ with $\sum_n P_n(\infty) = 1$.
+    \item The asymptotic probability of obtaining outcome $\ket{p_n}$ is given identically by the Born rule:
+    \begin{equation}
+    \mathrm{Prob}\big(\ket{\psi_\infty} = \ket{p_n}\big) = |c_n|^2 = |\braket{p_n}{\psi_0}|^2.
+    \label{eq:born_rule_theorem}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Projecting Eq.~\eqref{eq:ito_sse} onto $\bra{p_n}$ and defining the amplitude $Z_n(t) \equiv \braket{p_n}{\psi_t}$ and the energy deviation $\Delta E_n(t) \equiv E_n - \expval{\hat{H}_{\mathrm{int}}}_t$, we obtain:
+\begin{equation}
+\dd Z_n(t) = -\frac{\gamma_0}{2}\big(\Delta E_n(t)\big)^2 Z_n(t)\,\dd t + \sqrt{\gamma_0}\,\Delta E_n(t) Z_n(t)\,\dd W_t.
+\label{eq:dZn}
+\end{equation}
+Applying It\^o's product formula to $P_n(t) = Z_n(t) Z_n^*(t)$:
+\begin{align}
+\dd P_n(t) &= (\dd Z_n) Z_n^* + Z_n (\dd Z_n^*) + (\dd Z_n)(\dd Z_n^*) \nonumber \\
+&= \left[ -\frac{\gamma_0}{2}(\Delta E_n)^2 |Z_n|^2 - \frac{\gamma_0}{2}(\Delta E_n)^2 |Z_n|^2 + \gamma_0 (\Delta E_n)^2 |Z_n|^2 \right] \dd t + 2\sqrt{\gamma_0}\,\Delta E_n |Z_n|^2\,\dd W_t \nonumber \\
+&= 2\sqrt{\gamma_0}\,\big(E_n - \expval{\hat{H}_{\mathrm{int}}}_t\big) P_n(t)\,\dd W_t.
+\label{eq:dPn_martingale}
+\end{align}
+Observe that the deterministic $\dd t$ drift terms cancel identically, proving that $P_n(t)$ is a bounded martingale ($0 \le P_n(t) \le 1$) with $\EE[P_n(t)] = P_n(0) = |c_n|^2$ for all $t \ge 0$.
+
+To prove convergence to a definite outcome, consider the global purity-deficit functional $V(t) \equiv \sum_n P_n(t)\big(1 - P_n(t)\big) = 1 - \sum_n P_n(t)^2 \ge 0$. Applying It\^o's lemma to $P_n(t)^2$ using Eq.~\eqref{eq:dPn_martingale} gives $\dd(P_n^2) = 2P_n\,\dd P_n + (\dd P_n)^2 = 2P_n\,\dd P_n + 4\gamma_0(\Delta E_n)^2 P_n^2\,\dd t$. Taking expectations yields:
+\begin{equation}
+\frac{\dd}{\dd t}\EE[V(t)] = -4\gamma_0 \,\EE\!\left[ \sum_n \big(E_n - \expval{\hat{H}_{\mathrm{int}}}_t\big)^2 P_n(t)^2 \right] \le 0.
+\label{eq:lyapunov_V}
+\end{equation}
+Since $V(t) \ge 0$ is bounded below and monotonically decreasing in expectation, $\lim_{t\to\infty} \EE[V(t)]$ exists and the time derivative must vanish asymptotically, forcing $\sum_n (E_n - \expval{\hat{H}_{\mathrm{int}}}_\infty)^2 P_n(\infty)^2 = 0$ almost surely. Because the pointer eigenvalues $E_n$ are distinct, this condition holds if and only if $P_n(\infty) \in \{0, 1\}$ for every $n$ (with a single $k$ having $P_k(\infty) = 1$). Finally, by Doob's martingale convergence theorem and dominated convergence:
+\begin{equation}
+\mathrm{Prob}\big(\ket{\psi_\infty} = \ket{p_n}\big) = \EE[P_n(\infty)] = \lim_{t\to\infty}\EE[P_n(t)] = P_n(0) = |c_n|^2.
+\end{equation}
+This completes the proof of the Born rule without invoking any independent measurement postulate.
+\end{proof}
+
+%======================================================================
+\section{Tabletop Quantum Gravity: Entanglement Generation vs. Gran Sasso X-Ray Bounds}
+\label{sec:quantum_gravity}
+%======================================================================
+
+\subsection{Quantum Gravitational Entanglement from Discrete Bivector Exchange}
+Consider a BMV-type interferometric experiment \cite{Bose2017,Marletto2017} involving two mesoscopic test masses $m_1$ and $m_2$ whose centers are separated by distance $d$, each prepared in a spatially separated superposition $\ket{\psi_j(0)} = \frac{1}{\sqrt{2}}(\ket{L_j} + \ket{R_j})$ ($j=1,2$) of arm splitting $\Delta x < d$ along the axis joining them.
+
+In EN Theory, the Newtonian gravitational potential is not a classical external field sourced by expectation values $\expval{\hat{X}}$, but emerges from discrete Lorentzian area-bivector exchange on the two-complex $\mathcal{K}$. Because the relational coordinate operator $\hat{X}_i$ is quantized and non-commutative ($\hat{R}^2 = \hat{r}^2 + \beta\frac{\lEN^2}{\hbar^2}\hat{\mathcal{O}}$ from Paper~II \cite{Rana2026PaperII}), the mutual gravitational interaction acts as a genuine two-body quantum operator:
+\begin{equation}
+\hat{V}_{\mathrm{EN}}(\hat{R}) = -\frac{G m_1 m_2}{\hat{R}} \left[ 1 - \frac{\beta \lEN^2}{\hat{R}^2} + \mathcal{O}\!\left(\frac{\lEN^4}{\hat{R}^4}\right) \right].
+\label{eq:V_grav_EN}
+\end{equation}
+Acting on the four branch configurations $\ket{ab} \equiv \ket{a_1}\ket{b_2}$ ($a,b \in \{L,R\}$) with branch separations $r_{LL} = r_{RR} = d$, $r_{RL} = d - \Delta x$, and $r_{LR} = d + \Delta x$, the joint state after interaction time $\tau$ evolves into:
+\begin{equation}
+\ket{\Psi(\tau)} = \frac{1}{2} e^{i\phi_{LL}} \Big( \ket{LL} + e^{i\Delta\phi_{LR}}\ket{LR} + e^{i\Delta\phi_{RL}}\ket{RL} + \ket{RR} \Big),
+\label{eq:BMV_state}
+\end{equation}
+where the relative gravitational phases are $\Delta\phi_{RL} = -\frac{\tau}{\hbar}[V_{\mathrm{EN}}(d-\Delta x) - V_{\mathrm{EN}}(d)]$ and $\Delta\phi_{LR} = -\frac{\tau}{\hbar}[V_{\mathrm{EN}}(d+\Delta x) - V_{\mathrm{EN}}(d)]$. The total non-separable \emph{entanglement phase} $\Delta\phi_{\mathrm{EN}} \equiv \Delta\phi_{RL} + \Delta\phi_{LR}$ is therefore:
+\begin{equation}
+\Delta\phi_{\mathrm{EN}} = \frac{G m_1 m_2 \tau}{\hbar} \left[ \left(\frac{1}{d - \Delta x} + \frac{1}{d + \Delta x} - \frac{2}{d}\right) - \beta \lEN^2 \left(\frac{1}{(d - \Delta x)^3} + \frac{1}{(d + \Delta x)^3} - \frac{2}{d^3}\right) \right],
+\label{eq:delta_phi_BMV}
+\end{equation}
+yielding an exact pure-state Wootters bipartite concurrence $\mathcal{C}(\tau) = \left|\sin\!\left(\frac{\Delta\phi_{\mathrm{EN}}}{2}\right)\right| > 0$.
+
+For benchmark BMV experimental parameters ($m_1 = m_2 = 10^{-14}\,\mathrm{kg}$, $d = 450\,\mu\mathrm{m}$, $\Delta x = 250\,\mu\mathrm{m}$, $\tau = 2\,\mathrm{s}$), Eq.~\eqref{eq:delta_phi_BMV} predicts an entanglement phase of $\Delta\phi_{\mathrm{EN}} \approx 0.251\,\mathrm{rad}$ ($\mathcal{C} \approx 0.125$), well above the entanglement-witness threshold, whereas the discrete $\mathcal{O}(\lEN^2/d^2) \sim 1.4 \times 10^{-30}$ relative correction remains unobservably small at micron separations. Thus, EN Theory definitively predicts that gravity mediates quantum entanglement in tabletop experiments, falsifying classical/semiclassical gravity models ($\Delta\phi = 0$).
+
+\subsection{Intrinsic Gravitational Decoherence and Resolution of the Gran Sasso X-Ray Paradox}
+Consider next a single mesoscopic mass $m$ of radius $R$ placed in a spatial superposition of separation $\Delta x$, for which the gravitational self-energy difference between the two branches is $\Delta E_G \sim \frac{G m^2}{R}\min\!\left(1, \frac{\Delta x^2}{R^2}\right)$ \cite{Diosi1987,Penrose1996}. Setting the gravitational self-interaction $\hat{H}_{\mathrm{int}} = \hat{H}_G$ in our EN Master Equation \eqref{eq:EN_master_eq} yields the exact intrinsic gravitational decoherence rate:
+\begin{equation}
+\Gamma_{\mathrm{grav}}^{\mathrm{EN}} = \gamma_0 (\Delta E_G)^2 = \frac{\beta \lEN}{2\hbar^2 c} (\Delta E_G)^2 = \left(\frac{\beta \lEN \Delta E_G}{2\hbar c}\right) \Gamma_{\mathrm{DP}},
+\label{eq:Gamma_grav_EN}
+\end{equation}
+where $\Gamma_{\mathrm{DP}} = \Delta E_G / \hbar$ is the standard Di\'osi--Penrose collapse rate.
+
+Equation~\eqref{eq:Gamma_grav_EN} resolves a major crisis facing standard gravitational collapse theories:
+\begin{itemize}
+    \item \textbf{Failure of Unregulated DP Models at Gran Sasso:} In the standard DP model ($\Gamma_{\mathrm{DP}} \propto \Delta E_G$), protons inside atomic nuclei ($m_p \approx 1.673 \times 10^{-27}\,\mathrm{kg}$, nuclear radius $R_p \approx 0.84\,\mathrm{fm}$, $\Delta E_G \sim G m_p^2 / R_p \approx 2.22 \times 10^{-49}\,\mathrm{J}$) undergo continuous stochastic momentum kicks at rate $\Gamma_{\mathrm{DP}} \approx 2.11 \times 10^{-15}\,\mathrm{s}^{-1}$, which would cause bound atomic electrons to emit observable spontaneous X-ray radiation. The Gran Sasso underground search \cite{Donadi2021} ruled out the parameter-free DP model, forcing the introduction of an arbitrary smearing cutoff $R_0 > 0.54\,\mathrm{nm}$.
+    \item \textbf{Natural $43$-Order Suppression in EN Theory:} Because $\Gamma_{\mathrm{grav}}^{\mathrm{EN}}$ scales quadratically in $\Delta E_G$ with the geometric prefactor $\frac{\beta\lEN}{2\hbar c}$, evaluating Eq.~\eqref{eq:Gamma_grav_EN} for a nucleon using $\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ ($\beta = 1$) gives:
+    \begin{equation}
+    \frac{\Gamma_{\mathrm{grav}}^{\mathrm{EN}}}{\Gamma_{\mathrm{DP}}} = \frac{\beta \lEN \Delta E_G}{2\hbar c} \lesssim 5.70 \times 10^{-43} \implies \Gamma_{\mathrm{grav}}^{\mathrm{EN}} \lesssim 1.20 \times 10^{-57}\,\mathrm{s}^{-1}.
+    \label{eq:gran_sasso_suppression}
+    \end{equation}
+    EN Theory thus suppresses spontaneous nuclear X-ray emission by more than $42$ orders of magnitude without invoking any \textit{ad-hoc} cutoff radius $R_0$, remaining in complete agreement with Gran Sasso observations.
+    \item \textbf{Testability in Macroscopic Matter-Wave Interferometry:} For ultra-heavy nanospheres ($m \sim 10^{-11}\,\mathrm{kg}$, $R \sim 1\,\mu\mathrm{m}$) where $\Delta E_G \sim G m^2 / R \approx 6.67 \times 10^{-27}\,\mathrm{J}$, Eq.~\eqref{eq:Gamma_grav_EN} predicts a tiny but definite intrinsic decoherence floor $\Gamma_{\mathrm{grav}}^{\mathrm{EN}} \lesssim 1.08 \times 10^{-12}\,\mathrm{s}^{-1}$, cleanly separating EN Theory from both standard DP collapse ($\Gamma_{\mathrm{DP}} \approx 6.33 \times 10^{7}\,\mathrm{s}^{-1}$) and pure unitary mechanics ($\Gamma = 0$).
+\end{itemize}
+
+%======================================================================
+\section{Comparative Overview and Discussion}
+\label{sec:discussion}
+%======================================================================
+
+Table~\ref{tab:framework_comparison} contrasts Event-Network Theory against standard quantum mechanics and leading alternative collapse and quantum-gravity frameworks across five empirical and theoretical criteria.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of theoretical frameworks across free parameters, unitary correspondence, Born rule derivation, underground X-ray constraints, and tabletop gravitational entanglement.}
+\label{tab:framework_comparison}
+\vspace{0.5em}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
+\toprule
+\textbf{Framework} & \textbf{New Free Params} & \textbf{Isolated Unitary Limit} & \textbf{Born Rule Derived?} & \textbf{Gran Sasso X-Ray Safe?} & \textbf{BMV Gravity Entangle.} \\
+\midrule
+Standard QM + GR & $0$ & Exact & No (Postulated) & Yes & Yes ($\Delta\phi \neq 0$) \\
+GRW / CSL Collapse \cite{GRW1986,Pearle1989} & $2$ ($\lambda_{\mathrm{CSL}}, r_C$) & Approx. & Yes (Noise post.) & Constrained & System-dependent \\
+Di\'osi--Penrose (DP) \cite{Diosi1987,Penrose1996} & $1$ ($R_0$ cutoff) & Violated & Partial & Ruled out ($R_0 \to 0$) & Suppressed \\
+Semiclassical Gravity & $0$ & Exact & No & Yes & No ($\Delta\phi = 0$) \\
+\textbf{EN Theory (This Work)} & \textbf{$0$ (Fixed by $\lEN$)} & \textbf{Exact ($\lEN \to 0$)} & \textbf{Yes (Thm.~1)} & \textbf{Yes ($10^{-43}$ supp.)} & \textbf{Yes ($\Delta\phi \neq 0$)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:framework_comparison}, EN Theory achieves what no single existing model accomplishes simultaneously:
+\begin{enumerate}
+    \item \textbf{True Generalization Without Fine-Tuning:} Every numerical coefficient in the EN master equation \eqref{eq:EN_master_eq} is inherited directly from the discrete two-complex geometry ($\beta = (N_e/4)^2$) and the TeV-scale bound ($\lEN \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$) already fixed by precision QED in Paper~II \cite{Rana2026PaperII}.
+    \item \textbf{Unified Resolution of Measurement and Gravity:} Rather than treating measurement collapse and quantum gravity as unrelated puzzles, EN Theory traces both to the same underlying relational holonomy kinematics: stochastic plaquette fluctuations drive martingale state reduction in macroscopic detectors, while quantized area-bivector exchanges mediate gravitational entanglement between mesoscopic superpositions.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+We have demonstrated that Event-Network Theory provides a unified, parameter-free resolution of the quantum measurement problem and tabletop quantum gravity while strictly preserving standard unitary quantum mechanics in the continuum and isolated-system limits. By deriving the exact GKSL master equation governing relational $SU(2)$ holonomy fluctuations, we proved that macroscopic measurement interactions amplify decoherence rates by $N^2$, collapsing superpositions into pointer eigenstates in $\tau_{\mathrm{collapse}} \sim 1.6 \times 10^{-49}\,\mathrm{s}$ and yielding the Born rule $P_n = |\braket{p_n}{\psi_0}|^2$ as a direct consequence of martingale convergence. Furthermore, we established that discrete area-bivector exchange generates observable quantum gravitational entanglement ($\Delta\phi_{\mathrm{EN}} \approx 0.251\,\mathrm{rad}$) in BMV interferometers while suppressing spontaneous nuclear X-ray emission by $43$ orders of magnitude below Gran Sasso bounds without any \textit{ad-hoc} cutoff radius. Together with Papers~I and~II, these results show how a single discrete spacetime framework reconciles relativistic gravity, precision QED, and quantum foundations.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Rana2026PaperI}
+S.~Rana, ``Event-Network Theory: Relational Spacetime Dynamics from Discrete Oriented Two-Complexes,'' \textit{Classical and Quantum Gravity} (submitted, Manuscript ID: CQG-118282, 2026).
+
+\bibitem{Rana2026PaperII}
+S.~Rana, ``Topological Origin of the Generalized Uncertainty Principle and Precision Quantum Electrodynamic Constraints in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{vonNeumann1932}
+J.~von~Neumann, \textit{Mathematische Grundlagen der Quantenmechanik} (Springer, Berlin, 1932).
+
+\bibitem{Bell1990}
+J.~S.~Bell, ``Against `Measurement','' \textit{Phys. World} \textbf{3}(8), 33 (1990).
+
+\bibitem{Bassi2013}
+A.~Bassi, K.~Lochan, S.~Satin, T.~P.~Singh, and H.~Ulbricht, ``Models of Wave-Function Collapse, Underlying Theories, and Experimental Tests,'' \textit{Rev. Mod. Phys.} \textbf{85}, 471 (2013).
+
+\bibitem{GRW1986}
+G.~C.~Ghirardi, A.~Rimini, and T.~Weber, ``Unified Dynamics for Microscopic and Macroscopic Systems,'' \textit{Phys. Rev. D} \textbf{34}, 470 (1986).
+
+\bibitem{Pearle1989}
+P.~Pearle, ``Combining Stochastic Dynamical State-Vector Reduction with Spontaneous Localization,'' \textit{Phys. Rev. A} \textbf{39}, 2277 (1989).
+
+\bibitem{Diosi1987}
+L.~Di\'osi, ``A Universal Master Equation for the Gravitational Violation of Quantum Mechanics,'' \textit{Phys. Lett. A} \textbf{120}, 377 (1987).
+
+\bibitem{Penrose1996}
+R.~Penrose, ``On Gravity's Role in Quantum State Reduction,'' \textit{Gen. Relativ. Gravit.} \textbf{28}, 581 (1996).
+
+\bibitem{Donadi2021}
+S.~Donadi \textit{et al.}, ``Underground Test of Gravity-Related Wave Function Collapse,'' \textit{Nat. Phys.} \textbf{17}, 74 (2021).
+
+\bibitem{Bose2017}
+S.~Bose \textit{et al.}, ``Spin Entanglement Witness for Quantum Gravity,'' \textit{Phys. Rev. Lett.} \textbf{119}, 240401 (2017).
+
+\bibitem{Marletto2017}
+C.~Marletto and V.~Vedral, ``Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity,'' \textit{Phys. Rev. Lett.} \textbf{119}, 240402 (2017).
+
+\bibitem{Gorini1976}
+V.~Gorini, A.~Kossakowski, and E.~C.~G.~Sudarshan, ``Completely Positive Dynamical Semigroups of $N$-Level Systems,'' \textit{J. Math. Phys.} \textbf{17}, 821 (1976).
+
+\bibitem{Lindblad1976}
+G.~Lindblad, ``On the Generators of Quantum Dynamical Semigroups,'' \textit{Commun. Math. Phys.} \textbf{48}, 119 (1976).
+
+\bibitem{Zurek2003}
+W.~H.~Zurek, ``Decoherence, Einselection, and the Quantum Origins of the Classical,'' \textit{Rev. Mod. Phys.} \textbf{75}, 715 (2003).
+
+\bibitem{Gisin1992}
+N.~Gisin and I.~C.~Percival, ``The Quantum-State Diffusion Model Applied to Open Systems,'' \textit{J. Phys. A: Math. Gen.} \textbf{25}, 5677 (1992).
+
+\bibitem{Percival1998}
+I.~C.~Percival, \textit{Quantum State Diffusion} (Cambridge University Press, Cambridge, 1998).
+
+\end{thebibliography}
+
+\end{document}

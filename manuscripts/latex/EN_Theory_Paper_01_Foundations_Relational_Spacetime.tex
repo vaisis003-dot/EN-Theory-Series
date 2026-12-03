@@ -1,0 +1,432 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{navy}{RGB}{22, 48, 86}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    citecolor=navy,
+    urlcolor=navy
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+
+\title{\textbf{\color{navy}Event-Network Theory: Relational Bivector Kinematics, Covariant Holonomy Dynamics, and Multi-Scale Observational Constraints}}
+\author{\textbf{Sohel Rana}\thanks{ORCID: \texttt{0009-0000-6248-8556}; Electronic address: \texttt{vaisis003@gmail.com}}\\ \small Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present Event-Network (EN) Theory, a background-independent relational framework in which macroscopic spacetime geometry, classical and strong-field gravitation, quantum interference, and effective gauge-matter couplings emerge from a discrete oriented two-complex of causal transitions and closed event-cycles. Starting from six postulates without assuming a pre-existing differentiable manifold or background metric, we assign an intrinsic Lorentzian area bivector $A_{w,p}^{IJ} \in \Lambda^2(\mathbb{R}^{1,3})$ scaled by an elementary area $l_{\mathrm{EN}}^2$ and action quantum $\hbar_{\mathrm{EN}}$ to each elementary plaquette $p$, and a local Lorentz transport element $U_e \in SO(1,3)$ to each directed edge $e$. Projecting $A_w^{IJ}$ onto an observer's four-velocity $u^I$ decomposes geometric area orthogonally into spatial and temporal-boost sectors ($A_w = A_o + \Delta A$). In the continuum limit ($\epsilon \to 0$), directional isotropy and Cartan simplicity ($I_2 = \frac{1}{4}\epsilon_{IJKL}A_w^{IJ}A_w^{KL} = 0$) reduce the covariant plaquette action $S_{\mathrm{EN}}$ identically to the Einstein--Hilbert action, yielding Newton's constant $G = l_{\mathrm{EN}}^2 / (8\pi \beta_{\mathrm{net}} \hbar_{\mathrm{EN}})$, full $3+1$ Dirac-bracket closure of the hypersurface-deformation algebra ($\lambda = 1$, $Q^{ab} = q^{ab}$) with two ghost-free tensor degrees of freedom, algebraic vacuum torsion ($T^\lambda_{\mu\nu} = 0$), and exact Schwarzschild and Kerr vacuum metrics. Statistical isotropy of the $SO(1,3)$-covariant network preserves flat-space photon Lorentz invariance ($\xi_1 = \xi_2 = 0$), rendering astrophysical gamma-ray burst dispersion bounds non-restrictive while establishing bound states and spin-bivector couplings as the primary probes. At Planckian curvature scales, effective $SU(2)$ holonomy bounds replace the Big Bang singularity with a deterministic bounce ($\rho_{\mathrm{crit}} \approx 1.59\,\rho_{\mathrm{P}}$ for unit-edge $a_0=1$, or $0.2664\,\rho_{\mathrm{P}}$ at the minimal area gap) and regularize black hole interiors ($r_{\min} \approx 0.2821\,l_{\mathrm{EN}}$), while horizon puncture counting reproduces $S_{\mathrm{BH}} = A/(4l_{\mathrm{P}}^2) - \frac{3}{2}\ln(A/l_{\mathrm{P}}^2)$ with $\gamma_{\mathrm{EN}} \approx 0.274067$ and fixes $\beta_{\mathrm{net}} = 2\pi/\gamma_{\mathrm{EN}} \approx 22.92$. Finally, we derive three complementary tree-level observational tests across distinct physical regimes: (i) a 2PN gravitational-wave inspiral phase shift $\Delta\Psi_{\mathrm{GW}}(f) \propto l_{\mathrm{EN}}^2 f^{-1/3}$ in compact binaries ($l_{\mathrm{EN}} \le 6.88 \times 10^2\,\mathrm{m}$ from GW170817), (ii) a quadratic hydrogenic energy shift $\Delta E^{\mathrm{hol}}_{n,l} \propto Z^4 \mu^3 l_{\mathrm{EN}}^2$ ($l_{\mathrm{EN}} < 2.19 \times 10^{-17}\,\mathrm{m}$ from $1\mathrm{S}\text{--}2\mathrm{S}$ spectroscopy, motivating a proton-radius-free triple-transition tabletop laser experiment), and (iii) a relativistic lepton anomalous magnetic moment shift $\Delta a_l^{\mathrm{hol}} \propto (m_l l_{\mathrm{EN}})^2$ confining the fundamental scale to the finite tree-level window $l_{\mathrm{EN}} \in [2.22 \times 10^{-35}\,\mathrm{m},\, 4.26 \times 10^{-19}\,\mathrm{m}]$ from Fermilab muon $g-2$ measurements (further tightened to $l_{\mathrm{EN}} \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ when 1-loop compact $S^3$ propagator form factors are included).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Background-independent quantum gravity; discrete spacetime; relational bivectors; canonical constraint closure; Lorentz invariance; black hole entropy; precision spectroscopy; muon anomalous magnetic moment.
+
+\noindent\textbf{PACS:} 04.60.-m, 04.60.Pp, 04.20.Fy, 04.70.Dy, 32.30.-r
+
+\section{Introduction}
+
+A persistent foundational challenge in theoretical physics lies in reconciling the geometric description of gravitation in General Relativity (GR) with the quantum mechanical description of matter and gauge interactions. In GR, spacetime is a smooth, dynamical Lorentzian manifold $(\mathcal{M}, g_{\mu\nu})$ whose curvature is determined by the stress-energy distribution of matter. In Quantum Mechanics (QM) and Quantum Field Theory (QFT), by contrast, that same manifold acts as a fixed kinematic background upon which operator-valued fields propagate. When extrapolated to arbitrarily short distance scales, the continuum hypothesis produces ultraviolet divergences in perturbative quantum gravity and leads to geodesic incompleteness at classical spacetime singularities inside black holes and at the initial cosmological epoch.
+
+Several background-independent research programs have sought to replace the differentiable manifold with pre-geometric combinatorial structures. Regge Calculus discretizes Riemannian and Lorentzian geometry using piecewise-linear simplicial complexes whose deficit angles encode curvature \cite{Regge1961}. Causal Set Theory replaces the smooth manifold with a locally finite partially ordered set in which causal order determines conformal geometry and element counting determines spacetime volume \cite{Bombelli1987}. Plebanski and Holst formulations reformulate four-dimensional gravity in terms of $SO(1,3)$-valued bivector two-forms subject to algebraic simplicity constraints \cite{Plebanski1977, Holst1996}, providing the classical foundation for Loop Quantum Gravity (LQG) and covariant spin-foam models \cite{Ashtekar2004, Rovelli2004, BarrettCrane1998, Perez2013}.
+
+Event-Network (EN) Theory approaches the emergence of spacetime and quantum dynamics from a distinct relational starting point. Rather than beginning with canonically quantized spatial 3-geometries on a pre-selected foliation or fixed simplicial edge lengths, EN Theory models the microscopic substrate as an oriented two-complex $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{C})$ of discrete events, directed causal transitions, and closed two-dimensional event-cycles (plaquettes) carrying intrinsic four-dimensional Lorentzian area bivectors $A_{w,p}^{IJ} \in \Lambda^2(\mathbb{R}^{1,3})$. Crucially, the separation of spacetime into spatial geometry and temporal evolution is not built into the microscopic variables; instead, it arises relationally when $A_w^{IJ}$ is projected onto the local four-velocity $u^I$ of an embedded observer, splitting geometric area orthogonally into an observed spatial bivector $A_o^{IJ}$ and a temporal-boost residual $\Delta A^{IJ}$.
+
+The purpose of this paper is to present a self-contained, methodologically disciplined formulation of Event-Network Theory encompassing its six relational postulates, bivector kinematics, continuum covariant action, canonical constraint closure, perturbative ghost freedom, flat-space Lorentz invariance, strong-field black hole and gravitational-wave limits, effective singularity resolution, quantum decoherence, and laboratory spectroscopic and magnetic-moment constraints. To ensure clarity and rigor, we explicitly distinguish between exact mathematical theorems derived from the postulates, conditions selected by Lorentz and geometric consistency, effective phenomenological models at Planckian scales, and open problems reserved for non-perturbative quantization. Complete line-by-line derivations, expanded postulate proofs, perturbation integrals, matrix inversions, and numerical benchmarks are collected in the companion Supplemental Material \cite{Rana2026Supp}.
+
+\section{Fundamental Postulates and Relational Bivector Kinematics}
+
+To avoid circularity, no smooth manifold, coordinate chart, or background metric $g_{\mu\nu}$ is assumed at the microscopic level. Continuous spacetime geometry must emerge from discrete relational primitives governed by six postulates (examined in full mathematical detail in Appendix A of \cite{Rana2026Supp}).
+
+\paragraph{Postulate 1 (Discrete Relational Substrate).}
+The fundamental substrate of physical reality is a countable, locally finite, oriented two-complex $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{C})$, where $\mathcal{V}$ is a discrete set of elementary events (vertices), $\mathcal{E}$ is a set of directed causal transitions (edges $e : v \to v'$), and $\mathcal{C}$ is a set of oriented elementary closed event-cycles (plaquettes $p \in \mathcal{C}$ bounded by $\partial p \subset \mathcal{E}$).
+\emph{Physical Rationale.} Isolated vertices (0-cells) possess no geometric structure, and individual directed edges (1-cells) encode only causal adjacency. Closed two-dimensional event-cycles (2-cells) are the minimal combinatorial units capable of supporting intrinsic area, planar orientation, closed-loop curvature holonomy, and quantum interference phases while imposing a natural short-distance cutoff against continuum ultraviolet divergences.
+
+\paragraph{Postulate 2 (Intrinsic Area Bivector and Fundamental Scales).}
+Each elementary event-cycle $p \in \mathcal{C}$ carries an intrinsic four-dimensional Lorentzian bivector $A_{w,p}^{IJ} = -A_{w,p}^{JI} \in \Lambda^2(\mathbb{R}^{1,3})$, where internal indices $I, J \in \{0, 1, 2, 3\}$ are raised and lowered with the flat Minkowski internal metric $\eta_{IJ} = \mathrm{diag}(-1, +1, +1, +1)$. The network is characterized by two fundamental dimensional constants: an elementary area scale $l_{\mathrm{EN}}^2$ and an elementary action quantum $\hbar_{\mathrm{EN}}$.
+\emph{Physical Rationale.} In four spacetime dimensions, curvature two-forms and gauge fluxes integrate naturally over two-dimensional surfaces rather than one-dimensional curves \cite{Plebanski1977, Perez2013}. Assigning an antisymmetric bivector $A_w^{IJ} \in \Lambda^2(\mathbb{R}^{1,3})$ encodes two-dimensional planar orientation and internal $SO(1,3)$ Lorentz covariance prior to the emergence of a spacetime metric, while $l_{\mathrm{EN}}^2$ and $\hbar_{\mathrm{EN}}$ set the microscopic geometric and quantum scales whose ratio governs gravitational coupling.
+
+\paragraph{Postulate 3 (Observer Projection and Residual Split).}
+An internal physical observer frame is specified locally by a normalized timelike unit vector $u^I \in \mathbb{R}^{1,3}$ satisfying $\eta_{IJ}u^I u^J = -1$. Via the spatial projection operator $P^I{}_J = \delta^I{}_J + u^I u_J$, the observer resolves the intrinsic bivector $A_w^{IJ}$ into an observed spatial bivector $A_o^{IJ}$ and a temporal-boost residual $\Delta A^{IJ}$:
+\begin{equation}
+A_w^{IJ} = A_o^{IJ} + \Delta A^{IJ}, \qquad A_o^{IJ} \equiv P^I{}_K P^J{}_L A_w^{KL}, \qquad \Delta A^{IJ} \equiv A_w^{IJ} - A_o^{IJ}.
+\label{eq:observer_split}
+\end{equation}
+\emph{Physical Rationale.} An embedded physical observer accesses spatial geometry on an instantaneous rest hypersurface orthogonal to $u^I$, whereas boost-aligned components represent temporal evolution along the observer's worldline. Equation~\eqref{eq:observer_split} builds relational $3+1$ frame splitting directly into the microscopic kinematics without privileging a global time coordinate.
+
+\paragraph{Postulate 4 (Local Lorentz Transport and Microscopic Update Law $F_{\mathrm{EN}}$).}
+Each directed edge $e : v \to v'$ carries an internal Lorentz group transport element $U_e \in SO(1,3)$. Along $e$, the intrinsic bivector evolves according to the covariant microscopic update law
+\begin{equation}
+A_w(v') = F_{\mathrm{EN}}\big(A_w(v), \Delta A(v); U_e\big) = U_e A_w(v) U_e^{-1} + \alpha_e U_e \Delta A(v) U_e^{-1} + \mathcal{J}_e,
+\label{eq:update_law}
+\end{equation}
+where $\alpha_e \in \mathbb{R}$ is an edge-dependent observer-residual coupling parameter and $\mathcal{J}_e \in \Lambda^2(\mathbb{R}^{1,3})$ represents local matter or event-flux injection along $e$.
+\emph{Physical Rationale.} In the absence of a global coordinate frame on $\mathcal{G}$, comparing bivectors at adjacent events requires a local frame transformation $U_e \in SO(1,3)$, which serves as the discrete precursor of the spin connection. Including $\alpha_e \Delta A$ allows us to test whether observer motion can back-react on microscopic transport, while $\mathcal{J}_e$ provides the coupling channel through which matter currents source spacetime torsion and curvature.
+
+\paragraph{Postulate 5 (Holonomy Curvature and Geometric Consistency Conditions).}
+Around any closed elementary event-cycle $p \in \mathcal{C}$ with boundary $\partial p = \{e_1, \dots, e_k\}$, the ordered product of edge transport operators defines the plaquette holonomy
+\begin{equation}
+H_p = \prod_{e \in \partial p} U_e \in SO(1,3),
+\label{eq:holonomy}
+\end{equation}
+whose deviation from the identity encodes discrete curvature. A smooth macroscopic Lorentzian geometry emerges in the dense-network regime provided: (i) the algebraic simplicity constraint $I_2 = \frac{1}{4}\epsilon_{IJKL}A_w^{IJ}A_w^{KL} = 0$ holds, and (ii) transport preserves directional isotropy under edge-orientation reversal ($e \mapsto e^{-1}$).
+\emph{Physical Rationale.} Closed-loop holonomy $H_p$ provides a coordinate-free measure of curvature on a discrete complex ($H_p = \mathbf{1}$ in flat regions; $H_p \neq \mathbf{1}$ in curved regions). A general bivector in $\mathbb{R}^{1,3}$ has six components, whereas a simple geometric plane has five (four up to scale); imposing $I_2 = 0$ suppresses the non-metric bivector mode, while directional isotropy protects local Lorentz invariance.
+
+\paragraph{Postulate 6 (Universal Matter Coupling and Event-Charge Conservation).}
+All physical matter excitations propagating as causal chains on $\mathcal{G}$ couple universally to the same intrinsic bivector field $A_w^{IJ}$, and the discrete exterior divergence of the event-flux two-chain vanishes across closed three-cells ($\partial^* \mathcal{J} = 0$).
+\emph{Physical Rationale.} Universal coupling of matter event-chains to $A_w^{IJ}$ ensures composition-independent free fall (the Weak Equivalence Principle), while $\partial^* \mathcal{J} = 0$ supplies the pre-geometric counterpart of local energy-momentum conservation ($\nabla^\mu T_{\mu\nu} = 0$), guaranteeing inverse-square flux spreading in the weak-field limit.
+
+\begin{table}[h!]
+\centering
+\caption{Structural summary of the six Event-Network postulates and their physical roles.}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Postulate} & \textbf{Mathematical Primitive} & \textbf{Physical \& Geometric Function} \\
+\midrule
+Postulate 1 & Discrete two-complex $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{C})$ & Imposes natural UV cutoff and strict background independence. \\
+Postulate 2 & Intrinsic bivector $A_w^{IJ}$ and scales $(l_{\mathrm{EN}}^2, \hbar_{\mathrm{EN}})$ & Encodes 4D planar geometry pre-metrically and seeds Newton's constant $G$. \\
+Postulate 3 & Observer split $A_w = A_o + \Delta A$ via $u^I$ & Derives relational $3+1$ space-time foliation from observer velocity. \\
+Postulate 4 & Edge transport $U_e$ and update law $F_{\mathrm{EN}}$ & Governs covariant bivector transport, Lorentz symmetry, and matter flux. \\
+Postulate 5 & Cycle holonomy $H_p$, $I_2 = 0$, isotropy & Measures coordinate-free curvature and suppresses non-metric modes. \\
+Postulate 6 & Universal coupling and $\partial^* \mathcal{J} = 0$ & Yields the Weak Equivalence Principle, $1/r^2$ spreading, and $1/r$ gravity. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bivector Orthogonality and Tetrad Reconstruction}
+
+Relative to an observer frame $u^I$ ($u_I u^I = -1$), we define the boost (electric-type) internal vector $E^I \equiv A_w^{IJ}u_J$ and spatial (magnetic-type) internal vector $B^I \equiv (*A_w)^{IJ}u_J = \frac{1}{2}\epsilon^{IJ}{}_{KL}A_w^{KL}u_J$ ($\epsilon_{0123} = +1$), both orthogonal to $u^I$ ($E^I u_I = B^I u_I = 0$).
+
+\begin{theorem}[Orthogonal Decomposition and Tetrad Reconstruction]
+For any intrinsic bivector $A_w^{IJ} \in \Lambda^2(\mathbb{R}^{1,3})$ and timelike unit vector $u^I$:
+\begin{enumerate}
+    \item The observed spatial bivector and temporal-boost residual take the explicit forms $A_o^{IJ} = \epsilon^{IJ}{}_{KL}u^K B^L$ and $\Delta A^{IJ} = u^I E^J - u^J E^I = (u \wedge E)^{IJ}$, satisfying mutual orthogonality $A_{o,IJ}\Delta A^{IJ} = 0$.
+    \item The quadratic Lorentz invariants decompose as $I_1 \equiv \frac{1}{2}A_{w,IJ}A_w^{IJ} = \frac{1}{2}A_{o,IJ}A_o^{IJ} + \frac{1}{2}\Delta A_{IJ}\Delta A^{IJ} = B_I B^I - E_I E^I$ and $I_2 \equiv \frac{1}{4}\epsilon_{IJKL}A_w^{IJ}A_w^{KL} = -2E_I B^I$. Hence $I_1(A_o) + I_1(\Delta A)$ is strictly boost-invariant across all observer frames.
+    \item By Cartan's criterion, $A_w^{IJ} \neq 0$ represents a simple two-dimensional geometric plane ($A_w = v_1 \wedge v_2$) if and only if $I_2 = 0$. When $I_2 = 0$ holds across six independent plaquettes incident at a vertex $v \in \mathcal{V}$, $A_{w,(\mu\nu)}^{IJ}$ factorizes into a coframe tetrad $e_\mu^I(x)$ via
+    \begin{equation}
+    A_{w,(\mu\nu)}^{IJ} = a_0 l_{\mathrm{EN}}^2 \big(*(e_\mu \wedge e_\nu)\big)^{IJ} = \frac{1}{2} a_0 l_{\mathrm{EN}}^2 \epsilon^{IJ}{}_{KL} e_\mu^K e_\nu^L,
+    \label{eq:tetrad_factorization}
+    \end{equation}
+    uniquely inducing the macroscopic Lorentzian metric $g_{\mu\nu}(x) = \eta_{IJ} e_\mu^I(x) e_\nu^J(x)$.
+\end{enumerate}
+\end{theorem}
+
+The algebraic proof of Theorem~1 via projector expansion and Plebanski--Barrett--Crane uniqueness is given in Appendix A of the Supplemental Material \cite{Rana2026Supp}.
+
+\section{Covariant Plaquette Action and Emergent Weak-Field Gravity}
+
+\subsection{Continuum Limit of $F_{\mathrm{EN}}$ and Suppression of Observer Bias}
+
+Consider a dense sequence of network vertices embedded into a smooth four-dimensional region with characteristic lattice spacing $\epsilon \ll L_{\mathrm{curv}}$. Along an edge $e : x^\mu \to x^\mu + \epsilon n^\mu$, expanding $U_e = \exp(\epsilon \omega_\mu n^\mu) = 1 + \epsilon \omega_\mu n^\mu + \mathcal{O}(\epsilon^2)$ in terms of the Lorentz spin connection $\omega_\mu^{IJ}(x) \in \mathfrak{so}(1,3)$ and $\mathcal{J}_e = \epsilon j_\mu(x) n^\mu + \mathcal{O}(\epsilon^2)$ in Eq.~\eqref{eq:update_law} requires $\alpha_e = \epsilon \tilde{\alpha}_\mu(x) n^\mu$ so that $\epsilon \to 0$ does not force $\Delta A = 0$ identically. This yields the continuum transport relation
+\begin{equation}
+D_\mu^{(\omega)} A_w^{IJ} \equiv \partial_\mu A_w^{IJ} + [\omega_\mu, A_w]^{IJ} = \tilde{\alpha}_\mu \Delta A^{IJ} + j_\mu^{IJ}.
+\label{eq:continuum_transport}
+\end{equation}
+Because $\Delta A^{IJ} = (u \wedge E)^{IJ}$ depends explicitly on a preferred timelike observer vector $u^I$, preserving local $SO(1,3)$ Lorentz invariance across all observer frames selects $\tilde{\alpha}_\mu = 0$ (Postulate 5). Applying the tetrad postulate $\partial_\mu e_\nu^I + \omega_\mu{}^I{}_J e_\nu^J - \Gamma^\lambda_{\mu\nu} e_\lambda^I = 0$ and decomposing $\Gamma^\lambda_{\mu\nu} = \mathring{\Gamma}^\lambda_{\mu\nu}(g) + K^\lambda_{\mu\nu}$ into the Levi-Civita connection $\mathring{\Gamma}^\lambda_{\mu\nu}$ and contorsion $K^\lambda_{\mu\nu}$ splits Eq.~\eqref{eq:continuum_transport} into Riemannian metric compatibility ($\mathring{D}_\mu e_\nu^I = 0$) and the algebraic contorsion-flux balance $[K_\mu, A_w]^{IJ} = j_\mu^{IJ}$. In source-free regions ($j_\mu^{IJ} = 0$), contorsion vanishes identically ($K^\lambda_{\mu\nu} = 0$).
+
+Around an elementary rectangular plaquette $p$ spanned by edges $\epsilon \delta x^\mu$ and $\epsilon \delta y^\nu$ with coordinate area $\Delta\sigma_p^{\mu\nu} = \frac{1}{2}(\delta x^\mu \delta y^\nu - \delta x^\nu \delta y^\mu)$, Baker--Campbell--Hausdorff expansion of Eq.~\eqref{eq:holonomy} yields $H_p = \exp(\Theta_p)$ with $\Theta_p^{IJ} = \epsilon^2 F_{\mu\nu}^{IJ}(\omega)\Delta\sigma_p^{\mu\nu} + \mathcal{O}(\epsilon^3)$, where $F_{\mu\nu}^{IJ}(\omega) = \partial_\mu \omega_\nu^{IJ} - \partial_\nu \omega_\mu^{IJ} + [\omega_\mu, \omega_\nu]^{IJ}$ is the curvature two-form.
+
+\subsection{Covariant Plaquette Action $S_{\mathrm{EN}}$ and Einstein--Hilbert Reduction}
+
+\begin{definition}[Discrete Covariant Event-Network Action]
+The total discrete action of Event-Network Theory is defined by
+\begin{equation}
+S_{\mathrm{EN}}[A_w, U_e, \phi] = \frac{1}{2\kappa} \sum_{p \in \mathcal{C}} \mathrm{Tr}\!\big(\Pi_\gamma(A_{w,p})\mathcal{P}(H_p)\big) + S_{\mathrm{simp}}[A_w, \phi] + S_{\mathrm{flux}}[A_w, \mathcal{J}],
+\label{eq:discrete_action}
+\end{equation}
+where $\kappa = 8\pi G = l_{\mathrm{EN}}^2 / (\beta_{\mathrm{net}}\hbar_{\mathrm{EN}})$, $\mathcal{P}(H_p) \equiv \frac{1}{2}(H_p - H_p^{-1}) \in \mathfrak{so}(1,3)$ is the antisymmetric holonomy projection, $\Pi_\gamma(A_w)^{IJ} \equiv (*A_w)^{IJ} + \gamma^{-1} A_w^{IJ}$ is the general Lorentz-invariant linear map parameterized by the Barbero--Immirzi coupling $\gamma = \gamma_{\mathrm{EN}} \in \mathbb{R} \setminus \{0\}$, and $S_{\mathrm{simp}}[A_w, \phi] = \sum_p \phi_p \epsilon_{IJKL} A_{w,p}^{IJ} A_{w,p}^{KL}$ enforces simplicity via Lagrange multipliers $\phi_p$.
+\end{definition}
+
+\begin{theorem}[Continuum Expansion and Exact Recovery of Einstein--Hilbert Gravity]
+In the continuum limit ($\epsilon \to 0$) with $I_2 = 0$ and $\tilde{\alpha}_\mu = 0$, the expansion of $S_{\mathrm{EN}}$ differs from the Einstein--Cartan action $S_{\mathrm{EC}} = \frac{1}{2\kappa}\int e^I \wedge e^J \wedge *F_{IJ}(\omega)$ by
+\begin{equation}
+S_{\mathrm{EN}} - S_{\mathrm{EC}} = \frac{1}{2\kappa\gamma}\int e^I \wedge e^J \wedge F_{IJ}(\omega) + S_{\mathrm{simp}}[A_w, \phi] + S_{\mathrm{tor}}[K, j] + \Delta S_{\mathrm{disc}}(\epsilon^6).
+\label{eq:action_expansion}
+\end{equation}
+Because $\mathcal{P}(H_p) = \sinh(\Theta_p) = \Theta_p + \frac{1}{6}\Theta_p^3 + \mathcal{O}(\epsilon^{10})$ is strictly odd in $\Theta_p$, classical tree-level curvature-square coefficients vanish identically ($c_W^{(0)} = c_R^{(0)} = 0$). In torsion-free vacuum ($j_\mu = 0 \Rightarrow K^\lambda_{\mu\nu} = 0$), the Holst term vanishes identically by the algebraic Bianchi identity $\mathring{R}_{[\mu\nu\rho]\sigma} = 0$, reducing $S_{\mathrm{EN}}$ to the Einstein--Hilbert action $\frac{1}{16\pi G}\int \mathrm{d}^4x \sqrt{-g}\,\mathring{R}$.
+\end{theorem}
+
+\subsection{Linearized Newtonian Limit and Microscopic Origin of $G$}
+
+Linearizing around flat Minkowski space ($g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$, $|h_{\mu\nu}| \ll 1$) outside a static spherical mass $M$ of radius $R$ ($j_\mu = 0$ for $r > R$) yields four exact results (Appendix B of \cite{Rana2026Supp}):
+\begin{enumerate}
+    \item \textbf{$1/r^2$ Flux Spreading and $1/r$ Newtonian Potential:} By discrete Stokes' theorem on $\partial^* \mathcal{J} = 0$, the enclosed event charge $Q = \oint_{S^2(r)} *\mathcal{J}$ is independent of radius $r > R$, yielding radial flux density $\mathcal{F}_r(r) = Q/(4\pi r^2)$. In harmonic gauge ($h_{00} = -2\Phi/c^2$), the field equation reduces to $\nabla^2 \Phi = 4\pi G \rho$, giving $\Phi(r) = -GM/r$ and $\mathbf{g}(r) = -(GM/r^2)\hat{\mathbf{r}}$.
+    \item \textbf{$-2:1:1$ Tidal Eigenvalue Signature:} Diagonalizing the electric Riemann tidal tensor $\mathcal{E}_{ij} \equiv \mathring{R}_{0i0j} = \partial_i \partial_j \Phi = \frac{GM}{r^3}(\delta_{ij} - 3\hat{r}_i \hat{r}_j)$ in an orthonormal spherical frame $\{\hat{r}, \hat{\theta}, \hat{\phi}\}$ yields $\mathcal{E}_{\hat{r}\hat{r}} = -2GM/r^3$ and $\mathcal{E}_{\hat{\theta}\hat{\theta}} = \mathcal{E}_{\hat{\phi}\hat{\phi}} = +GM/r^3$, which is traceless ($\mathring{R}_{00} = 0$) and matches the characteristic $-2:1:1$ tidal ratio of GR.
+    \item \textbf{Weak Equivalence Principle:} Universal coupling of matter event-chains to $A_w^{IJ}$ enforces $m_g = m_i$ ($\mathrm{d}^2\mathbf{x}/\mathrm{d}t^2 = -\nabla\Phi$, $Q \propto M$) in the classical limit, with quantum corrections suppressed by $\mathcal{O}(l_{\mathrm{EN}}^2/\lambda_{\mathrm{dB}}^2)$.
+    \item \textbf{Microscopic Origin of Newton's Constant $G$:} Matching the discrete plaquette contraction $\frac{1}{2\kappa}\sum_p \mathrm{Tr}((*A_{w,p})\Theta_p)$ against the continuum Einstein--Hilbert coupling fixes
+    \begin{equation}
+    G = \frac{l_{\mathrm{EN}}^2}{8\pi \beta_{\mathrm{net}} \hbar_{\mathrm{EN}}},
+    \label{eq:newtons_constant}
+    \end{equation}
+    where the dimensionless topological packing factor $\beta_{\mathrm{net}}$ evaluates (for $a_0 = 1$) to $\beta_{\mathrm{net}} = 0.500$ on a 4D hypercubic lattice ($l_{\mathrm{EN}} = \sqrt{4\pi}\,l_{\mathrm{P}} \approx 3.545\,l_{\mathrm{P}}$ when $\hbar_{\mathrm{EN}} = \hbar$), $\beta_{\mathrm{net}} = 0.075$ on a 4-simplex Kuhn triangulation ($l_{\mathrm{EN}} = \sqrt{0.6\pi}\,l_{\mathrm{P}} \approx 1.373\,l_{\mathrm{P}}$), and $\beta_{\mathrm{net}} = 2\pi/\gamma_{\mathrm{EN}} \approx 22.92$ at macroscopic horizon puncture density (Section~5.3).
+\end{enumerate}
+
+\section{Canonical Closure, Ghost Freedom, Lorentz Invariance, and Theory Comparison}
+
+To verify that $S_{\mathrm{EN}}$ propagates the exact physical degrees of freedom of General Relativity without Ostrogradsky, torsion, or Lorentz-violating ghosts, we perform a $3+1$ Hamiltonian analysis on a globally hyperbolic foliation $\mathcal{M} \cong \mathbb{R} \times \Sigma$ alongside a perturbative stability and dispersion check (full details in Appendix C of \cite{Rana2026Supp}).
+
+\begin{theorem}[Hypersurface-Deformation Closure and Two Tensor Modes]
+In the time gauge ($e_a^0 = 0$), the covariant simplicity condition $I_2 = 0$ generates six primary and six secondary constraints forming an invertible $12 \times 12$ Dirac matrix. Eliminating these twelve second-class constraints via Dirac brackets reduces the phase space to the $SU(2)$ Ashtekar--Barbero connection $A_a^i = \Gamma_a^i(\tilde{E}) + \gamma K_a^i$ and densitized triad $\tilde{E}_i^a$ (18 phase-space variables) with canonical brackets $\{A_a^i(x), \tilde{E}_j^b(y)\}_D = \kappa\gamma\,\delta_a^b \delta_j^i \delta^{(3)}(x-y)$ \cite{Holst1996, Ashtekar2004}, subject to seven first-class constraints $(\mathcal{G}_i, \mathcal{D}_a, \mathcal{H}_{\mathrm{EN}})$. Passing to ADM metric variables $(q_{ab}, p^{ab})$:
+\begin{enumerate}
+    \item All Barbero--Immirzi $\gamma$-dependent terms cancel from the bulk Hamiltonian as a total spatial divergence, fixing the DeWitt supermetric trace coefficient to its exact General Relativistic value ($\lambda = 1$):
+    \begin{equation}
+    \mathcal{H}_{\mathrm{EN}}^{\mathrm{ADM}} = \frac{2\kappa}{\sqrt{q}}\!\left(p_{ab}p^{ab} - \frac{1}{2}p^2\right) - \frac{\sqrt{q}}{2\kappa}R \approx 0.
+    \label{eq:adm_hamiltonian}
+    \end{equation}
+    \item The smeared scalar Hamiltonian constraints close the exact Dirac hypersurface-deformation algebra with structure function $Q^{ab} = q^{ab}$:
+    \begin{equation}
+    \{H[N], H[M]\} = D\big[q^{ab}(N\partial_b M - M\partial_b N)\big].
+    \label{eq:dirac_algebra}
+    \end{equation}
+    \item The physical phase-space dimension is $18 - 2 \times 7 = 4$, yielding exactly 2 physical configuration degrees of freedom.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Verification of Ghost Freedom: Auxiliary Torsion and Effective Cutoff Scale}
+
+Expanding $S_{\mathrm{EN}}$ quadratically $\mathcal{O}(h^2, T^2)$ around Minkowski space ($g_{\mu\nu} = \eta_{\mu\nu} + \kappa h_{\mu\nu}$) confirms the absence of spurious propagating modes through two complementary mechanisms (Appendix C.3 of \cite{Rana2026Supp}):
+\begin{itemize}
+    \item \textbf{Algebraic Torsion Elimination:} In vacuum ($j_\mu = 0$), the discrete action contains no kinetic derivative terms ($\partial_\rho T^\lambda_{\mu\nu}$) for the torsion tensor. Varying with respect to $T^\lambda_{\mu\nu}$ yields the purely algebraic Euler--Lagrange condition $T^\lambda_{\mu\nu} = 0$, eliminating propagating torsion ghosts while reducing the metric sector to the massless Fierz--Pauli Lagrangian. In transverse-traceless gauge ($\partial^\mu h_{\mu\nu}^{\mathrm{TT}} = 0$, $h^{\mathrm{TT}} = 0$), only the two helicity-$\pm 2$ graviton polarizations ($h_+, h_\times$) propagate at speed $c$ with positive-definite kinetic energy $\mathcal{H}_{\mathrm{TT}} = \frac{1}{4}\big((\dot{h}_+)^2 + (\nabla h_+)^2 + (\dot{h}_\times)^2 + (\nabla h_\times)^2\big) > 0$.
+    \item \textbf{Absence of Low-Energy Ostrogradsky Ghosts:} At 1-loop order, expanding the partition function $Z_{\mathrm{EN}} = \int \mathcal{D}\mu[U_e]\mathcal{D}A_w \exp(iS_{\mathrm{EN}}/\hbar_{\mathrm{EN}})$ via the Seeley--DeWitt heat-kernel expansion with ultraviolet cutoff $\Lambda_{\mathrm{UV}} \sim l_{\mathrm{EN}}^{-1}$ produces logarithmic curvature-squared terms ($c_W^{(1)}C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma} + c_R^{(1)}R^2$) suppressed by $\mathcal{O}(\hbar_{\mathrm{EN}} G) \sim l_{\mathrm{P}}^2$. Unlike fundamental quadratic gravity ($R + \alpha R^2$), these operators represent effective corrections suppressed below the network cutoff energy $E_{\mathrm{cut}} = \hbar c / l_{\mathrm{EN}} \ge 463\,\mathrm{GeV}$ (and $E_{\mathrm{P}} \approx 1.22 \times 10^{19}\,\mathrm{GeV}$ at the Planck floor), introducing no low-energy ghost poles.
+\end{itemize}
+
+\subsection{Flat-Space Lorentz Invariance, GRB Bounds, and Comparison with Existing Frameworks}
+
+On a fixed Cartesian lattice, discrete spacetime spacing induces Lorentz-violating photon dispersion $\omega^2 = c^2 k^2[1 + \xi_1(l_{\mathrm{EN}}k) + \xi_2(l_{\mathrm{EN}}k)^2]$, which time-of-flight observations of the Fermi-LAT gamma-ray burst GRB 090510 constrain to $l_{\mathrm{GRB},1} < 2.13 \times 10^{-36}\,\mathrm{m}$ (linear) and $l_{\mathrm{GRB},2} < 1.52 \times 10^{-27}\,\mathrm{m}$ (quadratic). In EN Theory, however, elementary event-cycles do not reside on a fixed background grid; rather, they form a statistically isotropic relational complex carrying local $SO(1,3)$-covariant bivectors $A_w^{IJ}$. Averaging over isotropic plaquette orientations in flat Minkowski vacuum cancels directional anisotropy identically, yielding $\xi_1 = \xi_2 = 0$ for free photon propagation (Appendix C.4 of \cite{Rana2026Supp}). Because flat-space photon dispersion is unmodified and gravitational-wave speed bounds from LIGO are mild ($l_{\mathrm{EN}} \le 1.34 \times 10^{-2}\,\mathrm{m}$), astrophysical GRB timing cannot exclude $l_{\mathrm{EN}}$; instead, discrete holonomy effects couple to bound orbital curvature gradients and spin-bivector vertices, making precision spectroscopy and lepton magnetic moments the sharpest laboratory probes. Table~2 summarizes how EN Theory compares with established frameworks across these consistency benchmarks.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Event-Network Theory with established gravitational and quantum-spacetime frameworks.}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Framework} & \textbf{Ghost Freedom \& DOF} & \textbf{Lorentz Invariance \& GRB Dispersion} & \textbf{Fundamental Scale \& Lab Testability} \\
+\midrule
+General Relativity / Einstein--Cartan & 2 massless graviton modes; algebraic vacuum torsion ($T^\lambda_{\mu\nu}=0$). & Exact local $SO(1,3)$ invariance; $\xi_1 = \xi_2 = 0$. & Continuum manifold ($l \to 0$); singular at $r=0, t=0$. \\
+\midrule
+Fixed-Lattice / Quadratic Gravity & Quadratic gravity introduces massive spin-2 Ostrogradsky ghosts. & Fixed grids yield $\xi_1, \xi_2 \neq 0$, tightly constrained by GRB 090510. & Lattice scale excluded below $10^{-27}\text{--}10^{-36}\,\mathrm{m}$ by GRBs. \\
+\midrule
+Loop Quantum Gravity (LQG) & 2 tensor DOF; $\gamma$ fixed by $S_{\mathrm{BH}} = A/(4l_{\mathrm{P}}^2)$. & Preserved in semiclassical weave states; polymer bounce at $\rho_{\mathrm{crit}}$. & Area gap fixed at $\sim l_{\mathrm{P}}^2$; direct lab tests remain distant. \\
+\midrule
+Causal Set Theory (CST) & Scalar/effective dynamics; exact continuum action open. & Preserved via Poisson sprinkling ($\xi_1 = \xi_2 = 0$). & Discreteness scale near $l_{\mathrm{P}}$; predicts small $\Lambda$ fluctuations. \\
+\midrule
+Event-Network Theory (EN) & 2 massless tensor DOF ($\lambda=1$); $T^\lambda_{\mu\nu}=0$; no low-energy ghosts. & Isotropic $SO(1,3)$ bivectors give $\xi_1 = \xi_2 = 0$ (no GRB conflict). & Closed window $l_{\mathrm{EN}} \in [2.22\times 10^{-35}, 4.26\times 10^{-19}]\,\mathrm{m}$ via $\mu\,g-2$ \& H. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Strong-Field Metrics, Effective Bounce Cosmology, Black Hole Thermodynamics, and Gravitational-Wave Phasing}
+
+\subsection{Post-Newtonian Parameters and Black Hole Vacuum Solutions}
+
+In torsion-free continuum vacuum ($I_2 = 0$, $\tilde{\alpha}_\mu = 0$, $j_\mu = 0$), $S_{\mathrm{EN}}$ yields the exact vacuum Einstein equations $G_{\mu\nu} = 0$ up to $\mathcal{O}(l_{\mathrm{EN}}^4)$ plaquette corrections arising from the $\frac{1}{6}\Theta_p^3$ term in $\sinh(\Theta_p)$ (Appendix D of \cite{Rana2026Supp}):
+\begin{itemize}
+    \item \textbf{Post-Newtonian Coefficients:} Static spherically symmetric solutions give $h_{00} = 2GM/r$, $h_{ij} = (2GM/r)\delta_{ij}$ ($\gamma_{\mathrm{PPN}} = 1$), and second-order $g_{rr} = 1 + 2GM/r + 4G^2M^2/r^2$ ($\beta_{\mathrm{PPN}} = 1$), matching solar-system light deflection, Shapiro time delay, and perihelion precession.
+    \item \textbf{Schwarzschild and Kerr Geometries:} By uniqueness of asymptotically flat vacuum solutions to $G_{\mu\nu} = 0$, EN dynamics reproduces the exact Schwarzschild metric outside a non-rotating mass ($r_s = 2GM$) and the stationary axisymmetric Kerr metric (including Lense--Thirring frame-dragging $\Omega_{\mathrm{LT}} = 2GMa/r^3$) outside a rotating mass, with discrete holonomy corrections bounded by $\mathcal{O}(l_{\mathrm{EN}}^4 r_s^2 / r^6)$ and $\delta\Omega_{\mathrm{FD}}/\Omega_{\mathrm{FD}} \approx \frac{3}{2} l_{\mathrm{EN}}^4 G^2 M^2 a^2 / r^8$.
+\end{itemize}
+
+\subsection{Effective FLRW Quantum Bounce and Black Hole Interior Regularization}
+
+At Planckian curvature scales, replacing the continuum Hubble curvature $H^2 = (\dot{a}/a)^2$ in a spatially flat FLRW spacetime ($\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2 \mathrm{d}\mathbf{x}^2$) by the bounded $SU(2)$ holonomy function $\sin^2(\sqrt{a_0} l_{\mathrm{EN}}\gamma_{\mathrm{EN}} H)/(a_0 l_{\mathrm{EN}}^2 \gamma_{\mathrm{EN}}^2)$ yields the effective EN Friedmann equation \cite{Bojowald2001}:
+\begin{equation}
+H^2 = \left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G}{3}\rho\left(1 - \frac{\rho}{\rho_{\mathrm{crit}}}\right), \qquad \rho_{\mathrm{crit}} = \frac{3}{8\pi G \gamma_{\mathrm{EN}}^2 a_0 l_{\mathrm{EN}}^2}.
+\label{eq:flrw_bounce}
+\end{equation}
+Using the horizon-locked Barbero--Immirzi parameter $\gamma_{\mathrm{EN}} \approx 0.274067$, the critical bounce density evaluates to $\rho_{\mathrm{crit}} = \frac{3}{8\pi \gamma_{\mathrm{EN}}^2}\,\rho_{\mathrm{P}} \approx 1.59\,\rho_{\mathrm{P}}$ for unit-edge Planck discretization ($a_0 = 1$, $l_{\mathrm{EN}} = l_{\mathrm{P}}$), or $\rho_{\mathrm{crit}} = \frac{\sqrt{3}}{32\pi^2 \gamma_{\mathrm{EN}}^3}\,\rho_{\mathrm{P}} \approx 0.2664\,\rho_{\mathrm{P}}$ when normalized to the minimal $SU(2)$ area gap $\Delta_{\mathrm{EN}} = 4\sqrt{3}\pi \gamma_{\mathrm{EN}} l_{\mathrm{P}}^2$. As a contracting universe reaches $\rho = \rho_{\mathrm{crit}}$, $H$ vanishes smoothly while $\ddot{a} = \frac{8\pi G}{3}\rho_{\mathrm{crit}}(1 + 3w)a > 0$, replacing the classical Big Bang singularity with a deterministic quantum bounce ($a_{\min} > 0$). By the same discrete area floor ($4\pi r_{\min}^2 \sim a_0 l_{\mathrm{EN}}^2$), the interior $r = 0$ singularity of a Schwarzschild black hole is regularized at a minimal quantum throat radius $r_{\min} = l_{\mathrm{EN}}/\sqrt{4\pi} \approx 0.2821\,l_{\mathrm{EN}}$.
+
+\subsection{Horizon Microstate Entropy and Holographic Cosmological Constant}
+
+Modeling a macroscopic black hole horizon $\mathcal{H}$ of area $A$ as punctured by $N$ discrete EN event-plaquettes carrying $SU(2)$ spins $j_p \in \{\frac{1}{2}, 1, \frac{3}{2}, \dots\}$ with quantized area $a_p = 8\pi\gamma_{\mathrm{EN}} l_{\mathrm{P}}^2\sqrt{j_p(j_p+1)}$ and multiplicity $2j_p + 1$, counting microstates $\Omega(A)$ subject to $\sum_{p=1}^N a_p = A$ and global $SU(2)$ singlet closure ($\sum_{p=1}^N \mathbf{J}_p = 0$) yields \cite{Rovelli1996, Ashtekar1998}:
+\begin{equation}
+S_{\mathrm{BH}} = k_B \ln \Omega(A) = \frac{k_B A}{4l_{\mathrm{P}}^2} - \frac{3}{2} k_B \ln\!\left(\frac{A}{l_{\mathrm{P}}^2}\right) + \mathcal{O}(1),
+\label{eq:bh_entropy}
+\end{equation}
+reproducing the exact Bekenstein--Hawking area law and the universal $-\frac{3}{2}\ln(A/l_{\mathrm{P}}^2)$ logarithmic correction while fixing $\gamma_{\mathrm{EN}}$ via $\sum_{j=1/2}^{\infty} (2j+1)e^{-2\pi\gamma_{\mathrm{EN}}\sqrt{j(j+1)}} = 1$ to $\gamma_{\mathrm{EN}} \approx 0.274067$. Minimal area transitions ($\Delta A_{\min} = 4\sqrt{3}\pi\gamma_{\mathrm{EN}} l_{\mathrm{P}}^2$) predict discrete Hawking spectral lines spaced by $\hbar\omega_0 = \pi\sqrt{3}\gamma_{\mathrm{EN}}\,k_B T_H \approx 1.4913\,k_B T_H$ (matching Stefan--Boltzmann luminosity to $99.68\%$).
+
+Extending global $SU(2)$ singlet closure across the $N_H = 4\pi R_H^2 / a_{\min} \approx 1.561 \times 10^{123}$ punctures of the cosmic Hubble horizon ($R_H \approx 4.4 \times 10^{26}\,\mathrm{m}$) induces a topological holonomy deficit $\Theta_{\mathrm{vac}} = 2\pi c_{\mathrm{top}}/N_H$ per cell, yielding an effective cosmological constant
+\begin{equation}
+\Lambda_{\mathrm{eff}} = \frac{6\pi c_{\mathrm{top}}}{N_H l_{\mathrm{EN}}^2} \approx 1.11 \times 10^{-52}\,\mathrm{m}^{-2}
+\label{eq:lambda_eff}
+\end{equation}
+for an $\mathcal{O}(1)$ topological winding parameter $c_{\mathrm{top}} \approx 4.51$ at the Kuhn triangulation floor $l_{\mathrm{EN}} = \sqrt{0.6\pi}\,l_{\mathrm{P}}$ (equivalently $c_{\mathrm{top}} \approx 2.40$ when normalized to $l_{\mathrm{P}}^2$), offering a holographic scaling mechanism for the observed dark energy density.
+
+\subsection{Compact Binary Inspiral Potential and 2PN Gravitational-Wave Phasing}
+
+In strong-field dynamical gravity, integrating discrete curvature-holonomy corrections along orbital event-cycles of a quasi-circular compact binary (component masses $m_1, m_2$, total mass $M_{\mathrm{tot}} = m_1 + m_2$, symmetric mass ratio $\eta = m_1 m_2 / M_{\mathrm{tot}}^2$, chirp mass $\mathcal{M} = \eta^{3/5}M_{\mathrm{tot}}$, orbital radius $r$) modifies the effective two-body potential at $\mathcal{O}(l_{\mathrm{EN}}^2/r^2)$:
+\begin{equation}
+V_{\mathrm{eff}}(r) = -\frac{G M_{\mathrm{tot}} \mu_{\mathrm{bin}}}{r}\!\left[1 - \kappa_{\mathrm{GR}}\left(\frac{l_{\mathrm{EN}}}{2\pi r}\right)^2\right],
+\label{eq:binary_potential}
+\end{equation}
+where $\kappa_{\mathrm{GR}} \sim \mathcal{O}(1)$ is a dimensionless geometric holonomy factor. Combining the modified Kepler relation and binding energy with leading quadrupole gravitational-wave emission in the stationary-phase approximation (Appendix D.4 of \cite{Rana2026Supp}) adds a 2PN-order phase shift to the frequency-domain inspiral waveform $\tilde{h}(f) = \mathcal{A} f^{-7/6} e^{i\Psi_{\mathrm{GW}}(f)}$:
+\begin{equation}
+\Delta\Psi_{\mathrm{GW}}(f) = -\frac{25\kappa_{\mathrm{GR}}}{192\eta}\left(\frac{l_{\mathrm{EN}} c^2}{2\pi G M_{\mathrm{tot}}}\right)^2 \left(\frac{\pi G \mathcal{M} f}{c^3}\right)^{-1/3}.
+\label{eq:gw_phase}
+\end{equation}
+Applying the LIGO/Virgo 2PN phase constraint from the binary neutron star merger GW170817 ($|\Delta\Psi_{\mathrm{2PN}}| \le 0.1\,\mathrm{rad}$ near $f \sim 100\,\mathrm{Hz}$) yields $l_{\mathrm{EN}} \le 6.88 \times 10^2\,\mathrm{m}$ for $\kappa_{\mathrm{GR}} \sim 1$, providing a dynamical strong-field test complementary to precision laboratory measurements.
+
+\section{Quantum Decoherence, Precision Atomic Spectroscopy, and Lepton Magnetic Moments}
+
+\subsection{Quantum Phase Functional, History Overlap Decoherence, and Matter Fields}
+
+Along a causal chain $\gamma$, the intrinsic phase functional $\Phi_{\mathrm{EN}}[\gamma] = \hbar_{\mathrm{EN}}^{-1} \sum_{e \in \gamma} \mathrm{Tr}(A_{w,e}^{\mathrm{matter}}\ln U_e)$ reproduces de Broglie interference while predicting a quadratic high-energy phase shift $\Delta\Phi_{\mathrm{EN}}/\Delta\Phi_{\mathrm{QM}} = 1 + \frac{1}{6}(l_{\mathrm{EN}}/\lambda_{\mathrm{dB}})^2$ from $\sinh(\Theta_p)$. Tracing over ambient network configurations $\omega_E$ with Lorentz-invariant Haar measure proves that interference fringe visibility equals the environment history overlap $V = |\mathcal{O}(H_A, H_B)| = |\langle \chi_B | \chi_A \rangle|$ (Appendix E of \cite{Rana2026Supp}), driving classical decoherence without the anomalous kinetic heating characteristic of stochastic collapse models and uniquely selecting the quadratic Born rule $P(D) \propto |\Psi(D)|^2$. Extending edge holonomies to internal gauge fibers $U(1) \times SU(2) \times SU(3)$ and topological $\mathrm{Spin}(1,3)$ defect chains simultaneously generates Maxwell/Yang--Mills gauge fields and Dirac spinors $\psi(x)$ coupled via purely algebraic Hehl--Datta axial torsion $K_{\mu\nu\rho} = -\frac{\kappa}{4}\epsilon_{\mu\nu\rho\sigma}\bar{\psi}\gamma^\sigma\gamma^5\psi$ \cite{Hehl1976}.
+
+\subsection{Hydrogenic Spectroscopy Bounds and Proton-Radius-Free Triple-Transition Protocol}
+
+Parameterizing a hydrogen-like atom of nuclear charge $Ze$ and reduced mass $\mu$ in terms of $\hbar_{\mathrm{EN}}$ and the dimensionless $U(1)$ gauge packing constant $\beta_{\mathrm{gauge}} = (4\pi\alpha)^{-1} \approx 10.9050$ (consistent with the $\mathcal{O}(10)$ average coordination density of a 4D event-cycle complex, while horizon entropy matching fixes $\beta_{\mathrm{net}} = 2\pi/\gamma_{\mathrm{EN}} \approx 22.92$) reproduces the exact Bohr radius $a_0^{(\mathrm{EN})} = 4\pi\beta_{\mathrm{gauge}}\hbar_{\mathrm{EN}}/(m_e c) \approx 5.2918 \times 10^{-11}\,\mathrm{m}$ and unperturbed spectrum $E_n^{(0)} \approx -13.6057\,\mathrm{eV}/n^2$ as $l_{\mathrm{EN}} \to 0$. At finite $l_{\mathrm{EN}}$, the tree-level $\sinh(\Theta_p)$ kinetic holonomy expansion induces an $\mathcal{O}(l_{\mathrm{EN}}^2 p^4)$ perturbation whose first-order shift on eigenstates $|n, l\rangle$ scales quartically with $Z$ and cubically with $\mu$ (Appendix E.2 of \cite{Rana2026Supp}):
+\begin{equation}
+\Delta E_{n,l}^{\mathrm{hol}}(Z, \mu) = +\frac{1}{6} Z^4 \left(\frac{\mu}{m_e}\right)^3 \left(\frac{l_{\mathrm{EN}}}{2\pi a_0^{(\mathrm{EN})}}\right)^2 |E_1^{(0)}| \left[\frac{4}{n^3(l + 1/2)} - \frac{3}{n^4}\right].
+\label{eq:hydrogen_shift}
+\end{equation}
+Comparing Eq.~\eqref{eq:hydrogen_shift} against the $\delta\nu \approx 10\,\mathrm{Hz}$ experimental uncertainty of two-photon hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ laser spectroscopy \cite{Parthey2011} establishes a baseline tree-level atomic bound $l_{\mathrm{EN}} < 2.19 \times 10^{-17}\,\mathrm{m}$ (improving upon 100-eV electron interferometry, $l_{\mathrm{EN}} < 3.00 \times 10^{-14}\,\mathrm{m}$, by over three orders of magnitude; including 1-loop QED Lamb-shift logarithmic renormalization from compact $S^3$ photon propagators sharpens this bound further to $l_{\mathrm{EN}} \lesssim 2.60 \times 10^{-19}\,\mathrm{m}$ \cite{Rana2026PaperII}). In muonic hydrogen ($\mu^- p$) \cite{Pohl2010}, $(\mu_{\mu p}/\mu_{ep})^3$ amplifies the shift by $6.43 \times 10^6$ ($l_{\mathrm{EN}} < 1.51 \times 10^{-16}\,\mathrm{m}$ at $2\,\mu\mathrm{eV}$ precision), while $\mathrm{U}^{91+}$ ($Z=92$) and $\mu\,{}^4\mathrm{He}^+$ amplify the signal by $7.16 \times 10^7$ and $1.07 \times 10^8$, respectively.
+
+To isolate $l_{\mathrm{EN}}$ in a cryogenic ($5\,\mathrm{K}$) atomic hydrogen beam completely free of degeneracy with the proton charge radius $r_p$ (which shifts only $S$-states as $1/n^3$) and the Rydberg constant $R_\infty$, we combine three Doppler-free Fabry--Perot cavity transitions---$1\mathrm{S}\text{--}2\mathrm{S}$ ($243\,\mathrm{nm}$), $2\mathrm{S}\text{--}4\mathrm{P}$ ($486\,\mathrm{nm}$), and $2\mathrm{S}\text{--}8\mathrm{D}$ ($389\,\mathrm{nm}$)---into the algebraic readout invariant (Appendix E.3 of \cite{Rana2026Supp}):
+\begin{equation}
+X_{\mathrm{EN}} \equiv \left(\frac{l_{\mathrm{EN}}}{2\pi a_0^{(\mathrm{EN})}}\right)^2 R_\infty = +6.252\,\nu_{1\mathrm{S}\text{--}2\mathrm{S}}^{\mathrm{res}} - 118.787\,\nu_{2\mathrm{S}\text{--}4\mathrm{P}}^{\mathrm{res}} + 75.023\,\nu_{2\mathrm{S}\text{--}8\mathrm{D}}^{\mathrm{res}},
+\label{eq:triple_transition}
+\end{equation}
+where $\nu^{\mathrm{res}} = \nu_{\mathrm{exp}} - \nu_{\mathrm{QED}}$. A $1\,\mathrm{Hz}$ measurement precision across these three transitions probes $l_{\mathrm{EN}} < 6.87 \times 10^{-17}\,\mathrm{m}$ free from $r_p$ systematics.
+
+\subsection{Relativistic Lepton Magnetic Moments ($g-2$) and Closed Search Window}
+
+In relativistic spin-$1/2$ electrodynamics, coupling a Dirac fermion of mass $m_l$ and Compton wavelength $\lambda_{C,l} = \hbar_{\mathrm{EN}}/(m_l c)$ to a weak external magnetic field via $U(1)$ edge holonomies and spin-bivector generator $\Sigma^{\mu\nu} = \frac{i}{2}[\gamma^\mu, \gamma^\nu]$ shifts the lepton anomalous magnetic moment $a_l \equiv (g_l - 2)/2$ at tree-level event-cycle expansion by (Appendix E.4 of \cite{Rana2026Supp}):
+\begin{equation}
+\Delta a_l^{\mathrm{hol}} = \frac{1}{6}\left(\frac{l_{\mathrm{EN}}}{2\pi \lambda_{C,l}}\right)^2 = \frac{1}{6}\left(\frac{m_l c\, l_{\mathrm{EN}}}{2\pi \hbar_{\mathrm{EN}}}\right)^2.
+\label{eq:lepton_g2}
+\end{equation}
+Evaluating Eq.~\eqref{eq:lepton_g2} against precision magnetic-moment measurements yields $l_{\mathrm{EN}} < 2.14 \times 10^{-18}\,\mathrm{m}$ from the electron $g-2$ ($\delta a_e \approx 1.3 \times 10^{-13}$) \cite{Fan2023} and $l_{\mathrm{EN}} < 4.26 \times 10^{-19}\,\mathrm{m}$ from Fermilab muon $g-2$ measurements ($\delta a_\mu \approx 2.2 \times 10^{-10}$) \cite{Aguillard2023}---tightening the baseline hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ upper bound by more than a factor of fifty (and reaching $l_{\mathrm{EN}} \lesssim 1.62 \times 10^{-19}\,\mathrm{m}$ in the 1-loop compact $S^3$ vertex formulation \cite{Rana2026PaperII}). Combining this upper bound with the theoretical quantum-gravity floor ($l_{\mathrm{EN}} = 1.373\,l_{\mathrm{P}} \approx 2.22 \times 10^{-35}\,\mathrm{m}$) confines the fundamental network scale to a closed, falsifiable experimental search window:
+\begin{equation}
+l_{\mathrm{EN}} \in \big[2.22 \times 10^{-35}\,\mathrm{m},\; 4.26 \times 10^{-19}\,\mathrm{m}\big].
+\label{eq:closed_window}
+\end{equation}
+
+\begin{table}[h!]
+\centering
+\caption{Summary of core predictions, experimental bounds, and falsification criteria of EN Theory.}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Physical Sector} & \textbf{EN Theory Prediction} & \textbf{Status \& Falsification Criterion} \\
+\midrule
+Classical \& Strong Gravity & Exact GR limit (2 tensor DOF, $T^\lambda_{\mu\nu}=0$), $G = l_{\mathrm{EN}}^2/(8\pi\beta_{\mathrm{net}}\hbar_{\mathrm{EN}})$, Schwarzschild/Kerr. & Matches all PPN, LIGO, and EHT tests; $\mathcal{O}(l_{\mathrm{EN}}^4)$ discrete corrections. \\
+\midrule
+Binary Inspiral Phasing & 2PN GW phase shift $\Delta\Psi_{\mathrm{GW}}(f) \propto l_{\mathrm{EN}}^2 f^{-1/3}$. & GW170817 yields $l_{\mathrm{EN}} \le 6.88\times 10^2\,\mathrm{m}$; testable with next-gen detectors. \\
+\midrule
+Cosmology \& Black Holes & Bounce at $\rho_{\mathrm{crit}} \approx 1.59\,\rho_{\mathrm{P}}$ ($0.2664\,\rho_{\mathrm{P}}$ area-gap); $S_{\mathrm{BH}} = \frac{A}{4l_{\mathrm{P}}^2} - \frac{3}{2}\ln\frac{A}{l_{\mathrm{P}}^2}$; $\Lambda_{\mathrm{eff}} \approx 1.11\times 10^{-52}\,\mathrm{m}^{-2}$. & Fixes $\gamma_{\mathrm{EN}} \approx 0.2741$, $\beta_{\mathrm{net}} \approx 22.92$; testable via CMB B-modes and Hawking lines. \\
+\midrule
+Atomic Spectroscopy & Quadratic level shift $\Delta E^{\mathrm{hol}}_{n,l} \propto Z^4 \mu^3 l_{\mathrm{EN}}^2$. & H $1\mathrm{S}\text{--}2\mathrm{S}$ sets $l_{\mathrm{EN}} < 2.19\times 10^{-17}\,\mathrm{m}$ (tree-level); triple-transition setup free of $r_p$. \\
+\midrule
+Lepton Magnetic Moments & Positive shift $\Delta a_l^{\mathrm{hol}} = \frac{1}{6}(l_{\mathrm{EN}}/2\pi\lambda_{C,l})^2$. & Muon $g-2$ confines $l_{\mathrm{EN}} \in [2.22\times 10^{-35}, 4.26\times 10^{-19}]\,\mathrm{m}$; falsified if negative. \\
+\midrule
+High-Energy Dispersion & Zero free-photon dispersion ($\xi_1 = \xi_2 = 0$) from isotropic $SO(1,3)$ bivectors. & Consistent with Fermi-LAT GRB 090510; falsified by any $\mathcal{O}(l_{\mathrm{EN}} E)$ delay. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Claim Discipline, Open Problems, and Conclusions}
+
+To maintain transparent methodological rigor, Table~4 classifies every major result of Event-Network Theory according to its exact logical status, clearly separating proved mathematical theorems from consistency-selected conditions, effective Planck-scale models, and open problems for future research.
+
+\begin{table}[h!]
+\centering
+\caption{Methodological classification of results across Event-Network Theory.}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Theoretical / Physical Result} & \textbf{Logical Status} & \textbf{Basis, Assumptions \& Experimental Status} \\
+\midrule
+Observer split $A_w = A_o + \Delta A$ & Proved Theorem & Exact orthogonal projector identity; $I_1(A_o) + I_1(\Delta A)$ boost-invariant. \\
+Bias suppression ($\tilde{\alpha}_\mu = 0$) & Consistency-Selected & Required in continuum limit ($\epsilon \to 0$) to preserve local $SO(1,3)$ covariance. \\
+Geometric simplicity ($I_2 = 0$) & Consistency-Selected & Cartan criterion ensuring bivector factorization into a spacetime tetrad. \\
+$S_{\mathrm{EN}} \to S_{\mathrm{EH}}$, $1/r$ gravity, $G$ & Proved Theorem & Odd $\sinh(\Theta_p)$ eliminates $c_W^{(0)}, c_R^{(0)}$; $G = l_{\mathrm{EN}}^2/(8\pi\beta_{\mathrm{net}}\hbar_{\mathrm{EN}})$. \\
+ADM $\lambda = 1$, $Q^{ab} = q^{ab}$, 2 modes & Proved Theorem & $3+1$ Dirac-bracket elimination of 12 second-class constraints; $T^\lambda_{\mu\nu} = 0$ in vacuum. \\
+Flat-space photon $\xi_1 = \xi_2 = 0$ & Proved / Verified & Statistical isotropy of $SO(1,3)$ bivectors avoids Fermi-LAT GRB dispersion limits. \\
+Schwarzschild, Kerr, \& 2PN GW & Proved Theorem & Exact vacuum $G_{\mu\nu} = 0$ limit + $\Delta\Psi_{\mathrm{GW}} \propto l_{\mathrm{EN}}^2 f^{-1/3}$ inspiral phasing. \\
+FLRW bounce \& BH throat & Effective Model & Compact $SU(2)$ holonomy polymerization ($\rho_{\mathrm{crit}} \approx 1.59\,\rho_{\mathrm{P}}$ / $0.2664\,\rho_{\mathrm{P}}$). \\
+$S_{\mathrm{BH}}$, $\beta_{\mathrm{net}}$, \& holographic $\Lambda_{\mathrm{eff}}$ & Effective / Combinatorial & $SU(2)$ puncture counting ($\gamma_{\mathrm{EN}} \approx 0.2741$, $\beta_{\mathrm{net}} \approx 22.92$) and Hubble closure. \\
+Decoherence $V = |\mathcal{O}(H_A, H_B)|$ & Proved Theorem & Haar-measure environment trace; Born rule selected by phase additivity. \\
+Spectroscopy \& $\mu\,g-2$ window & Proved / Falsifiable & Confines $l_{\mathrm{EN}} \in [2.22\times 10^{-35}, 4.26\times 10^{-19}]\,\mathrm{m}$ across atomic and lepton probes. \\
+UV RG flow \& fermion mass ratios & Open Problem & Non-perturbative 4D spin-foam path integral and Yukawa mass ratios remain open. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conclusions}
+
+Event-Network Theory demonstrates that classical spacetime geometry, General Relativity, quantum coherence, and effective gauge-matter interactions can emerge coherently from a discrete relational network of closed event-cycles carrying Lorentzian area bivectors and $SO(1,3)$ holonomies. By deriving the observer split $A_w = A_o + \Delta A$ relationally and enforcing geometric simplicity and directional isotropy, the framework recovers Einstein--Hilbert gravity with two ghost-free tensor degrees of freedom, algebraic vacuum torsion ($T^\lambda_{\mu\nu} = 0$), and Newton's constant $G = l_{\mathrm{EN}}^2 / (8\pi\beta_{\mathrm{net}}\hbar_{\mathrm{EN}})$, while preserving flat-space photon Lorentz invariance against astrophysical gamma-ray burst limits.
+
+At Planckian curvature scales, bounded $SU(2)$ holonomies offer a natural mechanism for resolving cosmological and black hole singularities and accounting for horizon entropy microstates. Crucially, discrete holonomies yield falsifiable signatures across three distinct physical regimes: 2PN gravitational-wave inspiral phasing in compact binaries, quadratic energy shifts ($\propto Z^4 \mu^3 l_{\mathrm{EN}}^2$) in hydrogenic spectroscopy, and relativistic spin-bivector corrections to lepton magnetic moments. Together, existing measurements confine the fundamental network scale to the finite tree-level window $l_{\mathrm{EN}} \in [2.22 \times 10^{-35}\,\mathrm{m},\, 4.26 \times 10^{-19}\,\mathrm{m}]$, establishing a clear, multi-scale experimental program to test spacetime discreteness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Regge1961}
+T.~Regge, ``General relativity without coordinates,'' \textit{Nuovo Cimento} \textbf{19}, 558--571 (1961).
+
+\bibitem{Bombelli1987}
+L.~Bombelli, J.~Lee, D.~Meyer, and R.~D.~Sorkin, ``Space-time as a causal set,'' \textit{Phys. Rev. Lett.} \textbf{59}, 521--524 (1987).
+
+\bibitem{Plebanski1977}
+J.~F.~Plebanski, ``On the separation of Einsteinian substructures,'' \textit{J. Math. Phys.} \textbf{18}, 2511--2520 (1977).
+
+\bibitem{Holst1996}
+S.~Holst, ``Barbero's Hamiltonian derived from a generalized Hilbert--Palatini action,'' \textit{Phys. Rev. D} \textbf{53}, 5966--5969 (1996).
+
+\bibitem{Ashtekar2004}
+A.~Ashtekar and J.~Lewandowski, ``Background independent quantum gravity: a status report,'' \textit{Class. Quantum Grav.} \textbf{21}, R53--R152 (2004).
+
+\bibitem{Rovelli2004}
+C.~Rovelli, \textit{Quantum Gravity} (Cambridge University Press, Cambridge, 2004).
+
+\bibitem{BarrettCrane1998}
+J.~W.~Barrett and L.~Crane, ``Relativistic spin networks and quantum gravity,'' \textit{J. Math. Phys.} \textbf{39}, 3296--3302 (1998).
+
+\bibitem{Perez2013}
+A.~Perez, ``The spin-foam approach to quantum gravity,'' \textit{Living Rev. Relativ.} \textbf{16}, 3 (2013).
+
+\bibitem{Rana2026Supp}
+S.~Rana, \textit{Supplemental Material for ``Event-Network Theory: Relational Bivector Kinematics, Covariant Holonomy Dynamics, and Multi-Scale Observational Constraints''} (2026).
+
+\bibitem{Bojowald2001}
+M.~Bojowald, ``Absence of a singularity in loop quantum cosmology,'' \textit{Phys. Rev. Lett.} \textbf{86}, 5227--5230 (2001).
+
+\bibitem{Rovelli1996}
+C.~Rovelli, ``Black hole entropy from loop quantum gravity,'' \textit{Phys. Rev. Lett.} \textbf{77}, 3288--3291 (1996).
+
+\bibitem{Ashtekar1998}
+A.~Ashtekar, J.~Baez, A.~Corichi, and K.~Krasnov, ``Quantum geometry and black hole entropy,'' \textit{Phys. Rev. Lett.} \textbf{80}, 904--907 (1998).
+
+\bibitem{Hehl1976}
+F.~W.~Hehl, P.~von~der~Heyde, G.~D.~Kerlick, and J.~M.~Nester, ``General relativity with spin and torsion: foundations and prospects,'' \textit{Rev. Mod. Phys.} \textbf{48}, 393--416 (1976).
+
+\bibitem{Parthey2011}
+C.~G.~Parthey \textit{et al.}, ``Improved measurement of the hydrogen $1\mathrm{S}\text{--}2\mathrm{S}$ transition frequency,'' \textit{Phys. Rev. Lett.} \textbf{107}, 203001 (2011).
+
+\bibitem{Rana2026PaperII}
+S.~Rana, ``Topological Origin of the Generalized Uncertainty Principle and Precision Quantum Electrodynamic Constraints in Event-Network Theory,'' Event-Network Series, Paper II (2026).
+
+\bibitem{Pohl2010}
+R.~Pohl \textit{et al.}, ``The size of the proton,'' \textit{Nature} \textbf{466}, 213--216 (2010).
+
+\bibitem{Fan2023}
+X.~Fan, T.~G.~Myers, B.~A.~D.~Sukra, and G.~Gabrielse, ``Measurement of the electron magnetic moment,'' \textit{Phys. Rev. Lett.} \textbf{130}, 071801 (2023).
+
+\bibitem{Aguillard2023}
+D.~P.~Aguillard \textit{et al.} (Muon $g-2$ Collaboration), ``Measurement of the positive muon anomalous magnetic moment to 0.20 ppm,'' \textit{Phys. Rev. Lett.} \textbf{131}, 161802 (2023).
+
+\end{thebibliography}
+
+\end{document}

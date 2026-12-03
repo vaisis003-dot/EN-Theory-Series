@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these manuscripts, LaTeX sources, or numerical verification scripts, please cite them as below."
+title: "Event-Network (EN) Theory: Complete Manuscript Series and Numerical Verification Suite (Papers I–X)"
+version: 1.0.0
+date-released: 2026-12-03
+authors:
+  - family-names: "Rana"
+    given-names: "Sohel"
+    orcid: "https://orcid.org/0009-0000-6248-8556"
+    affiliation: "Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India"
+keywords:
+  - "Event-Network Theory"
+  - "Quantum Gravity"
+  - "Discrete Spacetime"
+  - "Emergent Gravity"
+  - "Nuclear Stability"
+  - "Three-Body Problem"
+license: "CC-BY-4.0"

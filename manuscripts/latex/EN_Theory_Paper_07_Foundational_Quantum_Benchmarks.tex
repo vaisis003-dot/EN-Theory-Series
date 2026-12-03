@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+
+% Essential Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Custom Mathematical Macros
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expval}[1]{\langle #1 \rangle}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\lEN}{\ell_{\mathrm{EN}}}
+\newcommand{\gEN}{\gamma_{\mathrm{EN}}}
+\newcommand{\EEN}{E_{\mathrm{EN}}}
+\newcommand{\HEN}{\mathcal{H}_{\mathrm{EN}}}
+\newcommand{\dd}{\mathrm{d}}
+
+% Theorem Environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Foundational Quantum Benchmarks in Event-Network Theory:\\Exact Continuum Correspondence and Resolution of Singularities in the Double-Slit, Hydrogen Atom, and Harmonic Oscillator}}
+
+\author{
+Sohel Rana\thanks{ORCID: 0009-0000-6248-8556; Electronic address: \texttt{vaisis003@gmail.com}} \\
+\small \textit{Gotha A. Rahman High School, Murshidabad 742223, West Bengal, India}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Any discrete relational formulation of spacetime must reproduce the foundational benchmarks of textbook quantum mechanics in the continuum limit while offering sharper physical clarity where continuum models encounter divergences or conceptual paradoxes. In this seventh paper of the Event-Network (EN) Theory series, we reformulate three canonical pillars of quantum physics---the double-slit interference experiment, the non-relativistic hydrogen atom, and the simple harmonic oscillator (SHO)---entirely in terms of discrete node-hop intervals $\ell_0$, causal update ticks $\Delta\tau_0$, and closed topological cycle counts $N_\ell$. Using the consistent inverse mass-node relation $m_\ell c^2 = \hbar / (N_\ell \Delta\tau_0)$, we demonstrate exact mathematical correspondence with standard quantum predictions across all three systems while deriving finite discrete curvature corrections ($\sim \mathcal{O}(N^{-2})$) that naturally eliminate the $r \to 0$ Coulomb singularity, regularize ultraviolet zero-point energy divergences, and unify wave-particle duality with mesoscopic network decoherence.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Event-Network Theory; Quantum Benchmarks; Double-Slit Interference; Hydrogen Atom; Simple Harmonic Oscillator; Discrete Spacetime.
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Standard quantum mechanics achieves extraordinary predictive precision by embedding wavefunctions inside an a priori continuous space and smooth time parameter. However, this continuum assumption leaves deep foundational questions unresolved: why wavefunctions appear to collapse instantaneously upon observation in the double-slit experiment, how an electron avoids infinite binding energy at the $r \to 0$ Coulomb singularity of the hydrogen atom, and why the quantum harmonic oscillator possesses an irreducible zero-point energy $E_0 = \frac{1}{2}\hbar\omega_0$ even in empty space.
+
+In Event-Network (EN) Theory \cite{Rana2026PaperI,Rana2026PaperII,Rana2026PaperIII,Rana2026PaperIV,Rana2026PaperV,Rana2026PaperVI}, continuous space and time are emergent macroscopic descriptions of a discrete, self-contained relational graph. Spatial separation $x = N_x \ell_0$ corresponds to discrete node-hop counts along causal links, elapsed time $t = s \Delta\tau_0$ corresponds to sequential causal state updates, and invariant light speed emerges as the fundamental update ratio $c = \ell_0 / \Delta\tau_0$. Here, we translate the equations of the double-slit interferometer, hydrogen atom, and simple harmonic oscillator into the discrete EN lexicon, verifying numerical consistency and resolving the underlying conceptual paradoxes of each benchmark.
+
+%======================================================================
+\section{Discrete EN Dictionary and Inverse Mass-Node Scaling}
+\label{sec:dictionary}
+%======================================================================
+
+To map continuum differential equations onto discrete causal graph dynamics without introducing arbitrary free parameters, we establish four core EN structural identities:
+\begin{enumerate}
+    \item \textbf{Emergent Space and Time:} Spatial intervals are quantized into $N_x$ discrete link steps of fundamental length $\ell_0$ (with $\ell_0 = \ell_P = 1.616255 \times 10^{-35}\,\mathrm{m}$ in the Planckian baseline), while temporal evolution proceeds in discrete causal ticks $\Delta\tau_0 = \ell_0 / c$ ($t_P = 5.391247 \times 10^{-44}\,\mathrm{s}$).
+    \item \textbf{Elementary Action Quantum:} One complete topological phase update across a closed cycle carries the fundamental action quantum $\hbar = J_0 \Delta\tau_0$, where $J_0$ is the elementary link coupling energy.
+    \item \textbf{Inverse Mass-Node Scaling for Elementary Loops:} An elementary particle $\ell$ is a closed topological phase cycle composed of $N_\ell$ discrete nodes. Completing one full internal phase revolution requires $N_\ell$ causal ticks ($T_{\mathrm{cycle}} = N_\ell \Delta\tau_0$), yielding a rest mass-energy inversely proportional to the cycle node count:
+    \begin{equation}
+    m_\ell c^2 = \frac{\hbar}{N_\ell \Delta\tau_0} \implies N_\ell = \frac{\hbar}{m_\ell c^2 \Delta\tau_0} = \frac{\bar{\lambda}_{C,\ell}}{\ell_0}.
+    \label{eq:mass_node_scaling}
+    \end{equation}
+    Larger cycles ($N_e \approx 2.389 \times 10^{22}$ for the electron) require more update ticks per revolution and therefore exhibit smaller rest mass, whereas compact cycles ($N_\mu \approx 1.156 \times 10^{20}$ for the muon; $N_\tau \approx 6.871 \times 10^{18}$ for the tau) cycle rapidly and exhibit proportionally larger rest masses.
+    \item \textbf{Local Potential as Link-Density Gradient:} Classical potential energy $V(x)$ corresponds to spatial variations in local network connectivity density $\rho_{\mathrm{net}}(N_x)$, which modifies local phase-update rates.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Consistent EN Cycle Node Counts ($N_\ell$) and Inverse Mass Ratios for Charged Leptons ($\ell_0 = \ell_P$)}
+\label{tab:lepton_cycles}
+\vspace{0.5em}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X @{}}
+\toprule
+\textbf{Lepton} & \textbf{Rest Energy ($m_\ell c^2$)} & \textbf{Cycle Node Count ($N_\ell$)} & \textbf{Compton Radius ($N_\ell \ell_P$)} & \textbf{Curvature Factor ($1/N_\ell^2$)} \\
+\midrule
+Electron ($e^-$) & $0.510999\,\mathrm{MeV}$ & $2.389222 \times 10^{22}$ & $3.8616 \times 10^{-13}\,\mathrm{m}$ & $1.752 \times 10^{-45}$ \\
+Muon ($\mu^-$) & $105.658376\,\mathrm{MeV}$ & $1.155507 \times 10^{20}$ & $1.8676 \times 10^{-15}\,\mathrm{m}$ & $7.490 \times 10^{-41}$ \\
+Tau ($\tau^-$) & $1776.86\,\mathrm{MeV}$ & $6.871054 \times 10^{18}$ & $1.1105 \times 10^{-16}\,\mathrm{m}$ & $2.118 \times 10^{-38}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Benchmark I: The Double-Slit Experiment}
+\label{sec:double_slit}
+%======================================================================
+
+\subsection{Discrete Hop Interference Formulation}
+In standard quantum optics, monochromatic waves of wavelength $\lambda$ passing through two slits separated by distance $d$ onto a screen at distance $D$ produce an interference intensity $I(y) = 4I_0 \cos^2(\pi d y / \lambda D)$.
+
+In EN Theory, there is no empty void between the slits and the screen; propagation occurs via causal phase excitations hopping across discrete relational links. Expressing all geometric lengths in fundamental hop units---slit separation $d = N_d \ell_0$, screen distance $D = N_D \ell_0$, screen coordinate $y = N_y \ell_0$, and phase wavelength $\lambda = \Lambda_c \ell_0$ (where $\Lambda_c$ is the node-hop period of one full $2\pi$ phase cycle)---the path-hop difference between the two causal pathways is $\Delta N_{\mathrm{hops}} = N_d N_y / N_D$. Summing causal phase amplitudes across the graph yields the EN interference law:
+\begin{equation}
+I_{\mathrm{EN}}(N_y) = 2 I_0 \left[ 1 + \mathcal{V}_{\mathrm{EN}}\, \cos\!\left(2\pi \frac{N_d N_y}{\Lambda_c N_D}\right) \right], \qquad \mathcal{V}_{\mathrm{EN}} = \exp\!\Big(-\Gamma_{\mathrm{EN}}(m, d)\, N_D \Delta\tau_0\Big),
+\label{eq:double_slit_en}
+\end{equation}
+where $\mathcal{V}_{\mathrm{EN}}$ is the topological fringe visibility governed by the discrete network decoherence rate $\Gamma_{\mathrm{EN}}$ derived in Paper~VI \cite{Rana2026PaperVI}.
+
+\subsection{Resolution of Wave-Particle Duality and Observer Collapse}
+\begin{itemize}
+    \item \textbf{Exact Continuum Match:} For $\lambda = 500\,\mathrm{nm}$, $d = 0.1\,\mathrm{mm}$, and $D = 1.0\,\mathrm{m}$, the discrete fringe period $\Delta y_{\mathrm{fringe}} = \Delta N_y \ell_0 = (\Lambda_c N_D / N_d)\ell_0 = 5.00\,\mathrm{mm}$ matches standard optics identically. For massless photons ($m = 0 \implies \Gamma_{\mathrm{EN}} = 0$), $\mathcal{V}_{\mathrm{EN}} = 1$ yields $100\%$ interference contrast.
+    \item \textbf{Clarity on Collapse and Mesoscopic Decoherence:} In EN Theory, a propagating excitation is never a localized billiard ball; it is a delocalized phase wave across causal links. When a detector node at the slit or screen interacts with the wave, a direct causal link locks the topological phase onto a single localized node cycle (perceived as a particle click), eliminating cross-slit phase coherence without invoking mystical observer consciousness. Furthermore, for heavy nanoparticles ($m \sim 10^{-18}\,\mathrm{kg}$), $\Gamma_{\mathrm{EN}} > 0$ predicts a measurable visibility drop $\mathcal{V}_{\mathrm{EN}} < 1$.
+\end{itemize}
+
+%======================================================================
+\section{Benchmark II: The Hydrogen Atom}
+\label{sec:hydrogen}
+%======================================================================
+
+\subsection{Topological Loop Closure and Discrete Radial Laplacian}
+In standard quantum mechanics, the hydrogen atom exhibits quantized orbital radii $r_n = n^2 a_0$ ($a_0 = 0.529177\,\text{\AA}$) and energy eigenvalues $E_n = -13.6057\,\mathrm{eV}/n^2$, derived from the continuous radial Schr\"odinger equation with Coulomb potential $V(r) = -e^2 / (4\pi\varepsilon_0 r)$.
+
+Within EN Theory, the central proton forms a high-connectivity node cluster, and the bound electron is a closed topological phase loop encircling it. Using the electron cycle count $N_e = \bar{\lambda}_{C,e}/\ell_0$ and the fine-structure topological twist ratio $\alpha \approx 1/137.036$, constructive phase closure requires an integer radial node separation:
+\begin{equation}
+N_r(n) = \frac{n^2}{\alpha} N_e \implies r_n^{\mathrm{EN}} = N_r(n)\ell_0 = \frac{n^2}{\alpha} N_e \ell_0 = n^2 a_0.
+\label{eq:bohr_radius_en}
+\end{equation}
+Replacing the continuous radial derivative with the discrete graph Laplacian on a statistically isotropic causal network introduces a finite-hop curvature correction $\mathcal{O}(N_r^{-2})$ to the Coulomb binding energy:
+\begin{equation}
+E_n^{\mathrm{EN}} = -\frac{\alpha^2}{2 n^2}\left(\frac{\hbar}{N_e \Delta\tau_0}\right) \left[ 1 + \frac{\kappa_{\mathrm{EN}}}{N_r(n)^2} \right] = -\frac{13.6057\,\mathrm{eV}}{n^2} \left[ 1 + \kappa_{\mathrm{EN}}\left(\frac{\alpha}{n^2 N_e}\right)^2 \right],
+\label{eq:hydrogen_energy_en}
+\end{equation}
+where $\kappa_{\mathrm{EN}} \sim \mathcal{O}(1)$ is a dimensionless graph-isotropy constant.
+
+\subsection{Resolution of the $r \to 0$ Coulomb Singularity}
+In continuum electrodynamics and point-particle quantum mechanics, the potential $V(r) \propto -1/r$ diverges to $-\infty$ as $r \to 0$. In EN Theory, spatial distance cannot be smaller than a single causal link ($N_r \ge 1$). Consequently, the Coulomb interaction saturates naturally at $N_r = 1$ with a finite maximum binding scale $V_{\min} = -\alpha \hbar / \Delta\tau_0$, completely eliminating infinite self-energy singularities without ad hoc renormalization. Meanwhile, for atomic orbits ($N_r(1) \approx 3.274 \times 10^{24}$), the discrete energy shift is $\sim 1.27 \times 10^{-48}\,\mathrm{eV}$, preserving full agreement with high-precision atomic spectroscopy.
+
+%======================================================================
+\section{Benchmark III: The Simple Harmonic Oscillator (SHO)}
+\label{sec:sho}
+%======================================================================
+
+\subsection{Discrete Causal Recurrence Equation}
+A classical harmonic oscillator obeys $m (\dd^2 x / \dd t^2) + kx = 0$ with $\omega_0 = \sqrt{k/m}$, while the quantum SHO yields $E_n = \hbar\omega_0(n + \frac{1}{2})$.
+
+In EN Theory, displacement from equilibrium is an integer hop offset $q_s = \Delta N_x(s) = x(s)/\ell_0$ at causal tick $s$ ($t = s\Delta\tau_0$), and the restoring potential arises from a quadratic increase in local link density $\rho_{\mathrm{net}}(q_s) = \rho_0 + \frac{1}{2}\gamma_{\mathrm{net}} q_s^2$. Replacing continuous time derivatives with symmetric second-order causal differences yields the discrete equation of motion:
+\begin{equation}
+\left(q_{s+1} - 2q_s + q_{s-1}\right) + \left(\omega_0 \Delta\tau_0\right)^2 q_s = 0.
+\label{eq:sho_recurrence}
+\end{equation}
+Substituting the discrete eigenmode $q_s = A \exp(i \omega_{\mathrm{EN}} s \Delta\tau_0)$ produces the exact EN dispersion relation and quantized energy spectrum:
+\begin{equation}
+\omega_{\mathrm{EN}} = \frac{2}{\Delta\tau_0}\arcsin\!\left(\frac{\omega_0 \Delta\tau_0}{2}\right) \approx \omega_0\!\left(1 + \frac{\omega_0^2 \Delta\tau_0^2}{24}\right), \qquad E_n^{\mathrm{EN}} = \hbar\omega_{\mathrm{EN}}\left(n + \frac{1}{2}\right).
+\label{eq:sho_spectrum}
+\end{equation}
+
+\subsection{Origin of Zero-Point Energy and Natural UV Cutoff}
+Standard quantum theory attributes the ground-state energy $E_0 = \frac{1}{2}\hbar\omega_0$ to abstract vacuum fluctuations in empty space. In EN Theory, zero-point energy has a direct mechanical origin: because a bound cycle cannot remain frozen between discrete causal ticks without breaking topological phase continuity, it undergoes an irreducible 1-hop oscillatory jitter at every update step, locking in $E_0^{\mathrm{EN}} = \frac{1}{2}\hbar\omega_{\mathrm{EN}}$. Moreover, the $\arcsin$ dispersion relation enforces a strict upper frequency bound $\omega_{\max} = 2/\Delta\tau_0$, curing ultraviolet field divergences automatically.
+
+%======================================================================
+\section{Comparative Synthesis: Standard Physics vs. EN Theory}
+\label{sec:synthesis}
+%======================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{Unified Comparison of Equations, Numerical Values, and Conceptual Resolutions Across Benchmarks}
+\label{tab:benchmark_summary}
+\vspace{0.5em}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Benchmark} & \textbf{Standard QM Form} & \textbf{EN Theory Discrete Form} & \textbf{Numerical Value \& Clarity} \\
+\midrule
+\textbf{Double-Slit Intensity} & $I = 4I_0\cos^2\!\left(\frac{\pi d y}{\lambda D}\right)$ & $I_{\mathrm{EN}} = 2I_0\!\left[1 + \mathcal{V}_{\mathrm{EN}}\cos\!\left(\frac{2\pi N_d N_y}{\Lambda_c N_D}\right)\right]$ & $\Delta y_{\mathrm{fringe}} = 5.00\,\mathrm{mm}$ exact match; explains detector lock-in and heavy-mass $\mathcal{V}_{\mathrm{EN}} < 1$. \\
+\textbf{Hydrogen Orbit \& Energy} & $r_n = n^2 a_0$, \newline $E_n = -\frac{13.6057\,\mathrm{eV}}{n^2}$ & $N_r(n) = \frac{n^2}{\alpha}N_e$, \newline $E_n^{\mathrm{EN}} = -\frac{13.6057\,\mathrm{eV}}{n^2}\!\left[1 + \frac{\kappa_{\mathrm{EN}}\alpha^2}{n^4 N_e^2}\right]$ & $a_0 = 0.529177\,\text{\AA}$; removes $r \to 0$ Coulomb infinity via $N_r \ge 1$ hop minimum. \\
+\textbf{Harmonic Oscillator} & $m\ddot{x} + kx = 0$, \newline $E_n = \hbar\omega_0\!\left(n + \frac{1}{2}\right)$ & $(q_{s+1} - 2q_s + q_{s-1}) + (\omega_0\Delta\tau_0)^2 q_s = 0$, \newline $\omega_{\mathrm{EN}} = \frac{2}{\Delta\tau_0}\arcsin\!\left(\frac{\omega_0\Delta\tau_0}{2}\right)$ & Explains $E_0$ as irreducible 1-hop update jitter; imposes natural UV cutoff $\omega_{\max} = 2/\Delta\tau_0$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+By translating the double-slit interferometer, hydrogen atom, and simple harmonic oscillator into discrete node-hop and causal-tick dynamics, we have demonstrated that EN Theory preserves exact numerical agreement with established quantum benchmarks while resolving three longstanding conceptual problems: wave-particle collapse, the $r \to 0$ Coulomb singularity, and ultraviolet zero-point divergences. Together with the experimental protocols of Papers~I--VI \cite{Rana2026PaperI,Rana2026PaperII,Rana2026PaperIII,Rana2026PaperIV,Rana2026PaperV,Rana2026PaperVI}, these benchmarks establish a coherent, singularity-free foundation for discrete relational physics.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Rana2026PaperI}
+S.~Rana, ``Event-Network Theory: Relational Spacetime Dynamics from Discrete Oriented Two-Complexes,'' \textit{Classical and Quantum Gravity} (submitted, Manuscript ID: CQG-118282, 2026).
+
+\bibitem{Rana2026PaperII}
+S.~Rana, ``Topological Origin of the Generalized Uncertainty Principle and Precision Quantum Electrodynamic Constraints in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperIII}
+S.~Rana, ``Emergent Wavefunction Collapse, the Born Rule, and Tabletop Quantum Gravity from Discrete Holonomy Fluctuations in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperIV}
+S.~Rana, ``Holographic Dark Energy, Emergent Galactic Dynamics, Three Fermion Generations, and Topological CP Conservation in Event-Network Theory,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperV}
+S.~Rana, ``Experimental Roadmap, Precision Signatures, and Falsification Tests of Event-Network Theory Across Laboratory, Astrophysical, and Cosmological Scales,'' \textit{Preprint} (2026).
+
+\bibitem{Rana2026PaperVI}
+S.~Rana, ``Tabletop Detection of Discrete Spacetime Network Decoherence in Levitated Nano-Optomechanics,'' \textit{Preprint} (2026).
+
+\end{thebibliography}
+
+\end{document}
