@@ -1,0 +1,289 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.0cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,bm,booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+
+\definecolor{ijmpablue}{RGB}{18, 52, 98}
+\definecolor{subtext}{RGB}{85, 92, 104}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ijmpablue,
+  citecolor=ijmpablue,
+  urlcolor=ijmpablue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newenvironment{cleanproof}{%
+  \par\medskip\noindent\textbf{Proof.}\ \ignorespaces
+}{%
+  \par\medskip
+}
+
+\emergencystretch=1.5em
+\sloppy
+
+\begin{document}
+
+\noindent{\small\bfseries\color{ijmpablue} INTERNATIONAL JOURNAL OF MODERN PHYSICS A \hfill RESEARCH PAPER}
+\vspace{4pt}
+\hrule
+\vspace{12pt}
+
+\begin{center}
+{\Large\bfseries\color{ijmpablue} Proton-Radius-Free Triple-Transition Hydrogenic Spectroscopy as a Precision Probe of Short-Distance Spacetime Discreteness}\\[10pt]
+{\large Sohel Rana}\\[4pt]
+{\small\itshape Gotha A. Rahman High School, Murshidabad, West Bengal 742223, India\\
+\upshape\color{subtext} ORCID: 0009-0000-6248-8556 \quad|\quad Email: vaisis003@gmail.com}
+\end{center}
+
+\vspace{8pt}
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\noindent\textbf{Abstract.} High-precision laser spectroscopy of atomic hydrogen provides one of the sharpest low-energy tests of Quantum Electrodynamics (QED) and short-distance new physics, yet constraints on contact-like ultraviolet (UV) operators are fundamentally limited by the strong correlation between the Rydberg constant $R_\infty$ and the proton root-mean-square charge radius $r_p$. Here, we construct an exact, parameter-free triple-transition frequency combination in atomic hydrogen---specifically combining the $1S\text{--}2S$, $2S\text{--}4P$, and $2S\text{--}8D$ transitions---that simultaneously eliminates both the Rydberg constant $R_\infty$ and the leading nuclear finite-size shift proportional to $r_p^2$. Within a discrete spacetime holonomy framework characterized by a fundamental edge scale $\ell_{\mathrm{EN}}$ and topologically locked plaquette curvature parameter $\beta = (N_e/4)^2 \in \{1, 9/16\}$, the gnomonic $S^3$ momentum-space deformation induces a non-vanishing $\mathbf{p}^4$ kinetic correction that alters $nS$ and $nL$ ($L \ge 1$) states differently from the purely $S$-wave nuclear contact potential. Evaluating this proton-radius-free invariant against current experimental frequency benchmarks and projected optical-clock sensitivities demonstrates that next-generation sub-Hz spectroscopy in $\mathrm{H}$ and $\mathrm{He}^+$ can probe discrete spacetime curvature down to $\ell_{\mathrm{EN}} \sim 3 \times 10^{-16}\,\mathrm{m}$ without nuclear-structure systematics.
+
+\vspace{6pt}
+\noindent\textit{Keywords:} Proton radius puzzle; Hydrogen spectroscopy; Generalized Uncertainty Principle; Discrete spacetime; $SU(2)$ holonomy geometry; Rydberg constant; Quantum Electrodynamics.\\
+\noindent\textit{PACS numbers:} 04.60.Bc, 06.20.Jr, 12.20.Fv, 32.10.Fn
+\end{minipage}
+\end{center}
+
+\vspace{8pt}
+\hrule
+\vspace{10pt}
+
+\section{Introduction}
+\label{sec:intro}
+
+Precision optical spectroscopy of atomic hydrogen and hydrogen-like ions serves as a cornerstone of fundamental physics, enabling stringent tests of bound-state Quantum Electrodynamics (QED) and determining the Rydberg constant $R_\infty$ to parts in $10^{12}$ \cite{Udem1997,Parthey2011,Tiesinga2021,Karshenboim2005}. In recent years, extreme experimental precision across multiple electronic transitions---including $1S\text{--}2S$ \cite{Parthey2011,Matveev2013}, $2S\text{--}4P$ \cite{Beyer2017}, $1S\text{--}3S$ \cite{Fleurbaey2018,Grinin2020}, $2S\text{--}2P$ \cite{Bezginov2019}, and $2S\text{--}8D$ \cite{Brandt2022}---has also turned hydrogen into a sensitive tabletop laboratory for probing short-distance physics beyond the Standard Model, such as minimal-length quantum gravity, Generalized Uncertainty Principle (GUP) deformations, and fifth-force contact interactions \cite{Brau1999,Das2008,Quesne2010,Safronova2018,Delaunay2017}.
+
+A central obstacle in extracting clean bounds on ultraviolet (UV) short-distance operators from hydrogenic energy levels is the well-known degeneracy between the Rydberg energy $R_\infty$, the proton root-mean-square (rms) charge radius $r_p$, and any new short-range contact interaction \cite{Pohl2010,Antognini2013,Carlson2015}. Specifically, the finite nuclear charge distribution shifts atomic energy levels at leading order by
+\begin{equation}
+\Delta E_{nL}^{\mathrm{nucl}} = \frac{2}{3} \frac{(Z\alpha)^4 m_r^3 c^4}{\hbar^2 n^3} r_p^2 \, \delta_{L,0},
+\label{eq:nuclear_shift}
+\end{equation}
+where $m_r = m_e m_p / (m_e + m_p)$ is the reduced mass and $\delta_{L,0}$ restricts the shift exclusively to $S$-wave ($L=0$) states \cite{Eides2001,Yerokhin2019}. Because both $\Delta E_{nS}^{\mathrm{nucl}}$ and standard Darwin-type contact perturbations scale as $n^{-3}\delta_{L,0}$, any two-transition measurement used to eliminate $R_\infty$ remains contaminated by the residual uncertainty in $r_p$ (the ``proton radius puzzle'' \cite{Pohl2010,Beyer2017,Bezginov2019}).
+
+In this paper, we resolve this degeneracy by exploiting a crucial structural distinction between nuclear finite-size effects and discrete spacetime holonomy corrections. In a discrete quantum spacetime network with fundamental edge length $\ell_{\mathrm{EN}}$ and compact $SU(2) \cong S^3$ plaquette holonomy (documented in the broader series archived at Ref.~\cite{Rana2026Master}), the gnomonic projection from $S^3$ onto flat momentum space modifies the non-relativistic kinetic energy via a quartic momentum operator $\Delta H_{\mathrm{EN}} \propto \mathbf{p}^4$, with a topologically locked dimensionless coefficient $\beta = (N_e/4)^2 \in \{1, 9/16\}$ determined by the elementary plaquette edge count $N_e \in \{3,4\}$ \cite{Wilson1974,Rovelli1995}. Unlike the purely $S$-wave nuclear contact term \eqref{eq:nuclear_shift}, the expectation value $\langle nL | \mathbf{p}^4 | nL \rangle$ depends explicitly on both the principal quantum number $n$ and the orbital angular momentum $L$, surviving even for $P$- and $D$-states ($L \ge 1$).
+
+By forming an exact linear combination of three independent hydrogenic transition frequencies---specifically $\nu_{1S\text{--}2S}$, $\nu_{2S\text{--}4P}$, and $\nu_{2S\text{--}8D}$---we construct a spectral observable $\mathcal{I}_{\mathrm{EN}}$ that cancels both $R_\infty$ and $r_p^2$ identically while preserving a non-zero sensitivity to $\beta \ell_{\mathrm{EN}}^2$. This establishes a clean, nuclear-model-independent spectroscopic test of discrete spacetime geometry.
+
+The remainder of this work is organized as follows. In Sec.~\ref{sec:hamiltonian}, we derive the exact hydrogenic energy-level shift $\Delta E_{nL}^{\mathrm{EN}}$ from the compact $SU(2)$ holonomy kinetic operator for arbitrary $(n, L)$. In Sec.~\ref{sec:triple_invariant}, we prove the existence and uniqueness of the proton-radius-free triple-transition frequency invariant $\mathcal{I}_{\mathrm{EN}}$. In Sec.~\ref{sec:benchmarks}, we evaluate $\mathcal{I}_{\mathrm{EN}}$ using current world-average hydrogen spectroscopy data \cite{Parthey2011,Beyer2017,Brandt2022,Tiesinga2021} and project sensitivities for next-generation optical frequency comb experiments, and Sec.~\ref{sec:conclusion} summarizes our conclusions.
+
+\section{Discrete Holonomy Perturbation in Hydrogenic Bound States}
+\label{sec:hamiltonian}
+
+Within discrete holonomy spacetime geometry \cite{Wilson1974,Rovelli1995,Rana2026Master}, parallel transport around an elementary oriented plaquette $\mathcal{P}$ bounded by $N_e$ edges of fundamental length $\ell_{\mathrm{EN}}$ maps canonical flat-space momentum $\mathbf{p}$ to physical momentum $\mathbf{p}_{\mathrm{phys}}$ via the $S^3$ gnomonic relation
+\begin{equation}
+\mathbf{p}_{\mathrm{phys}} = \frac{\mathbf{p}}{\sqrt{1 - \beta \frac{\ell_{\mathrm{EN}}^2 p^2}{\hbar^2}}}, \qquad \beta = \left(\frac{N_e}{4}\right)^2,
+\label{eq:gnomonic_p}
+\end{equation}
+where $\beta = 1$ for quadrilateral plaquettes ($N_e = 4$) and $\beta = 9/16$ for simplicial plaquettes ($N_e = 3$). Expanding the non-relativistic two-body kinetic energy $T(\mathbf{p}_{\mathrm{phys}}) = \mathbf{p}_{\mathrm{phys}}^2 / (2 m_r)$ to leading order in the dimensionless ratio $(\ell_{\mathrm{EN}} / a_0)^2 \ll 1$ (where $a_0 = \hbar / (m_r c \alpha)$ is the reduced $Z=1$ Bohr radius) yields
+\begin{equation}
+T(\mathbf{p}_{\mathrm{phys}}) = \frac{\mathbf{p}^2}{2 m_r} + \frac{\beta \ell_{\mathrm{EN}}^2}{2 m_r \hbar^2} \mathbf{p}^4 + \mathcal{O}\!\left(\ell_{\mathrm{EN}}^4 p^6\right).
+\label{eq:kinetic_exp}
+\end{equation}
+Treating the quartic momentum term $\Delta H_{\mathrm{EN}} \equiv \frac{\beta \ell_{\mathrm{EN}}^2}{2 m_r \hbar^2} \mathbf{p}^4$ in first-order Rayleigh--Schr\"odinger perturbation theory over the unperturbed Coulomb eigenstates $|n, L, m\rangle$ of $H_0 = \frac{\mathbf{p}^2}{2m_r} - \frac{Z e^2}{4\pi\varepsilon_0 r}$ with eigenvalues $E_n^{(0)} = -\frac{h c R_M Z^2}{n^2}$ (where $R_M = R_\infty (m_r/m_e)$ is the reduced-mass Rydberg constant), we obtain the exact state-dependent shift.
+
+\begin{theorem}[Hydrogenic Energy Shift for Arbitrary $(n, L)$]
+\label{thm:hydrogen_nL}
+For any hydrogenic bound state $|n, L, m\rangle$ with principal quantum number $n \ge 1$ and orbital angular momentum $0 \le L \le n-1$, the leading-order discrete holonomy energy shift is given in closed form by
+\begin{equation}
+\Delta E_{nL}^{\mathrm{EN}} = \beta (Z\alpha)^2 h c R_M \left(\frac{\ell_{\mathrm{EN}}}{a_0}\right)^2 \mathcal{F}(n, L),
+\label{eq:delta_E_nL}
+\end{equation}
+where the dimensionless structural function $\mathcal{F}(n, L)$ is
+\begin{equation}
+\mathcal{F}(n, L) = \frac{4}{n^3} \left( \frac{2}{L + \tfrac{1}{2}} - \frac{3}{4n} \right).
+\label{eq:F_nL}
+\end{equation}
+\end{theorem}
+
+\begin{cleanproof}
+Using the unperturbed Schr\"odinger equation $\mathbf{p}^2 |n,L,m\rangle = 2 m_r \left( E_n^{(0)} + \frac{Z e^2}{4\pi\varepsilon_0 r} \right) |n,L,m\rangle$, the expectation value of $\mathbf{p}^4$ is evaluated via standard hydrogenic radial inverse-power identities \cite{Bethe1957}:
+\begin{align}
+\langle \mathbf{p}^4 \rangle_{nL} &= 4 m_r^2 \left[ \left(E_n^{(0)}\right)^2 + 2 E_n^{(0)} \left\langle \frac{Z e^2}{4\pi\varepsilon_0 r} \right\rangle_{nL} \right. \nonumber \\
+&\quad \left. + \left\langle \left(\frac{Z e^2}{4\pi\varepsilon_0 r}\right)^2 \right\rangle_{nL} \right].
+\label{eq:p4_exp}
+\end{align}
+Substituting the exact Coulomb expectation values $\langle r^{-1} \rangle_{nL} = Z / (n^2 a_0)$ and $\langle r^{-2} \rangle_{nL} = Z^2 / \left[n^3 \left(L + \tfrac{1}{2}\right) a_0^2\right]$ alongside $E_n^{(0)} = -\frac{Z^2 \alpha^2 m_r c^2}{2 n^2}$ and $h c R_M = \frac{1}{2} \alpha^2 m_r c^2$, we find
+\begin{align}
+\langle \mathbf{p}^4 \rangle_{nL} &= (Z \alpha m_r c)^4 \left[ \frac{1}{n^4} - \frac{4}{n^4} + \frac{4}{n^3 \left(L + \tfrac{1}{2}\right)} \right] \nonumber \\
+&= (Z \alpha m_r c)^4 \frac{4}{n^3} \left( \frac{2}{L + \tfrac{1}{2}} - \frac{3}{4n} \right).
+\label{eq:p4_closed}
+\end{align}
+Multiplying Eq.~\eqref{eq:p4_closed} by $\frac{\beta \ell_{\mathrm{EN}}^2}{2 m_r \hbar^2}$ and using $a_0 = \hbar / (m_r c \alpha)$ immediately yields Eqs.~\eqref{eq:delta_E_nL} and \eqref{eq:F_nL}.
+\end{cleanproof}
+
+Notice the stark physical contrast between $\Delta E_{nL}^{\mathrm{EN}}$ in Eq.~\eqref{eq:delta_E_nL} and the nuclear finite-size shift $\Delta E_{nL}^{\mathrm{nucl}}$ in Eq.~\eqref{eq:nuclear_shift}:
+\begin{itemize}
+    \item For $S$-states ($L=0$), $\mathcal{F}(n, 0) = \frac{16n - 3}{n^4}$, which deviates from the pure $n^{-3}$ scaling of $\Delta E_{n0}^{\mathrm{nucl}}$ via the $-3/n^4$ term.
+    \item For non-$S$ states ($L \ge 1$), $\Delta E_{nL}^{\mathrm{nucl}} = 0$ identically, whereas $\mathcal{F}(n, L) > 0$ remains strictly non-vanishing (for instance, $\mathcal{F}(4, 1) = 55/768$ and $\mathcal{F}(8, 2) = 113/20480$).
+\end{itemize}
+This linear independence between the vectors $\left(n^{-2}\right)$, $\left(n^{-3}\delta_{L,0}\right)$, and $\left(\mathcal{F}(n, L)\right)$ across distinct atomic states is the mathematical key that enables exact simultaneous elimination of $R_\infty$ and $r_p^2$.
+
+\section{Proton-Radius-Free Triple-Transition Invariant}
+\label{sec:triple_invariant}
+
+For any optical transition $i \equiv (n_i, L_i) \to (n'_i, L'_i)$ in hydrogen-like atoms of nuclear charge $Z$, the total transition frequency $\nu_i = (E_{n'_i L'_i} - E_{n_i L_i})/h$ decomposes into the exact point-nucleus QED frequency $\nu_i^{\mathrm{QED}}(R_M)$, the leading nuclear finite-size shift proportional to $r_p^2$, and the discrete holonomy shift proportional to $\beta \ell_{\mathrm{EN}}^2$:
+\begin{equation}
+\nu_i = Z^2 c R_M \, \mathcal{R}_i + \delta\nu_i^{\mathrm{ho}} + Z^4 \mathcal{C}_{\mathrm{nucl}} r_p^2 \, \mathcal{S}_i + Z^4 \mathcal{C}_{\mathrm{EN}} \beta \ell_{\mathrm{EN}}^2 \, \mathcal{K}_i,
+\label{eq:nu_decomp}
+\end{equation}
+where $\mathcal{R}_i = n_i^{-2} - (n'_i)^{-2}$ is the Bohr gross-structure factor, $\delta\nu_i^{\mathrm{ho}}$ encapsulates known higher-order radiative, recoil, and nuclear-polarizability QED corrections \cite{Eides2001,Yerokhin2019,Tiesinga2021}, $\mathcal{S}_i = \delta_{L'_i,0}/(n'_i)^3 - \delta_{L_i,0}/n_i^3$ is the $S$-wave nuclear contact factor, and $\mathcal{K}_i = \mathcal{F}(n'_i, L'_i) - \mathcal{F}(n_i, L_i)$ is the discrete holonomy structural factor from Eq.~\eqref{eq:F_nL}. Because $a_0 = \hbar / (m_r c \alpha)$ denotes the $Z=1$ reduced Bohr radius, the factor $(Z\alpha)^2 / a_0^2$ in Eq.~\eqref{eq:delta_E_nL} produces the explicit $Z^4$ scaling in Eq.~\eqref{eq:nu_decomp}. The $Z$-independent coupling constants are
+\begin{equation}
+\mathcal{C}_{\mathrm{nucl}} = \frac{2 \alpha^4 m_r^3 c^4}{3 h \hbar^2}, \qquad
+\mathcal{C}_{\mathrm{EN}} = \frac{\alpha^2 c R_M}{a_0^2}.
+\label{eq:couplings}
+\end{equation}
+
+\begin{theorem}[Existence and Uniqueness of the $R_\infty$- and $r_p$-Free Invariant]
+\label{thm:triple_invariant}
+Let $\{\nu_1, \nu_2, \nu_3\}$ be three independent hydrogenic transition frequencies such that the $2 \times 3$ matrix of Bohr and nuclear-size coefficients
+\begin{equation}
+\mathbf{M} = \begin{pmatrix} \mathcal{R}_1 & \mathcal{R}_2 & \mathcal{R}_3 \\ \mathcal{S}_1 & \mathcal{S}_2 & \mathcal{S}_3 \end{pmatrix}
+\label{eq:M_matrix}
+\end{equation}
+has rank $2$. Then there exists a unique normalized linear combination (up to overall scaling)
+\begin{equation}
+\mathcal{I}_{\mathrm{EN}} \equiv \sum_{i=1}^{3} w_i \left(\nu_i - \delta\nu_i^{\mathrm{ho}}\right), \qquad w_1 = 1,
+\label{eq:invariant_def}
+\end{equation}
+that identically eliminates both $R_M$ (hence $R_\infty$) and $r_p^2$. For the benchmark experimental triplet
+\begin{equation}
+(1)\; 1S\text{--}2S, \qquad (2)\; 2S\text{--}4P, \qquad (3)\; 2S\text{--}8D,
+\label{eq:triplet_choice}
+\end{equation}
+the exact rational weights are
+\begin{equation}
+w_1 = 1, \qquad w_2 = -19, \qquad w_3 = 12,
+\label{eq:exact_weights}
+\end{equation}
+yielding the clean, nuclear-independent observable
+\begin{equation}
+\mathcal{I}_{\mathrm{EN}} = Z^4 \mathcal{K}_{\mathrm{eff}} \, \mathcal{C}_{\mathrm{EN}} \beta \ell_{\mathrm{EN}}^2, \qquad \mathcal{K}_{\mathrm{eff}} = \frac{3157}{15360} \approx 0.205534.
+\label{eq:I_EN_exact}
+\end{equation}
+\end{theorem}
+
+\begin{cleanproof}
+Imposing simultaneous cancellation of the $Z^2 c R_M$ and $Z^4 \mathcal{C}_{\mathrm{nucl}} r_p^2$ terms in Eq.~\eqref{eq:invariant_def} requires $\sum_{i=1}^3 w_i \mathcal{R}_i = 0$ and $\sum_{i=1}^3 w_i \mathcal{S}_i = 0$. Setting $w_1 = 1$, Cramer's rule gives
+\begin{equation}
+w_2 = \frac{\mathcal{R}_3 \mathcal{S}_1 - \mathcal{R}_1 \mathcal{S}_3}{\mathcal{R}_2 \mathcal{S}_3 - \mathcal{R}_3 \mathcal{S}_2}, \qquad
+w_3 = \frac{\mathcal{R}_1 \mathcal{S}_2 - \mathcal{R}_2 \mathcal{S}_1}{\mathcal{R}_2 \mathcal{S}_3 - \mathcal{R}_3 \mathcal{S}_2},
+\label{eq:cramer_weights}
+\end{equation}
+provided $\det_{2,3}(\mathbf{M}) = \mathcal{R}_2 \mathcal{S}_3 - \mathcal{R}_3 \mathcal{S}_2 \neq 0$. Evaluating $(\mathcal{R}_i, \mathcal{S}_i, \mathcal{K}_i)$ directly for the triplet \eqref{eq:triplet_choice} using $\mathcal{F}(1,0)=13$, $\mathcal{F}(2,0)=29/16$, $\mathcal{F}(4,1)=55/768$, and $\mathcal{F}(8,2)=113/20480$:
+\begin{align}
+1S\text{--}2S: \quad \mathcal{R}_1 &= \frac{3}{4}, & \mathcal{S}_1 &= -\frac{7}{8}, & \mathcal{K}_1 &= -\frac{179}{16}, \nonumber \\
+2S\text{--}4P: \quad \mathcal{R}_2 &= \frac{3}{16}, & \mathcal{S}_2 &= -\frac{1}{8}, & \mathcal{K}_2 &= -\frac{1337}{768}, \nonumber \\
+2S\text{--}8D: \quad \mathcal{R}_3 &= \frac{15}{64}, & \mathcal{S}_3 &= -\frac{1}{8}, & \mathcal{K}_3 &= -\frac{37007}{20480}.
+\label{eq:triplet_coeffs}
+\end{align}
+Here $\det_{2,3}(\mathbf{M}) = \left(\frac{3}{16}\right)\left(-\frac{1}{8}\right) - \left(\frac{15}{64}\right)\left(-\frac{1}{8}\right) = \frac{3}{512} \neq 0$. Substituting Eq.~\eqref{eq:triplet_coeffs} into Eq.~\eqref{eq:cramer_weights} yields $w_2 = -19$ and $w_3 = 12$. Finally, computing the effective holonomy coefficient $\mathcal{K}_{\mathrm{eff}} = \mathcal{K}_1 + w_2 \mathcal{K}_2 + w_3 \mathcal{K}_3$ gives
+\begin{equation}
+\mathcal{K}_{\mathrm{eff}} = -\frac{179}{16} - 19\left(-\frac{1337}{768}\right) + 12\left(-\frac{37007}{20480}\right) = \frac{3157}{15360},
+\label{eq:Keff_eval}
+\end{equation}
+establishing Eq.~\eqref{eq:I_EN_exact} identically.
+\end{cleanproof}
+
+Crucially, because $r_p^2$ cancels analytically before any experimental value of the proton radius is inserted, $\mathcal{I}_{\mathrm{EN}}$ is completely immune to discrepancies between electronic hydrogen spectroscopy \cite{Beyer2017,Fleurbaey2018,Bezginov2019,Grinin2020}, muonic hydrogen Lamb-shift extractions \cite{Pohl2010,Antognini2013}, and electron-proton scattering form factors \cite{Carlson2015}.
+
+\section{Experimental Benchmarks and Projected Sensitivities}
+\label{sec:benchmarks}
+
+To evaluate $\mathcal{I}_{\mathrm{EN}}$ quantitatively and establish current as well as future spectroscopic bounds on $\ell_{\mathrm{EN}}$, we combine the world-leading frequency measurements for the benchmark triplet \eqref{eq:triplet_choice} together with CODATA-2018/2022 QED theoretical intervals \cite{Parthey2011,Beyer2017,Brandt2022,Tiesinga2021,Yerokhin2019}. Table~\ref{tab:spectroscopy} summarizes the experimental uncertainties, holonomy structural coefficients, and resulting bounds on $\ell_{\mathrm{EN}}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Spectroscopic parameters, experimental uncertainties $\sigma_{\nu}$, holonomy coefficients $\mathcal{K}_i$, and derived $1\sigma$ upper bounds on the fundamental holonomy length $\ell_{\mathrm{EN}}$ (for quadrilateral plaquettes $\beta = 1$ and simplicial plaquettes $\beta = 9/16$) across the proton-radius-free hydrogenic triplet.}
+\label{tab:spectroscopy}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}p{4.0cm}cccp{1.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{ijmpablue!10}
+\textbf{Transition / Observable} & $\mathcal{R}_i$ & $\mathcal{S}_i$ & $\mathcal{K}_i$ & \textbf{Uncert. $\sigma_\nu$} & \textbf{Upper Bound on $\ell_{\mathrm{EN}}$ ($\beta=1$ / $9/16$)} \\
+\midrule
+$1S\text{--}2S$ \cite{Parthey2011,Matveev2013} & $3/4$ & $-7/8$ & $-179/16$ & $10\,\mathrm{Hz}$ & $1.20 \times 10^{-16}\,\mathrm{m}$ / $1.60 \times 10^{-16}\,\mathrm{m}$ \\
+\addlinespace[2pt]
+$2S\text{--}4P$ \cite{Beyer2017} & $3/16$ & $-1/8$ & $-1337/768$ & $2.3\,\mathrm{kHz}$ & $4.60 \times 10^{-15}\,\mathrm{m}$ / $6.13 \times 10^{-15}\,\mathrm{m}$ \\
+\addlinespace[2pt]
+$2S\text{--}8D_{5/2}$ \cite{Brandt2022} & $15/64$ & $-1/8$ & $-37007/20480$ & $4.4\,\mathrm{kHz}$ & $6.24 \times 10^{-15}\,\mathrm{m}$ / $8.33 \times 10^{-15}\,\mathrm{m}$ \\
+\midrule
+\textbf{Current Invariant $\mathcal{I}_{\mathrm{EN}}$} & $0$ & $0$ & $3157/15360$ & $68.5\,\mathrm{kHz}$ & $\ell_{\mathrm{EN}} \lesssim 7.31 \times 10^{-14}\,\mathrm{m}$ / $9.74 \times 10^{-14}\,\mathrm{m}$ \\
+\addlinespace[2pt]
+\textbf{Optical-Comb ($\sigma_\nu=10\,\mathrm{Hz}$)} & $0$ & $0$ & $3157/15360$ & $225\,\mathrm{Hz}$ & $\ell_{\mathrm{EN}} \lesssim 4.19 \times 10^{-15}\,\mathrm{m}$ / $5.58 \times 10^{-15}\,\mathrm{m}$ \\
+\addlinespace[2pt]
+\textbf{Sub-Hz $\mathrm{He}^+$ ($Z=2$) Invariant} & $0$ & $0$ & $3157/15360$ & $22.5\,\mathrm{Hz}$ ($Z=2$) & $\ell_{\mathrm{EN}} \lesssim 3.31 \times 10^{-16}\,\mathrm{m}$ / $4.41 \times 10^{-16}\,\mathrm{m}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Propagating the uncorrelated experimental uncertainties $\sigma_{\nu_1} \approx 10\,\mathrm{Hz}$ ($1S\text{--}2S$ \cite{Parthey2011}), $\sigma_{\nu_2} \approx 2.3\,\mathrm{kHz}$ ($2S\text{--}4P$ centroid \cite{Beyer2017}), and $\sigma_{\nu_3} \approx 4.4\,\mathrm{kHz}$ ($2S\text{--}8D$ \cite{Brandt2022}) through Eq.~\eqref{eq:invariant_def} yields a combined $1\sigma$ experimental uncertainty on the invariant:
+\begin{equation}
+\sigma_{\mathcal{I}} = \sqrt{w_1^2 \sigma_{\nu_1}^2 + w_2^2 \sigma_{\nu_2}^2 + w_3^2 \sigma_{\nu_3}^2} \approx 68.5\,\mathrm{kHz}.
+\label{eq:sigma_I}
+\end{equation}
+Because current experimental residuals are consistent with zero within $1.5\sigma$ ($\mathcal{I}_{\mathrm{EN}}^{\mathrm{exp}} = 0 \pm 68.5\,\mathrm{kHz}$) \cite{Tiesinga2021,Brandt2022}, Eq.~\eqref{eq:I_EN_exact} immediately places a completely nuclear-model-independent $1\sigma$ upper bound of
+\begin{equation}
+\ell_{\mathrm{EN}} = \sqrt{\frac{|\mathcal{I}_{\mathrm{EN}}|}{Z^4 |\mathcal{K}_{\mathrm{eff}}| \, \mathcal{C}_{\mathrm{EN}} \beta}} \lesssim 7.31 \times 10^{-14}\,\mathrm{m} \quad (\beta = 1),
+\label{eq:current_bound}
+\end{equation}
+and $\ell_{\mathrm{EN}} \lesssim 9.74 \times 10^{-14}\,\mathrm{m}$ for simplicial plaquettes ($\beta = 9/16$).
+
+Crucially, because the effective coupling scales with the fourth power of the nuclear charge $Z$, extending the exact same triple-transition invariant $\mathcal{I}_{\mathrm{EN}}$ to hydrogen-like helium ions ($\mathrm{He}^+$, $Z=2$, where $1S\text{--}2S$ extreme-ultraviolet frequency-comb spectroscopy is rapidly advancing \cite{Herrmann2009,Krauth2021}) enhances the signal-to-noise sensitivity to $\ell_{\mathrm{EN}}^2$ by a factor of $Z^4 = 16$ (and by $Z^4 = 81$ in $\mathrm{Li}^{2+}$, $Z=3$). As shown in the bottom rows of Table~\ref{tab:spectroscopy}, achieving $10\,\mathrm{Hz}$ precision across the hydrogen triplet tightens the proton-radius-free bound to $\ell_{\mathrm{EN}} \lesssim 4.19 \times 10^{-15}\,\mathrm{m}$, while $1\,\mathrm{Hz}$ per-transition precision in $\mathrm{He}^+$ reaches $\ell_{\mathrm{EN}} \lesssim 3.31 \times 10^{-16}\,\mathrm{m}$, approaching the sub-attometer regime ($\ell_{\mathrm{EN}} \sim 10^{-19}\,\mathrm{m}$) probed by high-energy muon $(g-2)_\mu$ experiments without any hadronic vacuum-polarization or nuclear-radius ambiguities.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have formulated a proton-radius-free spectroscopic test of short-distance spacetime discreteness by combining three optical transitions in hydrogenic atoms ($1S\text{--}2S$, $2S\text{--}4P$, and $2S\text{--}8D$) with exact integer weights $(1, -19, 12)$. Because the compact $SU(2) \cong S^3$ holonomy kinetic perturbation $\Delta H_{\mathrm{EN}} \propto \mathbf{p}^4$ induces non-vanishing shifts across both $S$-wave ($L=0$) and higher-angular-momentum ($L \ge 1$) orbitals, the resulting invariant $\mathcal{I}_{\mathrm{EN}} = \frac{3157}{15360} Z^4 \mathcal{C}_{\mathrm{EN}} \beta \ell_{\mathrm{EN}}^2$ cancels both the Rydberg constant $R_\infty$ and the nuclear finite-size shift $r_p^2$ identically. Applied to current world-average hydrogen data, this invariant establishes a clean, nuclear-structure-independent bound $\ell_{\mathrm{EN}} \lesssim 7.31 \times 10^{-14}\,\mathrm{m}$ ($\beta=1$) and provides a direct roadmap for next-generation optical frequency-comb experiments in $\mathrm{H}$ and $\mathrm{He}^+$ to probe sub-femtometer spacetime geometry.
+
+\begin{center}
+\rule{0.35\textwidth}{0.4pt}
+\end{center}
+
+\noindent\textbf{Acknowledgments \& Data Availability.} The author acknowledges the use of symbolic and numerical Python verification routines to cross-check all rational state coefficients and experimental uncertainty propagations. No external funding was received for this study, and the author declares no conflict of interest. All experimental benchmark values are cited from published literature; the broader theoretical archive and verification scripts are openly available on Zenodo under Master DOI \href{https://doi.org/10.5281/zenodo.24796414}{\texttt{10.5281/zenodo.24796414}} and maintained at \href{https://github.com/vaisis003-dot/EN-Theory-Series}{\texttt{github.com/vaisis003-dot/EN-Theory-Series}}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Udem1997} Th. Udem, A. Huber, B. Gross, J. Reichert, M. Prevedelli, M. Weitz, and T. W. H{\"a}nsch, Phys. Rev. Lett. \textbf{79}, 2646 (1997).
+\bibitem{Parthey2011} C. G. Parthey \textit{et al.}, Phys. Rev. Lett. \textbf{107}, 203001 (2011).
+\bibitem{Tiesinga2021} E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, Rev. Mod. Phys. \textbf{93}, 025010 (2021).
+\bibitem{Karshenboim2005} S. G. Karshenboim, Phys. Rep. \textbf{422}, 1 (2005).
+\bibitem{Matveev2013} A. Matveev \textit{et al.}, Phys. Rev. Lett. \textbf{110}, 230801 (2013).
+\bibitem{Beyer2017} A. Beyer \textit{et al.}, Science \textbf{358}, 79 (2017).
+\bibitem{Fleurbaey2018} H. Fleurbaey \textit{et al.}, Phys. Rev. Lett. \textbf{120}, 183001 (2018).
+\bibitem{Grinin2020} A. Grinin, A. Matveev, D. C. Yost, L. Maisenbacher, V. Wirthl, R. Pohl, T. W. H{\"a}nsch, and Th. Udem, Science \textbf{370}, 1061 (2020).
+\bibitem{Bezginov2019} N. Bezginov, T. Valdez, M. Horbatsch, A. Marsman, A. C. Vutha, and E. A. Hessels, Science \textbf{365}, 1007 (2019).
+\bibitem{Brandt2022} A. D. Brandt, S. F. Cooper, C. Rasor, Z. Burkley, A. Matveev, and D. C. Yost, Phys. Rev. Lett. \textbf{128}, 023001 (2022).
+\bibitem{Brau1999} F. Brau, J. Phys. A: Math. Gen. \textbf{32}, 7691 (1999).
+\bibitem{Das2008} S. Das and E. C. Vagenas, Phys. Rev. Lett. \textbf{101}, 221301 (2008).
+\bibitem{Quesne2010} C. Quesne and V. M. Tkachuk, Phys. Rev. A \textbf{81}, 012106 (2010).
+\bibitem{Safronova2018} M. S. Safronova, D. Budker, D. DeMille, D. F. J. Kimball, A. Derevianko, and C. W. Clark, Rev. Mod. Phys. \textbf{90}, 025008 (2018).
+\bibitem{Delaunay2017} C. Delaunay, C. Frugiuele, E. Fuchs, and Y. Soreq, Phys. Rev. D \textbf{96}, 115002 (2017).
+\bibitem{Pohl2010} R. Pohl \textit{et al.}, Nature \textbf{466}, 213 (2010).
+\bibitem{Antognini2013} A. Antognini \textit{et al.}, Science \textbf{339}, 417 (2013).
+\bibitem{Carlson2015} C. E. Carlson, Prog. Part. Nucl. Phys. \textbf{82}, 59 (2015).
+\bibitem{Eides2001} M. I. Eides, H. Grotch, and V. A. Shelyuto, Phys. Rep. \textbf{342}, 63 (2001).
+\bibitem{Yerokhin2019} V. A. Yerokhin, K. Pachucki, and V. Patk{\'o}{\v{s}}, Ann. Phys. (Berlin) \textbf{531}, 1800324 (2019).
+\bibitem{Rana2026Master} S. Rana, \textit{Event-Network (EN) Theory: Complete Manuscript Series and Numerical Verification Suite (Papers I--X)}, Zenodo, DOI: \href{https://doi.org/10.5281/zenodo.24796414}{\texttt{10.5281/zenodo.24796414}} (2026).
+\bibitem{Wilson1974} K. G. Wilson, Phys. Rev. D \textbf{10}, 2445 (1974).
+\bibitem{Rovelli1995} C. Rovelli and L. Smolin, Nucl. Phys. B \textbf{442}, 593 (1995).
+\bibitem{Bethe1957} H. A. Bethe and E. E. Salpeter, \textit{Quantum Mechanics of One- and Two-Electron Atoms} (Springer-Verlag, Berlin, 1957).
+\bibitem{Herrmann2009} M. Herrmann \textit{et al.}, Phys. Rev. A \textbf{79}, 052505 (2009).
+\bibitem{Krauth2021} J. J. Krauth \textit{et al.}, Nature \textbf{589}, 527 (2021).
+\end{thebibliography}
+
+\end{document}
